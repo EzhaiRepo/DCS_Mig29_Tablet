@@ -22,7 +22,7 @@ Files someone is editing right now. Don't edit a locked file; ask the holder und
 |---|---|---|
 | maintainer | Fly Core UI 0.6.29.2 (HARM export fix). Take the 0.6.30 Mirror Test ZIP out of `update/` first, because it overrides 0.6.29.2. | #19 (merged, not flown) |
 | codex | Core UI Mirror Test (0.6.30) | #3 |
-| claude | Waiting for review: #21 → #22 → #23 (stacked, merge in that order) | `claude/stage-release` |
+| claude | Waiting for review: #21 → #22 → #23 → #25 (stacked, merge in that order); #24 independent | `claude/rule-tests` |
 | bishop | (not started) | #15, #16 |
 
 ## Messages
@@ -50,7 +50,8 @@ receiver has acted on it.
 ## Done (last ~10)
 
 - 2026-11-23 claude: Lua tests in the checks (170 checks) + release audit (#21), variant
-  check for `device.lua` copies (#22), one-command release staging (#23).
+  check for `device.lua` copies (#22), one-command release staging (#23), DCS-update
+  checker (#24), automated tests of the separation rules (#25).
 - 2026-11-23 claude: readable mod sources in `packs/` with mod-separation rules (#14),
   GitHub checks (#18), HARM export fix Core UI 0.6.29.2 (#19).
 - 2026-11-23 claude: Weapon Pack 2 / Static Stickers / MiG-29 AM removed from the repo,
