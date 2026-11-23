@@ -1,0 +1,10 @@
+# Payload pieces the current build is knowingly missing. tools/release_audit.py --known-missing fails on
+# any missing piece NOT listed here. Format: <sha256>  <reason>
+# All six belong to Static Stickers, which is not part of the project at the moment (issue #1). The setup
+# only needs them for component combinations that include stickers; Static Stickers 0.6.23.1 carries them.
+02f4a9e5af63560ecd5840b2588e5e7335af0ed113518b0dffedf222e8383a86  stickers: setup file migtab_tape_base.dds
+0fd7aec8745382abc891fa464e99d46c360ea2a403dc8a79205c64eb9bda61c8  stickers: setup derive Cockpit_MiG-29A-Fulcrum-Tablet-RWR.edm
+2e716b835bebfb5acfd298f873ed2058c01be3ab4242652d9cc496d424b8e97d  stickers: setup file migtab_tape_normal.dds
+84dba31e9f2fe0b89f3014fec5b1eae556467771fb589f21091e73a4808d1e79  stickers: setup patch mainpanel_init.lua
+862063c3be7973ea8b2abb696d6a76a76abe57f77243833b5b03c255f01849b5  stickers: RWR sharedPayloads
+95db8041a5a7458cc46422bd060a114bcda97decaa640aa72379f81bd9e894c7  stickers: setup file migtab_tape_roughmet.dds

@@ -17,3 +17,6 @@ Saved Games/
 
 # Binary payloads (DLL/EXE/art/sound) of the pack sources - distributed as a Release asset bundle
 assets/
+
+# Text files extracted from the setup EXE by tools/setup_files.py (tests, reading)
+.setup/
