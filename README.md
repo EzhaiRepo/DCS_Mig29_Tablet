@@ -25,6 +25,8 @@ your download.
 | `manifests/` | Install records of the setup and every update pack (generated). |
 | `BASELINE.txt` | Hash list of the binaries of this build (generated). |
 | `tools/` | Snapshot, audit and sandbox install-test scripts (Python 3). |
+| `COORDINATION.md` | Who is working on what right now, locked files, messages between contributors. |
+| `AGENTS.md`, `CLAUDE.md` | Rules the AI agents (Codex, Claude) read at the start of every session. |
 | `owners.md` | Who owns which part, and the version rules. |
 | `CONTRIBUTING.md` | Branch, pull request and release workflow. |
 | `CHANGELOG.md` | What changed per version. |
