@@ -63,6 +63,9 @@ Everyone uses the same flow. **Nobody changes `main` directly.**
 4. **Record and check:**
 
    ```
+   python -I tools/setup_files.py        # once per setup version: base Lua for the tests
+   python -I tools/check_lua.py
+   python -I tools/run_lua_tests.py
    python -I tools/snapshot_release.py
    python -I tools/release_audit.py MiGTablet-0.6.25-Setup.exe update
    python -I tools/install_test.py MiGTablet-0.6.25-Setup.exe update "core" "core,rwr" "<your combo>"

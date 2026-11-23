@@ -46,8 +46,11 @@ for t in tests:
     else:
         text = run_dll(t)
     bad = 'FAIL' in text
+    skipped = not bad and text.lstrip().startswith('SKIP')
     failed += bad
-    print(('FAILED ' if bad else 'ok     ') + t.relative_to(ROOT).as_posix())
+    counts = [l for l in text.splitlines() if l.strip().endswith('failed')]
+    print(('FAILED ' if bad else 'skip   ' if skipped else 'ok     ') + t.relative_to(ROOT).as_posix()
+          + (f'  ({counts[-1].strip()})' if counts else '') + ('  ' + text.strip() if skipped else ''))
     if bad:
         print('   ' + text.replace('\n', '\n   '))
 print(f'{len(tests) - failed}/{len(tests)} test files passed ({"lua5.1" if lua_exe else "DCS lua.dll"})')

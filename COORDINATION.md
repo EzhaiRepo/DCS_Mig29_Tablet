@@ -22,7 +22,7 @@ Files someone is editing right now. Don't edit a locked file; ask the holder und
 |---|---|---|
 | maintainer | Fly Core UI 0.6.29.2 (HARM export fix). Take the 0.6.30 Mirror Test ZIP out of `update/` first, because it overrides 0.6.29.2. | #19 (merged, not flown) |
 | codex | Core UI Mirror Test (0.6.30) | #3 |
-| claude | (idle) | |
+| claude | Lua tests + release audit in the GitHub checks | `claude/lua-tests` |
 | bishop | (not started) | #15, #16 |
 
 ## Messages

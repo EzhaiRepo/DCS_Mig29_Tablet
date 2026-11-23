@@ -2,7 +2,10 @@
  - every blob any manifest needs (file/variants/ops/legacyReverse/sharedPayloads) must exist somewhere in the set
  - same-id packs: which records a later version overrides, and whether content differs
  - header sanity (packSet, dcsVersion, baseMin/baseMax, minInstaller vs installer)
-Usage: python release_audit.py <setup.exe> <update folder>"""
+Usage: python release_audit.py <setup.exe> <update folder> [--known-missing tools/known_missing.txt]
+With --known-missing, exits 1 when a payload piece is missing that the file does not list (the installer
+would stop with "Missing payload" for some component combination).
+"""
 import io
 import json
 import os
@@ -79,3 +82,20 @@ for pid, vs in by_id.items():
         b = {(f['root'], f['path']): f for f in vs[i][2]['files']}
         diff = [k[1] for k in a.keys() & b.keys() if json.dumps(a[k], sort_keys=True) != json.dumps(b[k], sort_keys=True)]
         print(f'      {vs[i][0]} overrides {len(a.keys() & b.keys())} records of {vs[i-1][0]}; differing: {len(diff)} {[d.split("/")[-1] for d in diff][:8]}')
+
+if '--known-missing' in sys.argv:
+    known_file = Path(sys.argv[sys.argv.index('--known-missing') + 1])
+    known = {line.split()[0] for line in known_file.read_text(encoding='utf-8').splitlines()
+             if line.strip() and not line.startswith('#')}
+    new = sorted(b for b in missing_total if b.split('/', 1)[1] not in known)
+    gone = sorted(known - {b.split('/', 1)[1] for b in missing_total})
+    print()
+    if gone:
+        print(f'note: {len(gone)} listed piece(s) are no longer missing - remove them from {known_file.name}: ' +
+              ', '.join(g[:12] for g in gone))
+    if new:
+        print(f'FAIL: {len(new)} payload piece(s) missing that are not known/accepted:')
+        for b in new:
+            print(f'   {b}  needed by {sorted(missing_total[b])}')
+        sys.exit(1)
+    print(f'OK: no new missing payload pieces ({len(missing_total)} known, listed in {known_file.name})')

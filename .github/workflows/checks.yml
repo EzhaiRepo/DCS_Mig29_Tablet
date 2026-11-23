@@ -2,6 +2,8 @@
 #   - Lua 5.1 syntax check of all mod sources
 #   - build every update ZIP from packs/ with the mod-separation rules
 #   - compare unchanged packs with BASELINE.txt (the released build)
+#   - Lua tests (base modules come from the setup EXE in the build Release, cached)
+#   - release audit: no payload piece missing that tools/known_missing.txt doesn't list
 # The built ZIPs are attached to the run as "update-zips" so the maintainer can fly them.
 # On a tag v*, the same build creates a DRAFT GitHub Release with the ZIPs (publish by hand).
 name: checks
@@ -47,11 +49,36 @@ jobs:
           unzip -q /tmp/assets/*.zip -d .
           gh release download "$BUILD_RELEASE" --repo "$GITHUB_REPOSITORY" --pattern '*.zip' --dir update
 
+      - name: Setup EXE hash from BASELINE.txt
+        id: setup
+        run: echo "sha=$(grep -m1 -- '-Setup.exe' BASELINE.txt | awk '{print $1}')" >> "$GITHUB_OUTPUT"
+
+      - name: Cache the setup EXE (400 MB, downloaded once per setup version)
+        uses: actions/cache@v4
+        with:
+          path: setup-cache
+          key: setup-${{ steps.setup.outputs.sha }}
+
+      - name: Get the setup EXE and extract its Lua files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -f setup-cache/setup.exe ]; then
+            mkdir -p setup-cache
+            gh release download "$BUILD_RELEASE" --repo "$GITHUB_REPOSITORY" --pattern '*-Setup.exe' --dir setup-cache
+            mv setup-cache/*-Setup.exe setup-cache/setup.exe
+          fi
+          echo "${{ steps.setup.outputs.sha }}  setup-cache/setup.exe" | sha256sum -c -
+          python -I tools/setup_files.py setup-cache/setup.exe
+
       - name: Lua tests
         run: python -I tools/run_lua_tests.py
 
       - name: Build all mods (separation rules) and compare with BASELINE.txt
         run: python -I tools/build_packs.py --baseline
+
+      - name: Release audit (no new missing payload pieces)
+        run: python -I tools/release_audit.py setup-cache/setup.exe out --known-missing tools/known_missing.txt
 
       - uses: actions/upload-artifact@v4
         with:
