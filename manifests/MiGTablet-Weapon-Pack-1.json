@@ -1,0 +1,664 @@
+{
+ "baseMax": "0.6.19",
+ "baseMin": "0.6.19",
+ "components": [
+  {
+   "description": "Common weapon runtime and existing JDAM, laser-guided bombs and AGM-88C. Required by optional packs.",
+   "id": "weapons",
+   "name": "Modern weapons — JDAM / LGB / HARM",
+   "requires": [
+    "core"
+   ]
+  },
+  {
+   "description": "SLAM integration, flight-tested by the user.",
+   "id": "slam",
+   "name": "SLAM cruise missile",
+   "requires": [
+    "core",
+    "weapons"
+   ]
+  }
+ ],
+ "dcsVersion": "2.9.31.29434",
+ "files": [
+  {
+   "blob": "blobs/4d88b33da46c321f2a4e4dee6d3ee2d636ca07cc922a13dc97f23dca1b7e146d",
+   "components": [
+    "weapons"
+   ],
+   "hash": "4d88b33da46c321f2a4e4dee6d3ee2d636ca07cc922a13dc97f23dca1b7e146d",
+   "kind": "file",
+   "legacyHashes": [
+    "4d88b33da46c321f2a4e4dee6d3ee2d636ca07cc922a13dc97f23dca1b7e146d"
+   ],
+   "path": "Scripts/MiGTablet/MiGTabletIAM.dll",
+   "root": "sg"
+  },
+  {
+   "blob": "blobs/e5811950053daae1da912071bc13c3af40dc39ad42eba7e87259b85f8e1f0410",
+   "components": [
+    "weapons"
+   ],
+   "hash": "e5811950053daae1da912071bc13c3af40dc39ad42eba7e87259b85f8e1f0410",
+   "kind": "file",
+   "legacyHashes": [
+    "e5811950053daae1da912071bc13c3af40dc39ad42eba7e87259b85f8e1f0410"
+   ],
+   "path": "Scripts/MiGTablet/MiGTabletHARM.dll",
+   "root": "sg"
+  },
+  {
+   "blob": "blobs/b1cb265c10b2cc39b4d24e35047e48ac0480f8153beb8874962ccd7a25d00bac",
+   "components": [
+    "weapons"
+   ],
+   "hash": "b1cb265c10b2cc39b4d24e35047e48ac0480f8153beb8874962ccd7a25d00bac",
+   "kind": "file",
+   "legacyHashes": [
+    "b1cb265c10b2cc39b4d24e35047e48ac0480f8153beb8874962ccd7a25d00bac"
+   ],
+   "path": "Scripts/MiGTablet/IAMConfig.lua",
+   "root": "sg"
+  },
+  {
+   "blob": "blobs/9b7b16dbe9b76bf72fd5253f71ef38784f843540218bb56eb5547e3bcae5eef9",
+   "components": [
+    "weapons"
+   ],
+   "hash": "9b7b16dbe9b76bf72fd5253f71ef38784f843540218bb56eb5547e3bcae5eef9",
+   "kind": "file",
+   "legacyHashes": [
+    "9b7b16dbe9b76bf72fd5253f71ef38784f843540218bb56eb5547e3bcae5eef9"
+   ],
+   "path": "Scripts/MiGTablet/HARMConfig.lua",
+   "root": "sg"
+  },
+  {
+   "blob": "blobs/9b3698b075145a305ffaf58033c75c2955a5b6d850fda77e4570bd522583af23",
+   "components": [
+    "slam"
+   ],
+   "hash": "9b3698b075145a305ffaf58033c75c2955a5b6d850fda77e4570bd522583af23",
+   "kind": "file",
+   "legacyHashes": [
+    "9b3698b075145a305ffaf58033c75c2955a5b6d850fda77e4570bd522583af23"
+   ],
+   "path": "CoreMods/aircraft/MiG-29-Fulcrum/MiGTablet-Cruise/slam.lua",
+   "root": "dcs"
+  },
+  {
+   "blob": "blobs/b7b4eb10931e6d51544495a42a8ebdce13d20ca4e1e26a3c524f5c88244f3343",
+   "components": [
+    "weapons"
+   ],
+   "hash": "b7b4eb10931e6d51544495a42a8ebdce13d20ca4e1e26a3c524f5c88244f3343",
+   "kind": "file",
+   "legacyHashes": [
+    "b7b4eb10931e6d51544495a42a8ebdce13d20ca4e1e26a3c524f5c88244f3343"
+   ],
+   "path": "Scripts/MiGTablet/MiGTabletCruise.dll",
+   "root": "sg"
+  },
+  {
+   "baseHash": "8f0af7e2ba4ac94c6fefa6ae1806016100cb8cfef709042b797e1a982668e2d0",
+   "components": [
+    "weapons"
+   ],
+   "hash": "20ae42e3eef158fe065aefbfdff54524e974e5c707fb99f1a8ae804e3600e989",
+   "kind": "patch",
+   "legacyHashes": [
+    "20ae42e3eef158fe065aefbfdff54524e974e5c707fb99f1a8ae804e3600e989"
+   ],
+   "legacyReverse": [
+    {
+     "length": 17154,
+     "offset": 0
+    },
+    {
+     "length": 305,
+     "offset": 18606
+    },
+    {
+     "blob": "blobs/03dc90ea46cc941cef4981eefa36cb969fb8964dfd734c077f8118148cf7fc0b"
+    },
+    {
+     "length": 49676,
+     "offset": 19380
+    },
+    {
+     "blob": "blobs/0c09d041732fb54ccd670730deebe21566fb0f4ce243b06c04a7948e3187a841"
+    }
+   ],
+   "ops": [
+    {
+     "length": 17154,
+     "offset": 0
+    },
+    {
+     "blob": "blobs/35e4203649e94e01accdb25cfab2680964256df05d37bca43cf3138262e7d2c9"
+    },
+    {
+     "length": 305,
+     "offset": 17154
+    },
+    {
+     "blob": "blobs/fb339c8d30e89ba4b87929b42207294f005d2192b40600c5df4c6af71d159f32"
+    },
+    {
+     "length": 49676,
+     "offset": 17520
+    },
+    {
+     "blob": "blobs/45edfaa9759f0d91a902a999119b562de4a92f9646cbc35933e252eeae866677"
+    }
+   ],
+   "path": "CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua",
+   "root": "dcs",
+   "variants": [
+    {
+     "components": [
+      "weapons",
+      "jdam-er",
+      "scalp",
+      "slam",
+      "umbk"
+     ],
+     "hash": "20ae42e3eef158fe065aefbfdff54524e974e5c707fb99f1a8ae804e3600e989",
+     "ops": [
+      {
+       "length": 17154,
+       "offset": 0
+      },
+      {
+       "blob": "blobs/35e4203649e94e01accdb25cfab2680964256df05d37bca43cf3138262e7d2c9"
+      },
+      {
+       "length": 305,
+       "offset": 17154
+      },
+      {
+       "blob": "blobs/fb339c8d30e89ba4b87929b42207294f005d2192b40600c5df4c6af71d159f32"
+      },
+      {
+       "length": 49676,
+       "offset": 17520
+      },
+      {
+       "blob": "blobs/45edfaa9759f0d91a902a999119b562de4a92f9646cbc35933e252eeae866677"
+      }
+     ]
+    },
+    {
+     "components": [
+      "weapons",
+      "jdam-er",
+      "scalp",
+      "slam"
+     ],
+     "hash": "b68640d8130151a36701958d80996a7da5dc7b056cbf0db5a38b2eb515b7d654",
+     "ops": [
+      {
+       "length": 17154,
+       "offset": 0
+      },
+      {
+       "blob": "blobs/69776a5faf8b81ab30f06aacdc45a437ca9f1a6cd8a134809248d97f49f32771"
+      },
+      {
+       "length": 305,
+       "offset": 17154
+      },
+      {
+       "blob": "blobs/fb339c8d30e89ba4b87929b42207294f005d2192b40600c5df4c6af71d159f32"
+      },
+      {
+       "length": 49676,
+       "offset": 17520
+      },
+      {
+       "blob": "blobs/45edfaa9759f0d91a902a999119b562de4a92f9646cbc35933e252eeae866677"
+      }
+     ]
+    },
+    {
+     "components": [
+      "weapons",
+      "jdam-er",
+      "scalp",
+      "umbk"
+     ],
+     "hash": "c21991b56e577f3923fd71ac2b750fc592254cac8ad685c1a973aa622398f061",
+     "ops": [
+      {
+       "length": 17154,
+       "offset": 0
+      },
+      {
+       "blob": "blobs/c8dc0d151da4b8d77bdb4e61b21364a7d876b99e023569826150e071a4361491"
+      },
+      {
+       "length": 305,
+       "offset": 17154
+      },
+      {
+       "blob": "blobs/fb339c8d30e89ba4b87929b42207294f005d2192b40600c5df4c6af71d159f32"
+      },
+      {
+       "length": 49676,
+       "offset": 17520
+      },
+      {
+       "blob": "blobs/25454ec45f71fd22be917d576afdaeb0cd03590228b22d496f9b1bca66a2fbb7"
+      }
+     ]
+    },
+    {
+     "components": [
+      "weapons",
+      "jdam-er",
+      "slam",
+      "umbk"
+     ],
+     "hash": "2c2eb25f1cf6253f52237a4cee504777ee1f73c469fd74a5768bd7429e6808f7",
+     "ops": [
+      {
+       "length": 17154,
+       "offset": 0
+      },
+      {
+       "blob": "blobs/e5c34c02275147796c0fcefb690c84a69d652a587a062c90f7ac1691ef0769f4"
+      },
+      {
+       "length": 305,
+       "offset": 17154
+      },
+      {
+       "blob": "blobs/fb339c8d30e89ba4b87929b42207294f005d2192b40600c5df4c6af71d159f32"
+      },
+      {
+       "length": 49676,
+       "offset": 17520
+      },
+      {
+       "blob": "blobs/45edfaa9759f0d91a902a999119b562de4a92f9646cbc35933e252eeae866677"
+      }
+     ]
+    },
+    {
+     "components": [
+      "weapons",
+      "scalp",
+      "slam",
+      "umbk"
+     ],
+     "hash": "b8ce7d757700a050381c17f187f60a54bf1a59641647e33ee7445db09a81ddb4",
+     "ops": [
+      {
+       "length": 17154,
+       "offset": 0
+      },
+      {
+       "blob": "blobs/a8a0889a37985c77859244a41f720126266e4b6c4bf345485cfb8d38fa8123ff"
+      },
+      {
+       "length": 305,
+       "offset": 17154
+      },
+      {
+       "blob": "blobs/fb339c8d30e89ba4b87929b42207294f005d2192b40600c5df4c6af71d159f32"
+      },
+      {
+       "length": 49676,
+       "offset": 17520
+      },
+      {
+       "blob": "blobs/45edfaa9759f0d91a902a999119b562de4a92f9646cbc35933e252eeae866677"
+      }
+     ]
+    },
+    {
+     "components": [
+      "weapons",
+      "jdam-er",
+      "scalp"
+     ],
+     "hash": "66b16db89665c22f8fd57f7cdcb2e845ecc80279033bd4c6837c72ac2ef8a893",
+     "ops": [
+      {
+       "length": 17154,
+       "offset": 0
+      },
+      {
+       "blob": "blobs/ec76f8167e484391cef539291046650f5656d940c9f020e38b6436b560bc43b1"
+      },
+      {
+       "length": 305,
+       "offset": 17154
+      },
+      {
+       "blob": "blobs/fb339c8d30e89ba4b87929b42207294f005d2192b40600c5df4c6af71d159f32"
+      },
+      {
+       "length": 49676,
+       "offset": 17520
+      },
+      {
+       "blob": "blobs/25454ec45f71fd22be917d576afdaeb0cd03590228b22d496f9b1bca66a2fbb7"
+      }
+     ]
+    },
+    {
+     "components": [
+      "weapons",
+      "jdam-er",
+      "slam"
+     ],
+     "hash": "8a310c06f0cb25b128bbc5fbd208abc7f3d3a165194cf112bca3b1556db0f026",
+     "ops": [
+      {
+       "length": 17154,
+       "offset": 0
+      },
+      {
+       "blob": "blobs/19e8c0f910638b6ce4a9d0b90176708511aabc350149cfd3ec4652288e78cf0d"
+      },
+      {
+       "length": 305,
+       "offset": 17154
+      },
+      {
+       "blob": "blobs/fb339c8d30e89ba4b87929b42207294f005d2192b40600c5df4c6af71d159f32"
+      },
+      {
+       "length": 49676,
+       "offset": 17520
+      },
+      {
+       "blob": "blobs/45edfaa9759f0d91a902a999119b562de4a92f9646cbc35933e252eeae866677"
+      }
+     ]
+    },
+    {
+     "components": [
+      "weapons",
+      "scalp",
+      "slam"
+     ],
+     "hash": "f2b5fe458ea4083dad16ea8670032557d692e8cb1a8abff2a3c3e84c3b8988a8",
+     "ops": [
+      {
+       "length": 17154,
+       "offset": 0
+      },
+      {
+       "blob": "blobs/a837b7e1a121f4af95b8d653f7a72aeb2fc086b8c646f71f9c09e2db6c537a55"
+      },
+      {
+       "length": 305,
+       "offset": 17154
+      },
+      {
+       "blob": "blobs/fb339c8d30e89ba4b87929b42207294f005d2192b40600c5df4c6af71d159f32"
+      },
+      {
+       "length": 49676,
+       "offset": 17520
+      },
+      {
+       "blob": "blobs/45edfaa9759f0d91a902a999119b562de4a92f9646cbc35933e252eeae866677"
+      }
+     ]
+    },
+    {
+     "components": [
+      "weapons",
+      "jdam-er",
+      "umbk"
+     ],
+     "hash": "dfe148abb7a298ff3e6b94f9cff9d9f0e0ed7a0e14b650b0fc8e86a6001ae7c7",
+     "ops": [
+      {
+       "length": 17154,
+       "offset": 0
+      },
+      {
+       "blob": "blobs/bfe7e4bb38d6062bafa616787d651417cd701b920f173c5c9550852bc3ea7e6a"
+      },
+      {
+       "length": 305,
+       "offset": 17154
+      },
+      {
+       "blob": "blobs/fb339c8d30e89ba4b87929b42207294f005d2192b40600c5df4c6af71d159f32"
+      },
+      {
+       "length": 49676,
+       "offset": 17520
+      },
+      {
+       "blob": "blobs/25454ec45f71fd22be917d576afdaeb0cd03590228b22d496f9b1bca66a2fbb7"
+      }
+     ]
+    },
+    {
+     "components": [
+      "weapons",
+      "scalp",
+      "umbk"
+     ],
+     "hash": "eac4c5fa171286d6b625f11ba4e422c1976b91fb521580a5e8f6040bda79cbf6",
+     "ops": [
+      {
+       "length": 17154,
+       "offset": 0
+      },
+      {
+       "blob": "blobs/c39bc963e3b1d5278aae6c8975125ae1a1ece2cf8e54cbfdde3940de2bf2c97f"
+      },
+      {
+       "length": 305,
+       "offset": 17154
+      },
+      {
+       "blob": "blobs/fb339c8d30e89ba4b87929b42207294f005d2192b40600c5df4c6af71d159f32"
+      },
+      {
+       "length": 49676,
+       "offset": 17520
+      },
+      {
+       "blob": "blobs/25454ec45f71fd22be917d576afdaeb0cd03590228b22d496f9b1bca66a2fbb7"
+      }
+     ]
+    },
+    {
+     "components": [
+      "weapons",
+      "slam",
+      "umbk"
+     ],
+     "hash": "9e639c235218735b1c9fe71f48ffe378ebe6cd5d930f52f4eb57759d303e057f",
+     "ops": [
+      {
+       "length": 17154,
+       "offset": 0
+      },
+      {
+       "blob": "blobs/416ab06678690283739aa7d2190db145f2ca1488c1805f83d4f01622766ef198"
+      },
+      {
+       "length": 305,
+       "offset": 17154
+      },
+      {
+       "blob": "blobs/fb339c8d30e89ba4b87929b42207294f005d2192b40600c5df4c6af71d159f32"
+      },
+      {
+       "length": 49676,
+       "offset": 17520
+      },
+      {
+       "blob": "blobs/45edfaa9759f0d91a902a999119b562de4a92f9646cbc35933e252eeae866677"
+      }
+     ]
+    },
+    {
+     "components": [
+      "weapons",
+      "jdam-er"
+     ],
+     "hash": "c2dcbe127c3731136eed5a2ad7ff475d09507e352ebbbd39da4327ce0a8e3f59",
+     "ops": [
+      {
+       "length": 17154,
+       "offset": 0
+      },
+      {
+       "blob": "blobs/fd459ff0965642b098f7d82d4417dc1ba4b8768e893d03fe24b655f1baca0a5b"
+      },
+      {
+       "length": 305,
+       "offset": 17154
+      },
+      {
+       "blob": "blobs/fb339c8d30e89ba4b87929b42207294f005d2192b40600c5df4c6af71d159f32"
+      },
+      {
+       "length": 49676,
+       "offset": 17520
+      },
+      {
+       "blob": "blobs/25454ec45f71fd22be917d576afdaeb0cd03590228b22d496f9b1bca66a2fbb7"
+      }
+     ]
+    },
+    {
+     "components": [
+      "weapons",
+      "scalp"
+     ],
+     "hash": "ffe6b83d982cc1a0010bb89ba875ea1d5b8caf167472c093fd5a29379a9bccc5",
+     "ops": [
+      {
+       "length": 17154,
+       "offset": 0
+      },
+      {
+       "blob": "blobs/2244ec2f6fe74855785c0fc8a6a79934dd63c542eb088673bc8c5bed8117bb46"
+      },
+      {
+       "length": 305,
+       "offset": 17154
+      },
+      {
+       "blob": "blobs/fb339c8d30e89ba4b87929b42207294f005d2192b40600c5df4c6af71d159f32"
+      },
+      {
+       "length": 49676,
+       "offset": 17520
+      },
+      {
+       "blob": "blobs/25454ec45f71fd22be917d576afdaeb0cd03590228b22d496f9b1bca66a2fbb7"
+      }
+     ]
+    },
+    {
+     "components": [
+      "weapons",
+      "slam"
+     ],
+     "hash": "7c58f1bacd26205970e64b853eab9e3c464bc37accb4fa0ea7e9e2d4ea94f7c9",
+     "ops": [
+      {
+       "length": 17154,
+       "offset": 0
+      },
+      {
+       "blob": "blobs/8099417ccbe441fa580183834ae20dd804cbe6f7316a37e5b938835eef884bbc"
+      },
+      {
+       "length": 305,
+       "offset": 17154
+      },
+      {
+       "blob": "blobs/fb339c8d30e89ba4b87929b42207294f005d2192b40600c5df4c6af71d159f32"
+      },
+      {
+       "length": 49676,
+       "offset": 17520
+      },
+      {
+       "blob": "blobs/45edfaa9759f0d91a902a999119b562de4a92f9646cbc35933e252eeae866677"
+      }
+     ]
+    },
+    {
+     "components": [
+      "weapons",
+      "umbk"
+     ],
+     "hash": "83e6cebf50df14b0436eb9513a8d95cbbed6854bc86009cd97ba12c175c822c8",
+     "ops": [
+      {
+       "length": 17154,
+       "offset": 0
+      },
+      {
+       "blob": "blobs/67ff74df4e36c4141643cb45a91fb3e0ebac4f5a62c40dbde42d754470e0a1fa"
+      },
+      {
+       "length": 305,
+       "offset": 17154
+      },
+      {
+       "blob": "blobs/fb339c8d30e89ba4b87929b42207294f005d2192b40600c5df4c6af71d159f32"
+      },
+      {
+       "length": 49676,
+       "offset": 17520
+      },
+      {
+       "blob": "blobs/25454ec45f71fd22be917d576afdaeb0cd03590228b22d496f9b1bca66a2fbb7"
+      }
+     ]
+    },
+    {
+     "components": [
+      "weapons"
+     ],
+     "hash": "80ec1efcc36407e4ac66789e9e8b788ce4e7eb702fa3e2fc38be50b404662ece",
+     "ops": [
+      {
+       "length": 17154,
+       "offset": 0
+      },
+      {
+       "blob": "blobs/c6061cb51a94b4416afd8fd57a1c14a42318346e84ea7c75ddebc68636fb8004"
+      },
+      {
+       "length": 305,
+       "offset": 17154
+      },
+      {
+       "blob": "blobs/fb339c8d30e89ba4b87929b42207294f005d2192b40600c5df4c6af71d159f32"
+      },
+      {
+       "length": 49676,
+       "offset": 17520
+      },
+      {
+       "blob": "blobs/25454ec45f71fd22be917d576afdaeb0cd03590228b22d496f9b1bca66a2fbb7"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "id": "pack-weapons",
+ "minInstaller": "0.6.20",
+ "packSet": "migtablet-0.6.19",
+ "schema": 1,
+ "updateSchema": 1,
+ "version": "0.6.20.1"
+}

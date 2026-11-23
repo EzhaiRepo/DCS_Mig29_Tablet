@@ -1,0 +1,16 @@
+# Binaries ship as GitHub Release assets, not in git (GitHub refuses files > 100 MB;
+# the setup is ~400 MB). Their SHA-256 hashes are recorded in BASELINE.txt.
+*.exe
+*.zip
+*.dll
+
+# Build / test scratch
+out/
+sandbox*/
+__pycache__/
+*.pyc
+
+# Never commit secrets or local DCS state
+.env
+*.key
+Saved Games/

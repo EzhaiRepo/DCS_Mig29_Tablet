@@ -1,0 +1,190 @@
+{
+ "baseMax": "0.6.19",
+ "baseMin": "0.6.19",
+ "components": [
+  {
+   "description": "Ground-track marker on the native MiG-29A HUD.",
+   "id": "hud-fpv",
+   "name": "HUD flight path marker (20 Hz)",
+   "requires": [
+    "core"
+   ]
+  }
+ ],
+ "dcsVersion": "2.9.31.29434",
+ "files": [
+  {
+   "blob": "blobs/d59cb557ac8d52b9c98afa4d445f5d64c632979b4dc0b0926c844abebdf98d6c",
+   "components": [
+    "hud-fpv"
+   ],
+   "hash": "d59cb557ac8d52b9c98afa4d445f5d64c632979b4dc0b0926c844abebdf98d6c",
+   "kind": "file",
+   "legacyHashes": [
+    "bcd3b3ad02e033cdc5a8cfb6f9ef1907f0b40d2cc26a69c1707cd758c9afb929",
+    "368a13c17e328903153e0b17ffd06b03d646070ba7d2c92183d7299b66979bb2",
+    "9b8d67d724da5891992c255f17c164d7527d7d1e81cb017980ad253b4016c4d7",
+    "d99df05867227d414d5a462ba4d4c97a7077681d7e3da39f5f6bec30591b4081",
+    "6ca0a0c2b1ac312981cd717960c76ee7caee32d5e57f36ee2cf42bdededd21b6"
+   ],
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/FPV/FPVDevice.lua",
+   "root": "dcs"
+  },
+  {
+   "blob": "blobs/4307a3bd19212ce0ddc2f4d48a3ab20a791053966ac80c5cd66ef910892192d2",
+   "components": [
+    "hud-fpv"
+   ],
+   "hash": "4307a3bd19212ce0ddc2f4d48a3ab20a791053966ac80c5cd66ef910892192d2",
+   "kind": "file",
+   "legacyHashes": [
+    "fd7fda4d6ec63693da8aaa8d0129c668acd1ed01bdaf6adb6dd94aa9055d9d0b",
+    "2bf39731b2d9f57a824c237b3836c8162bddcdfa32a014508191f81767f57f1b",
+    "208b101f225076df94c4813e84e3684d069d62302991650ea1370b6b95b3124a",
+    "387606ca55f37514acc6a6536d0fb0ec10d879e25b242590088c240493f07a9e",
+    "55ac38b84606eccbd66d853bc6af3436d71d852259b878936f1137f92fd1eae6",
+    "2142e3f8f75a01dc5d4065bb134bdad923d4f498eb73377106004f30a5ccabc6"
+   ],
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/FPV/FPVPage.lua",
+   "root": "dcs"
+  },
+  {
+   "blob": "blobs/95035292d5c69f36671d219365baffda074ca1a7cae7fa8c7faf4fc8bc437b8a",
+   "components": [
+    "hud-fpv"
+   ],
+   "hash": "95035292d5c69f36671d219365baffda074ca1a7cae7fa8c7faf4fc8bc437b8a",
+   "kind": "file",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/FPV/FPVRegister.lua",
+   "root": "dcs"
+  },
+  {
+   "baseHash": "69c6d6f81d02055edf9d9c458244c026095056dd346b9913a6f7fe18d4db11b0",
+   "components": [
+    "hud-fpv"
+   ],
+   "hash": "57a2eb4717576dcc435544eb2c078d94fc1127d7004904dc4bdce7d1cd887bbe",
+   "kind": "patch",
+   "ops": [
+    {
+     "length": 386,
+     "offset": 0
+    },
+    {
+     "blob": "blobs/ef30c27687e0272c2af1ab0b4d1d2c6f20a8a0ddc0fe3bc22c4d97304bd98a44"
+    }
+   ],
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/Tools.lua",
+   "root": "dcs"
+  },
+  {
+   "baseHash": "8878d9daeef16353af4c1a68f6a2cdd047f54bf0562e9e7735a6dcf1c88331ba",
+   "components": [
+    "hud-fpv"
+   ],
+   "hash": "cb90e5c9657ffab94fdb07307250e3be5a48df6781ec847f2feda532fa188906",
+   "kind": "patch",
+   "ops": [
+    {
+     "length": 167,
+     "offset": 0
+    },
+    {
+     "blob": "blobs/f8184eabadbbb998c55e3fec2ffda420f5aa27b79ea2f36caf0946cee71c0f6b"
+    }
+   ],
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/Displays/HUD/indicator/Subsets/HUD_BASE_page.lua",
+   "root": "dcs"
+  },
+  {
+   "baseHash": "ecc7994cf2902636eb0393a1faad6dd6003a4e6ff1d2d840e5ddb8f4b9c00994",
+   "components": [
+    "hud-fpv"
+   ],
+   "hash": "ecc7994cf2902636eb0393a1faad6dd6003a4e6ff1d2d840e5ddb8f4b9c00994",
+   "kind": "patch",
+   "legacyHashes": [
+    "502079fe44e55a02642b0520250be3542d45466483f08e842e0b3b6cc4dea93a"
+   ],
+   "ops": [
+    {
+     "length": 173,
+     "offset": 0
+    }
+   ],
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/Displays/HUD/indicator/Subsets/HUD_NAV_COMMON_page.lua",
+   "root": "dcs"
+  },
+  {
+   "baseHash": "190ebbfb12625f0f5b28bcf1caa8a81b1410a23ecdab9735ed465b2a40c00ae6",
+   "components": [
+    "hud-fpv"
+   ],
+   "hash": "190ebbfb12625f0f5b28bcf1caa8a81b1410a23ecdab9735ed465b2a40c00ae6",
+   "kind": "patch",
+   "legacyHashes": [
+    "e09cac6a1c1474589878d11c6e6a7b647edd71fc1299628b75c4a8c43a0401cf"
+   ],
+   "ops": [
+    {
+     "length": 168,
+     "offset": 0
+    }
+   ],
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/Displays/HUD/indicator/Subsets/HUD_PITCH_page.lua",
+   "root": "dcs"
+  },
+  {
+   "baseHash": "24f43f62556abcc7b07b126f3a09e887a838559f20b543ae516bc4397da3c38c",
+   "components": [
+    "hud-fpv"
+   ],
+   "hash": "bb70e8486a1f198652e4adcb9d7f4972fc997a3ee1fc42d9fc23ae12d8948b8e",
+   "kind": "patch",
+   "legacyHashes": [
+    "9fdc718f813c15c427759e791257b2de50a2cd4ffaa051e2e1feed6bfb29fae5",
+    "36671412377f8518be2d70183c6bfcbdb2f09972a985b663c082ac360d6ab606"
+   ],
+   "ops": [
+    {
+     "length": 17952,
+     "offset": 0
+    },
+    {
+     "blob": "blobs/554ff800d2cb3f56359fd1ad0a041465e050f364a01abe3172ed212dd69ff078"
+    }
+   ],
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/command_defs.lua",
+   "root": "dcs"
+  },
+  {
+   "baseHash": "d2aa97569cdf9405c2f6a1d1f172a07706bfb9b9fda058e1d130548e2ef8001c",
+   "components": [
+    "hud-fpv"
+   ],
+   "hash": "1a1acbe7f6ab433c8fc91b70954750a191961feb1936b1befad2f253b123cfc7",
+   "kind": "patch",
+   "ops": [
+    {
+     "length": 3582,
+     "offset": 0
+    },
+    {
+     "blob": "blobs/f9eaec3107133fc116010c123ab08c469ac69cab23a53f57976a1ef70bceb2e6"
+    },
+    {
+     "length": 52451,
+     "offset": 3582
+    }
+   ],
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/Displays/HD_Symbology.lua",
+   "root": "dcs"
+  }
+ ],
+ "id": "pack-hud-fpv",
+ "minInstaller": "0.6.24",
+ "packSet": "migtablet-0.6.19",
+ "schema": 1,
+ "updateSchema": 1,
+ "version": "0.3.2"
+}

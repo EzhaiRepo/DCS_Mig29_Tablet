@@ -1,0 +1,337 @@
+{
+ "baseMax": "0.6.19",
+ "baseMin": "0.6.19",
+ "components": [
+  {
+   "description": "Optional restricted tablet browser with on-screen input only, audio and automatic shutdown.",
+   "id": "browser",
+   "name": "Browser (live cockpit)",
+   "requires": [
+    "core"
+   ]
+  }
+ ],
+ "dcsVersion": "2.9.31.29434",
+ "files": [
+  {
+   "blob": "blobs/e4a077cb1563f47c547066d391bb4ee312a250d2ab12c06f4d006120ddaa5e42",
+   "components": [
+    "core"
+   ],
+   "hash": "e4a077cb1563f47c547066d391bb4ee312a250d2ab12c06f4d006120ddaa5e42",
+   "kind": "file",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/Shell.lua",
+   "root": "dcs",
+   "variants": [
+    {
+     "blob": "blobs/2d993a7c5dcde7128499d1d383de686d59af1170ca56c5c119ab91879ea402ab",
+     "components": [
+      "browser",
+      "music"
+     ],
+     "hash": "2d993a7c5dcde7128499d1d383de686d59af1170ca56c5c119ab91879ea402ab"
+    },
+    {
+     "blob": "blobs/2d993a7c5dcde7128499d1d383de686d59af1170ca56c5c119ab91879ea402ab",
+     "components": [
+      "music"
+     ],
+     "hash": "2d993a7c5dcde7128499d1d383de686d59af1170ca56c5c119ab91879ea402ab"
+    },
+    {
+     "blob": "blobs/e4a077cb1563f47c547066d391bb4ee312a250d2ab12c06f4d006120ddaa5e42",
+     "components": [
+      "browser"
+     ],
+     "hash": "e4a077cb1563f47c547066d391bb4ee312a250d2ab12c06f4d006120ddaa5e42"
+    }
+   ]
+  },
+  {
+   "blob": "blobs/0152a281be2df26eaa541775fa51bace01b32bfce97ed00e2a6632ba5aca02d4",
+   "components": [
+    "core"
+   ],
+   "hash": "0152a281be2df26eaa541775fa51bace01b32bfce97ed00e2a6632ba5aca02d4",
+   "kind": "file",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/HomeScreen.lua",
+   "root": "dcs",
+   "variants": [
+    {
+     "blob": "blobs/c18a3f5a0981d8ea79d6cc08f82ab5321b7110e729d34027c8a27b94b0208eac",
+     "components": [
+      "browser",
+      "music"
+     ],
+     "hash": "c18a3f5a0981d8ea79d6cc08f82ab5321b7110e729d34027c8a27b94b0208eac"
+    },
+    {
+     "blob": "blobs/ea2ec84bd5401e19ef29f32804e87449f549e101c85b3a700f1958514cfabff5",
+     "components": [
+      "music"
+     ],
+     "hash": "ea2ec84bd5401e19ef29f32804e87449f549e101c85b3a700f1958514cfabff5"
+    },
+    {
+     "blob": "blobs/87c7b4a526d2d850920a802f8b205ebe509eca1d72e9e9b07af70fd98f376c7e",
+     "components": [
+      "browser"
+     ],
+     "hash": "87c7b4a526d2d850920a802f8b205ebe509eca1d72e9e9b07af70fd98f376c7e"
+    }
+   ]
+  },
+  {
+   "blob": "blobs/d408a4466001d3671ef91543f6ebd592543b522439fac141858b2d915106b565",
+   "components": [
+    "core"
+   ],
+   "hash": "d408a4466001d3671ef91543f6ebd592543b522439fac141858b2d915106b565",
+   "kind": "file",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/ShellPage.lua",
+   "root": "dcs",
+   "variants": [
+    {
+     "blob": "blobs/2f64122cf4601e3fd900efac3536893e19e7b143da42928d9e70acc28abe80f0",
+     "components": [
+      "browser",
+      "music"
+     ],
+     "hash": "2f64122cf4601e3fd900efac3536893e19e7b143da42928d9e70acc28abe80f0"
+    },
+    {
+     "blob": "blobs/76c0001dafe73bd077a017286980a3dbcffa50a035dcd3b856bca969bb3c2c78",
+     "components": [
+      "music"
+     ],
+     "hash": "76c0001dafe73bd077a017286980a3dbcffa50a035dcd3b856bca969bb3c2c78"
+    },
+    {
+     "blob": "blobs/25e2a7e92974a496a3c8ed12d356e9d60063a38f7002d8f448e93a12f0035c47",
+     "components": [
+      "browser"
+     ],
+     "hash": "25e2a7e92974a496a3c8ed12d356e9d60063a38f7002d8f448e93a12f0035c47"
+    }
+   ]
+  },
+  {
+   "blob": "blobs/204429e4884df6221a1dcc124f8b8153a400e5919a3a1def2a1567f6abf7aebc",
+   "components": [
+    "browser"
+   ],
+   "hash": "204429e4884df6221a1dcc124f8b8153a400e5919a3a1def2a1567f6abf7aebc",
+   "kind": "file",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/BrowserRequest.lua",
+   "root": "dcs"
+  },
+  {
+   "blob": "blobs/db0f488fbd89b8bc6dad3c5500f86ccc5ee2c40b80bd67478a833635140f79c4",
+   "components": [
+    "core"
+   ],
+   "hash": "db0f488fbd89b8bc6dad3c5500f86ccc5ee2c40b80bd67478a833635140f79c4",
+   "kind": "file",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/UniversalSettings.lua",
+   "root": "dcs"
+  },
+  {
+   "blob": "blobs/8c3446dd6fcb38af08edced7be0f3fbf0ba25bbddf5fd7b7058207a4a2e0d060",
+   "components": [
+    "browser"
+   ],
+   "hash": "8c3446dd6fcb38af08edced7be0f3fbf0ba25bbddf5fd7b7058207a4a2e0d060",
+   "kind": "file",
+   "path": "Scripts/Hooks/MiGTabletBrowser-hook.lua",
+   "root": "sg"
+  },
+  {
+   "blob": "blobs/2d3748c2d8d0c999226f07ba80544a1336294fd5acf51bacc0d7e9353d9bcf41",
+   "components": [
+    "browser"
+   ],
+   "hash": "2d3748c2d8d0c999226f07ba80544a1336294fd5acf51bacc0d7e9353d9bcf41",
+   "kind": "file",
+   "path": "Scripts/MiGTablet/Browser/BrowserState.lua",
+   "root": "sg"
+  },
+  {
+   "blob": "blobs/c914ac456aaee5f62b570304559ab42db9aeaad17bbf37973afbc44cf4dae9fc",
+   "components": [
+    "browser"
+   ],
+   "hash": "c914ac456aaee5f62b570304559ab42db9aeaad17bbf37973afbc44cf4dae9fc",
+   "kind": "file",
+   "path": "Scripts/MiGTablet/Browser/TextureProbe.lua",
+   "root": "sg"
+  },
+  {
+   "blob": "blobs/1d5b7136f6bf4a68c071146e33fc07b2fed8073e72e13c87edf770151ed29450",
+   "components": [
+    "browser"
+   ],
+   "hash": "1d5b7136f6bf4a68c071146e33fc07b2fed8073e72e13c87edf770151ed29450",
+   "kind": "file",
+   "path": "Scripts/MiGTablet/Browser/index.html",
+   "root": "sg"
+  },
+  {
+   "blob": "blobs/ff1345498694cbeb9a07b404910558d92d78a85c2257f9b62cc75e190ae791f6",
+   "components": [
+    "browser"
+   ],
+   "hash": "ff1345498694cbeb9a07b404910558d92d78a85c2257f9b62cc75e190ae791f6",
+   "kind": "file",
+   "path": "Scripts/MiGTablet/BrowserBridge/MiGTabletBrowserBridge.dll",
+   "root": "sg"
+  },
+  {
+   "blob": "blobs/ade05290f0a931f40583f0969a6f266d7efa394927f1832fba10572ca1f90293",
+   "components": [
+    "browser"
+   ],
+   "hash": "ade05290f0a931f40583f0969a6f266d7efa394927f1832fba10572ca1f90293",
+   "kind": "file",
+   "path": "Scripts/MiGTablet/BrowserBridge/MiGTabletBrowser.dds",
+   "root": "sg"
+  },
+  {
+   "blob": "blobs/2ea1937ae84d2e292e8f822e5abbe2058d6ef4a9c7ca450ee7455ddb2c5acb82",
+   "components": [
+    "browser"
+   ],
+   "hash": "2ea1937ae84d2e292e8f822e5abbe2058d6ef4a9c7ca450ee7455ddb2c5acb82",
+   "kind": "file",
+   "path": "Scripts/MiGTablet/BrowserBridge/BrowserClient.lua",
+   "root": "sg"
+  },
+  {
+   "blob": "blobs/6f2c150f92a1aca8adaa11b7b9eaeb99e027f7829ae9872f303c10268f61732e",
+   "components": [
+    "browser"
+   ],
+   "hash": "6f2c150f92a1aca8adaa11b7b9eaeb99e027f7829ae9872f303c10268f61732e",
+   "kind": "file",
+   "path": "Scripts/MiGTablet/BrowserBridge/Feature.lua",
+   "root": "sg"
+  },
+  {
+   "blob": "blobs/9819614b0fae77899c68e83c98518d66f7843283292c70bfa8eabfac41860799",
+   "components": [
+    "browser"
+   ],
+   "hash": "9819614b0fae77899c68e83c98518d66f7843283292c70bfa8eabfac41860799",
+   "kind": "file",
+   "path": "Scripts/Hooks/MiGTabletLiveBrowser-hook.lua",
+   "root": "sg"
+  },
+  {
+   "blob": "blobs/2651046d7684daa261f1f7675e1d2374ee7029f7375a18699d61aeabb5dfc150",
+   "components": [
+    "browser"
+   ],
+   "hash": "2651046d7684daa261f1f7675e1d2374ee7029f7375a18699d61aeabb5dfc150",
+   "kind": "file",
+   "path": "Scripts/MiGTablet/BrowserBridge/Helper/MiGTabletBrowser.exe",
+   "root": "sg"
+  },
+  {
+   "blob": "blobs/335b4cf844b21663389d9bfd6c897f875641ceb66eef3fb4932386c2c26d0e86",
+   "components": [
+    "browser"
+   ],
+   "hash": "335b4cf844b21663389d9bfd6c897f875641ceb66eef3fb4932386c2c26d0e86",
+   "kind": "file",
+   "path": "Scripts/MiGTablet/BrowserBridge/Helper/MiGTabletBrowser.dll",
+   "root": "sg"
+  },
+  {
+   "blob": "blobs/4d00045a14507338b2ef526da2b59d85c7bf46a59697247bfeb0322801bece75",
+   "components": [
+    "browser"
+   ],
+   "hash": "4d00045a14507338b2ef526da2b59d85c7bf46a59697247bfeb0322801bece75",
+   "kind": "file",
+   "path": "Scripts/MiGTablet/BrowserBridge/Helper/MiGTabletBrowser.runtimeconfig.json",
+   "root": "sg"
+  },
+  {
+   "blob": "blobs/acdd517b951829f763d1255f32df1e6a936cb8623a7ebff6b8b24172dede6bd6",
+   "components": [
+    "browser"
+   ],
+   "hash": "acdd517b951829f763d1255f32df1e6a936cb8623a7ebff6b8b24172dede6bd6",
+   "kind": "file",
+   "path": "Scripts/MiGTablet/BrowserBridge/Helper/Microsoft.Web.WebView2.Core.dll",
+   "root": "sg"
+  },
+  {
+   "blob": "blobs/35879378cb078733af0e13ce6db8f0675593e3c8a10bfb0a5cedb0766f875a59",
+   "components": [
+    "browser"
+   ],
+   "hash": "35879378cb078733af0e13ce6db8f0675593e3c8a10bfb0a5cedb0766f875a59",
+   "kind": "file",
+   "path": "Scripts/MiGTablet/BrowserBridge/Helper/Microsoft.Web.WebView2.WinForms.dll",
+   "root": "sg"
+  },
+  {
+   "blob": "blobs/d3fce90bdeecb08596e377dea6a316354dd8949e32ff09b89d51be00c14e21b6",
+   "components": [
+    "browser"
+   ],
+   "hash": "d3fce90bdeecb08596e377dea6a316354dd8949e32ff09b89d51be00c14e21b6",
+   "kind": "file",
+   "path": "Scripts/MiGTablet/BrowserBridge/Helper/WebView2Loader.dll",
+   "root": "sg"
+  },
+  {
+   "blob": "blobs/0af8f1b807512aae39c2ac1aa4d0cae65cabecb6fd554b8439a5162a0d6eca55",
+   "components": [
+    "browser"
+   ],
+   "hash": "0af8f1b807512aae39c2ac1aa4d0cae65cabecb6fd554b8439a5162a0d6eca55",
+   "kind": "file",
+   "path": "Scripts/MiGTablet/BrowserBridge/Helper/LICENSE.txt",
+   "root": "sg"
+  },
+  {
+   "blob": "blobs/b104439b8391284e0737b5e364d2dcc4de4d4d30a83ec507cd0fca2d8dbd5a5e",
+   "components": [
+    "browser"
+   ],
+   "hash": "b104439b8391284e0737b5e364d2dcc4de4d4d30a83ec507cd0fca2d8dbd5a5e",
+   "kind": "file",
+   "path": "Scripts/MiGTablet/BrowserBridge/Helper/local.html",
+   "root": "sg"
+  },
+  {
+   "blob": "blobs/514163256deef1bb059777b169dc0ed7d39cc1e009e8138f383f18ab6142ae83",
+   "components": [
+    "core"
+   ],
+   "hash": "514163256deef1bb059777b169dc0ed7d39cc1e009e8138f383f18ab6142ae83",
+   "kind": "file",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/HomeScreenPage.lua",
+   "root": "dcs",
+   "variants": [
+    {
+     "blob": "blobs/633b35d60e20294172aae866184465db3549c7938be64ef3358c4bd7107a6e1c",
+     "components": [
+      "music"
+     ],
+     "hash": "633b35d60e20294172aae866184465db3549c7938be64ef3358c4bd7107a6e1c"
+    }
+   ]
+  }
+ ],
+ "id": "pack-browser-probe",
+ "minInstaller": "0.6.19",
+ "packSet": "migtablet-0.6.19",
+ "requiresUpdates": {
+  "pack-core-ui": "0.6.23"
+ },
+ "schema": 1,
+ "updateSchema": 1,
+ "version": "1.5.1"
+}

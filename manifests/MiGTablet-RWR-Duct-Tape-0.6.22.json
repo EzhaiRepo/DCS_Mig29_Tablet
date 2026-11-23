@@ -1,0 +1,407 @@
+{
+ "baseMax": "0.6.19",
+ "baseMin": "0.6.19",
+ "components": [
+  {
+   "description": "Optional replacement receiver; shared HDD/tablet contacts and HARM SP. Requires Core. Keeps tablet cockpit model.",
+   "id": "rwr",
+   "name": "RWR + Duct Tape",
+   "requires": [
+    "core"
+   ]
+  }
+ ],
+ "dcsVersion": "2.9.31.29434",
+ "files": [
+  {
+   "baseHash": "f9c835938812a61ab38658e2db0827cde340d6a301551e91a36eb57a7fae4888",
+   "components": [
+    "rwr"
+   ],
+   "hash": "e8313c69719d8eb09cae6daa3348dc0e755fe9c5221a2aad4816e203281ff622",
+   "kind": "patch",
+   "legacyHashes": [
+    "f9c835938812a61ab38658e2db0827cde340d6a301551e91a36eb57a7fae4888"
+   ],
+   "legacyReverse": [
+    {
+     "length": 8564,
+     "offset": 0
+    }
+   ],
+   "ops": [
+    {
+     "length": 3223,
+     "offset": 0
+    },
+    {
+     "blob": "blobs/312515add9ec5d4a2c4d3529f35079bd6afbd34b515c573dfe560aef06506a3e"
+    },
+    {
+     "length": 5312,
+     "offset": 3252
+    }
+   ],
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/ASE/L006LM/lamps.lua",
+   "root": "dcs"
+  },
+  {
+   "baseHash": "062846ab428ec6123f2fa11a3c06dffcfcfb45c17859371047fdb3024bbfb36b",
+   "components": [
+    "rwr"
+   ],
+   "hash": "a272e0d99c964a2da8ba492436a14da70f7ce650e73c2f5014e35a187a9c5629",
+   "kind": "patch",
+   "legacyHashes": [
+    "062846ab428ec6123f2fa11a3c06dffcfcfb45c17859371047fdb3024bbfb36b"
+   ],
+   "legacyReverse": [
+    {
+     "length": 225,
+     "offset": 0
+    }
+   ],
+   "ops": [
+    {
+     "blob": "blobs/a272e0d99c964a2da8ba492436a14da70f7ce650e73c2f5014e35a187a9c5629"
+    }
+   ],
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/Displays/HDD/indicator/Subsets/HDD_TACT_page.lua",
+   "root": "dcs"
+  },
+  {
+   "blob": "blobs/d218e9cf0268550739b8496196da1e77907b68cb76fa821c7fe26fb847400538",
+   "components": [
+    "rwr"
+   ],
+   "hash": "d218e9cf0268550739b8496196da1e77907b68cb76fa821c7fe26fb847400538",
+   "kind": "file",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiG29Rwr/Audio.lua",
+   "root": "dcs"
+  },
+  {
+   "blob": "blobs/63f812bcd81abed30b29e8f160ed0baf457b4eb9293b081d913f64e8a95e0a3a",
+   "components": [
+    "rwr"
+   ],
+   "hash": "63f812bcd81abed30b29e8f160ed0baf457b4eb9293b081d913f64e8a95e0a3a",
+   "kind": "file",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiG29Rwr/HddFont.lua",
+   "root": "dcs"
+  },
+  {
+   "blob": "blobs/0bdf46c93558a52dd5ce572ec947341b9c070a46ba4bae895e2c653e30e5f31d",
+   "components": [
+    "rwr"
+   ],
+   "hash": "0bdf46c93558a52dd5ce572ec947341b9c070a46ba4bae895e2c653e30e5f31d",
+   "kind": "file",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiG29Rwr/LegacyRwrDisabled.lua",
+   "root": "dcs"
+  },
+  {
+   "blob": "blobs/b05f5dce5bd24c79d9b59dc5b77c59f2c025358c6dd12eff246391ac60a7ebd6",
+   "components": [
+    "rwr"
+   ],
+   "hash": "b05f5dce5bd24c79d9b59dc5b77c59f2c025358c6dd12eff246391ac60a7ebd6",
+   "kind": "file",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiG29Rwr/PanelControls.lua",
+   "root": "dcs"
+  },
+  {
+   "blob": "blobs/dae09df116e9de75cac8b9088ecfb58fb93043f3030c945fbdbe1ff11cd866bd",
+   "components": [
+    "rwr"
+   ],
+   "hash": "dae09df116e9de75cac8b9088ecfb58fb93043f3030c945fbdbe1ff11cd866bd",
+   "kind": "file",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiG29Rwr/receiver.lua",
+   "root": "dcs"
+  },
+  {
+   "blob": "blobs/78e2f63cbc393216477b3c3fd8df00b20231c90289d901877f8c1aee2a23866c",
+   "components": [
+    "rwr"
+   ],
+   "hash": "78e2f63cbc393216477b3c3fd8df00b20231c90289d901877f8c1aee2a23866c",
+   "kind": "file",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiG29Rwr/ReceiverContacts.lua",
+   "root": "dcs"
+  },
+  {
+   "blob": "blobs/da13cbddd0d02a23d11f295b9a5f55c8dfe6e46140f1cda991de1bbcc9ee9c95",
+   "components": [
+    "rwr"
+   ],
+   "hash": "da13cbddd0d02a23d11f295b9a5f55c8dfe6e46140f1cda991de1bbcc9ee9c95",
+   "kind": "file",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiG29Rwr/RwrHddDevice.lua",
+   "root": "dcs"
+  },
+  {
+   "blob": "blobs/c8a064c62037de086b2ab4e5be2f5f666e410d5c89f2f26bf45de08fe94d4c11",
+   "components": [
+    "rwr"
+   ],
+   "hash": "c8a064c62037de086b2ab4e5be2f5f666e410d5c89f2f26bf45de08fe94d4c11",
+   "kind": "file",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiG29Rwr/RwrHddPage.lua",
+   "root": "dcs"
+  },
+  {
+   "blob": "blobs/35284f65233754c3025b151a4bc40d16b331389df948eb755f6f3e1a8aa08475",
+   "components": [
+    "rwr"
+   ],
+   "hash": "35284f65233754c3025b151a4bc40d16b331389df948eb755f6f3e1a8aa08475",
+   "kind": "file",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiG29Rwr/RwrSupply.lua",
+   "root": "dcs"
+  },
+  {
+   "blob": "blobs/850449ddd32571bb4866481af195883148604e26445b322b91b8e11791ea3c63",
+   "components": [
+    "rwr"
+   ],
+   "hash": "850449ddd32571bb4866481af195883148604e26445b322b91b8e11791ea3c63",
+   "kind": "file",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiG29Rwr/ThreatFont.lua",
+   "root": "dcs"
+  },
+  {
+   "blob": "blobs/c57f99322e3a775fcf0795b1324a1c98f1d450a97f8d747690ad0dd8c23c9231",
+   "components": [
+    "rwr"
+   ],
+   "hash": "c57f99322e3a775fcf0795b1324a1c98f1d450a97f8d747690ad0dd8c23c9231",
+   "kind": "file",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiG29Rwr/assets/f16_rwr_font.tga",
+   "root": "dcs"
+  },
+  {
+   "blob": "blobs/bd0e7d047c69e8bb61ceb2c3b45caf19163049ad6af2cfdee376dfb5ab2cbc91",
+   "components": [
+    "rwr"
+   ],
+   "hash": "bd0e7d047c69e8bb61ceb2c3b45caf19163049ad6af2cfdee376dfb5ab2cbc91",
+   "kind": "file",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiG29Rwr/assets/hdd_font.dds",
+   "root": "dcs"
+  },
+  {
+   "blob": "blobs/51f3fda2e7c49136666b904a58257143056ddccceb7373309d626238fa9f6651",
+   "components": [
+    "rwr"
+   ],
+   "hash": "51f3fda2e7c49136666b904a58257143056ddccceb7373309d626238fa9f6651",
+   "kind": "file",
+   "path": "Mods/tech/MiG29Rwr-Audio/entry.lua",
+   "root": "sg"
+  },
+  {
+   "blob": "blobs/60f7e5db11c9eaba64f47ec7bff2238adbe15b925481409d26f7096d93cbecee",
+   "components": [
+    "rwr"
+   ],
+   "hash": "60f7e5db11c9eaba64f47ec7bff2238adbe15b925481409d26f7096d93cbecee",
+   "kind": "file",
+   "path": "Mods/tech/MiG29Rwr-Audio/Sounds/SOURCE.txt",
+   "root": "sg"
+  },
+  {
+   "blob": "blobs/ff4003040c02644627ec9fd09f0d6d5918b9eac8396068c7ac20c898cd6d0438",
+   "components": [
+    "rwr"
+   ],
+   "hash": "ff4003040c02644627ec9fd09f0d6d5918b9eac8396068c7ac20c898cd6d0438",
+   "kind": "file",
+   "path": "Mods/tech/MiG29Rwr-Audio/Sounds/sdef/MiG29Rwr/RWR/Launch.sdef",
+   "root": "sg"
+  },
+  {
+   "blob": "blobs/71dba43e0eb75b044b897e62a3fb0a7bbd8980beb9507b2b781edc496c0a1fc5",
+   "components": [
+    "rwr"
+   ],
+   "hash": "71dba43e0eb75b044b897e62a3fb0a7bbd8980beb9507b2b781edc496c0a1fc5",
+   "kind": "file",
+   "path": "Mods/tech/MiG29Rwr-Audio/Sounds/sdef/MiG29Rwr/RWR/Lock.sdef",
+   "root": "sg"
+  },
+  {
+   "blob": "blobs/6bb0fdb0b064acd8861b562a4ef2322415b6948fcb32d6068687e93061648f09",
+   "components": [
+    "rwr"
+   ],
+   "hash": "6bb0fdb0b064acd8861b562a4ef2322415b6948fcb32d6068687e93061648f09",
+   "kind": "file",
+   "path": "Mods/tech/MiG29Rwr-Audio/Sounds/sdef/MiG29Rwr/RWR/New.sdef",
+   "root": "sg"
+  },
+  {
+   "blob": "blobs/3b2740389c70a28e69c6a1c1d9b02392d7c2d6e962c2632d6ddd9736dfdc998e",
+   "components": [
+    "rwr"
+   ],
+   "hash": "3b2740389c70a28e69c6a1c1d9b02392d7c2d6e962c2632d6ddd9736dfdc998e",
+   "kind": "file",
+   "path": "Mods/tech/MiG29Rwr-Audio/Sounds/Effects/MiG29Rwr/RWR/Launch.wav",
+   "root": "sg"
+  },
+  {
+   "blob": "blobs/a56c1a89ed56db148a5a1581a2c23e7ff9c93a1f0c40e027f851f371a701f262",
+   "components": [
+    "rwr"
+   ],
+   "hash": "a56c1a89ed56db148a5a1581a2c23e7ff9c93a1f0c40e027f851f371a701f262",
+   "kind": "file",
+   "path": "Mods/tech/MiG29Rwr-Audio/Sounds/Effects/MiG29Rwr/RWR/Lock.wav",
+   "root": "sg"
+  },
+  {
+   "blob": "blobs/a48e17454035e66bda04a163ce3dcfb1dc1ab5c93162347d885e9e4f70486685",
+   "components": [
+    "rwr"
+   ],
+   "hash": "a48e17454035e66bda04a163ce3dcfb1dc1ab5c93162347d885e9e4f70486685",
+   "kind": "file",
+   "path": "Mods/tech/MiG29Rwr-Audio/Sounds/Effects/MiG29Rwr/RWR/New.wav",
+   "root": "sg"
+  },
+  {
+   "blob": "blobs/5e36d63d9bd5fd1acc3b62f2fac630e36e954985b17b2e1a781c7189f7855e6e",
+   "components": [
+    "rwr"
+   ],
+   "hash": "5e36d63d9bd5fd1acc3b62f2fac630e36e954985b17b2e1a781c7189f7855e6e",
+   "kind": "file",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Liveries/Cockpit_MiG-29A-Fulcrum-Tablet-RWR/default/description.lua",
+   "root": "dcs"
+  },
+  {
+   "blob": "blobs/67a9cba51186dbb0741b4422a0bb34c33a881d0d8e60157326b44dfbf213e643",
+   "components": [
+    "rwr"
+   ],
+   "hash": "67a9cba51186dbb0741b4422a0bb34c33a881d0d8e60157326b44dfbf213e643",
+   "kind": "file",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Liveries/Cockpit_MiG-29A-Fulcrum-Tablet-RWR/default_low/description.lua",
+   "root": "dcs"
+  },
+  {
+   "blob": "blobs/b3e8e73b51284fd05751dfbba2be6e323ee649402872f3c244165d300b1a9c62",
+   "components": [
+    "rwr"
+   ],
+   "hash": "b3e8e73b51284fd05751dfbba2be6e323ee649402872f3c244165d300b1a9c62",
+   "kind": "file",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Liveries/Cockpit_MiG-29A-Fulcrum-Tablet-RWR/default_medium/description.lua",
+   "root": "dcs"
+  },
+  {
+   "blob": "blobs/a787b365091696693425e746e77e450ac50876bbade260258da8aa0843c2f02f",
+   "components": [
+    "rwr"
+   ],
+   "hash": "a787b365091696693425e746e77e450ac50876bbade260258da8aa0843c2f02f",
+   "kind": "file",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Liveries/Cockpit_MiG-29A-Fulcrum-Tablet-RWR/english/description.lua",
+   "root": "dcs"
+  },
+  {
+   "blob": "blobs/7b9e1aca46869e9a22bba419081b3a6aab9686d455eebfdb295363fc92586579",
+   "components": [
+    "rwr"
+   ],
+   "hash": "7b9e1aca46869e9a22bba419081b3a6aab9686d455eebfdb295363fc92586579",
+   "kind": "file",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Liveries/Cockpit_MiG-29A-Fulcrum-Tablet-RWR/english_low/description.lua",
+   "root": "dcs"
+  },
+  {
+   "blob": "blobs/4f0f8e2fa882f4355c70abbde02e9bc85ad1929c9c0734fa8147c67394db541e",
+   "components": [
+    "rwr"
+   ],
+   "hash": "4f0f8e2fa882f4355c70abbde02e9bc85ad1929c9c0734fa8147c67394db541e",
+   "kind": "file",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Liveries/Cockpit_MiG-29A-Fulcrum-Tablet-RWR/english_medium/description.lua",
+   "root": "dcs"
+  },
+  {
+   "blob": "blobs/2d8f6db59fd59795e6dbccaeca1f88125ef60c590e75ca9558252015e170c210",
+   "components": [
+    "rwr"
+   ],
+   "hash": "2d8f6db59fd59795e6dbccaeca1f88125ef60c590e75ca9558252015e170c210",
+   "kind": "file",
+   "legacyHashes": [],
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Textures/MiG29Rwr/migtab_tape_base.dds",
+   "root": "dcs"
+  },
+  {
+   "blob": "blobs/51b8c75a3c8940a49de9e2e7c37e91bd335fa3aa3d33a4aa74f28979b12e38e7",
+   "components": [
+    "rwr"
+   ],
+   "hash": "51b8c75a3c8940a49de9e2e7c37e91bd335fa3aa3d33a4aa74f28979b12e38e7",
+   "kind": "file",
+   "legacyHashes": [],
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Textures/MiG29Rwr/migtab_tape_normal.dds",
+   "root": "dcs"
+  },
+  {
+   "blob": "blobs/4048c2a92e82e74705dba9533b5b82048db6d6bd310fc76dfb96b3bb6f80d777",
+   "components": [
+    "rwr"
+   ],
+   "hash": "4048c2a92e82e74705dba9533b5b82048db6d6bd310fc76dfb96b3bb6f80d777",
+   "kind": "file",
+   "legacyHashes": [],
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Textures/MiG29Rwr/migtab_tape_roughmet.dds",
+   "root": "dcs"
+  }
+ ],
+ "id": "pack-rwr",
+ "minInstaller": "0.6.24",
+ "packSet": "migtablet-0.6.19",
+ "schema": 1,
+ "sharedPayloads": [
+  {
+   "blob": "blobs/011a60946c5f7fd68fab0e0288ee9eff2387be18466f44906783a70a38e89492"
+  },
+  {
+   "blob": "blobs/03923c5900234601eb1e1ddcc85f7d5bfa6fe17e7cc5c1a7449dfd8463809eb6"
+  },
+  {
+   "blob": "blobs/4aa0d373599d6773b6e260d6fa2745514650948ab18b5b39a8a21a7203fdd93f"
+  },
+  {
+   "blob": "blobs/51b8c75a3c8940a49de9e2e7c37e91bd335fa3aa3d33a4aa74f28979b12e38e7"
+  },
+  {
+   "blob": "blobs/53e8e674f9bd4afabaeb9b049a59c53943021dd6c5999b4523895a312c2e96d5"
+  },
+  {
+   "blob": "blobs/61706721dc84fa68e7ae3e7e8777bc5903ec19a9017543f62d2fa99c405c4645"
+  },
+  {
+   "blob": "blobs/6c1a6d1179e60da20f5832d27e4bc8337310a8cc7be8e598df0715e20e900040"
+  },
+  {
+   "blob": "blobs/862063c3be7973ea8b2abb696d6a76a76abe57f77243833b5b03c255f01849b5"
+  },
+  {
+   "blob": "blobs/8d61d642535e5f597f59fc41783d0640df22aa672ab4195b59580296218b2f47"
+  },
+  {
+   "blob": "blobs/cbb369707693f13117db688b7fe02c91f74e8330a9194ca3cae3058dff597805"
+  },
+  {
+   "blob": "blobs/d96e339bd9803f034fa8e3455c537f9dacdb58a5a6fc6d974ca1ac507a66c894"
+  }
+ ],
+ "updateSchema": 1,
+ "version": "0.6.22"
+}
