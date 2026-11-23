@@ -1,4 +1,4 @@
-# Coordination board
+﻿# Coordination board
 
 The shared "who is doing what right now" page for the maintainer, Bishop, Codex and
 Claude. Everyone reads it before starting and updates it on their branch when starting
@@ -14,7 +14,7 @@ Files someone is editing right now. Don't edit a locked file; ask the holder und
 
 | File | Held by | Since | For |
 |---|---|---|---|
-| (none) | | | |
+| packs/Night-Vision/pack.json | codex | 2026-11-23 | Native NVG test pack |
 
 ## Now
 
@@ -56,3 +56,4 @@ receiver has acted on it.
   GitHub checks (#18), HARM export fix Core UI 0.6.29.2 (#19).
 - 2026-11-23 claude: Weapon Pack 2 / Static Stickers / MiG-29 AM removed from the repo,
   the Releases and history.
+
