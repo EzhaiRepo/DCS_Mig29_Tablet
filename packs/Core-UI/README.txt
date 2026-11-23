@@ -1,3 +1,10 @@
+MiGTablet Core UI 0.6.29.2 (update family pack-core-ui)
+
+HARM threat list now respects the server's object-export setting (issue #8). When a
+multiplayer server blocks object export, the HARM resolver no longer reads the mission's
+units, the same as the air-defence page already did. Everything else is unchanged from 0.6.29.1.
+
+----- earlier notes -----
 MiGTablet Core UI 0.6.29.1 (update family pack-core-ui)
 
 Same as 0.6.29, but the airport-name tap is now also in the copy of device.lua that the

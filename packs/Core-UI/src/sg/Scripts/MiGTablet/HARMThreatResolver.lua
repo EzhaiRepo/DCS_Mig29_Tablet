@@ -37,6 +37,9 @@ function M:observeWorld(name,typ)
  local list=self.world[code]or{};self.world[code]=list;add(list,typ)
 end
 function M:scanWorld()
+ -- Core UI 0.6.29.2: respect the server's export setting, like ExportAD.lua does.
+ -- When object export is blocked, forget what was read before and read nothing.
+ if self.api('LoIsObjectExportAllowed')~=true then self.world={};return end
  local objects=self.api('LoGetWorldObjects','units')
  if type(objects)~='table'then return end
  for _,o in pairs(objects)do if type(o)=='table'then self:observeWorld(o.Name,o.Type)end end
