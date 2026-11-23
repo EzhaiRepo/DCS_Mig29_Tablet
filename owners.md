@@ -35,12 +35,12 @@ merge their own pull requests.
 | HUD FPV overlay | `packs/HUD-FPV` | codex | The planned gun pipper would be a new component here (#12). |
 | Experimental FBW | `packs/Experimental-FBW` | codex | |
 | RWR duct tape | `packs/RWR-Duct-Tape` | bishop | |
-| Weapon Pack 1 / 2 | `packs/Weapon-Pack-1`, `packs/Weapon-Pack-2` | bishop | |
+| Weapon Pack 1 | `packs/Weapon-Pack-1` | bishop | Weapon Pack 2 is not part of the project at the moment. |
 | Base weapon logic | weapon integration in the setup payload and the weapon packs | bishop | |
 | Tablet model and cockpit modelling | model files in the setup payload (cockpit EDM, tablet model) | bishop | Binary; lives in the assets Release, not in git. |
 | Air-to-air refuel | not in any pack yet | bishop | New pack when it starts: `packs/Air-Refuel`. |
 | Browser / Music | `packs/Browser`, `packs/Music` | maintainer | No active owner; ask before changing. |
-| Static Stickers / Sticker Generator | (retired from the current build) | maintainer | Out of the current build. |
+| Static Stickers / Sticker Generator, Weapon Pack 2, MiG-29 AM | not in this repository | maintainer | Not part of the project at the moment. |
 | Installer (Setup EXE, update format) | setup payload | codex | Binary only in this repo; source not yet here (#10). |
 | Release tooling, manifests, BASELINE, install tests | `tools/`, `manifests/`, `BASELINE.txt` | claude | |
 | Docs | `README.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, this file | maintainer | Anyone may propose edits. |

@@ -18,7 +18,8 @@ file version say 0.6.24.
 | Browser | 1.5.1 |
 | Music | 1.5.2 |
 
-Static Stickers and Sticker Generator are not part of this build.
+Not part of the project at the moment: Static Stickers, Sticker Generator, Weapon Pack 2
+and anything MiG-29 AM related.
 
 ### Core UI 0.6.30 (Mirror Test), codex
 - Test build on top of 0.6.29.1; changes `device.lua` and `page.lua`.
