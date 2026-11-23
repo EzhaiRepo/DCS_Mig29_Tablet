@@ -1,0 +1,11 @@
+    -- A zero displacement leaves every stock controller and parent in place.
+    -- Only the HUD attitude roots receive the optional off-glass displacement.
+    if self_id == hd_id.HUD and parent == nil and
+       (name == "BasePitchSubset_PH" or name == "CenterReticle_PH" or
+        name == "Plane_PH_rot" or name == "Plane_PH_" or name == "BankAngle_PH") then
+        local gated = {}
+        for index, controller in ipairs(controllers or {}) do gated[index] = controller end
+        gated[#gated+1] = {"move_up_down_using_parameter", 0, 10}
+        placeholder.element_params = {"MIGTAB_HUD_TRUE"}
+        placeholder.controllers = gated
+    end

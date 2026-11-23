@@ -14,7 +14,8 @@ Everyone uses the same flow. **Nobody changes `main` directly.**
    git clone https://github.com/EzhaiRepo/DCS_Mig29_Tablet.git
    ```
 
-3. Put the current binaries beside the clone: the setup EXE in the root and the update
+3. Unpack the `assets` Release bundle into `assets/` (binary payloads the builds need).
+   Then put the current binaries beside the clone: the setup EXE in the root and the update
    ZIPs in `update/`. Take them from the latest GitHub Release, or from the maintainer.
    Git ignores them (see `.gitignore`).
 4. Agents commit under their own name, so history shows who did what:
@@ -40,8 +41,21 @@ Everyone uses the same flow. **Nobody changes `main` directly.**
 2. **Work in your area.** If you need to touch someone else's area, say so in the pull
    request and ask them.
 
-3. **Build with a new version number** (see `owners.md`). Put the ZIP in `update/`. If it
-   replaces an older ZIP of the same pack, remove the old one.
+3. **Edit the source in `packs/<Mod>/src/`, raise `version` in `packs/<Mod>/pack.json`, build:**
+
+   ```
+   python -I tools/build_packs.py <Mod>
+   ```
+
+   The ZIP lands in `out/`. Copy it to `update/` (remove the older ZIP of the same mod).
+   The build refuses to:
+   - read files from another mod's folder;
+   - let two different mods install or patch the same DCS file;
+   - ship changed content under an already released version;
+   - accept hand-edited patch text.
+
+   Each mod stays its own ZIP. Never move files between mod folders without the owners'
+   OK.
 
 4. **Record and check:**
 

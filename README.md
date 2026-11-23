@@ -20,6 +20,8 @@ your download.
 
 | Path | What |
 |---|---|
+| `packs/<Mod>/` | Source of each update ZIP, one folder per mod: `src/` installed files, `patches/` text added to stock DCS files, `pack.json` install records. |
+| `assets/` | Binary payloads (DLL, textures, models, sounds); not in git, downloaded from the `assets` Release. |
 | `manifests/` | Install records of the setup and every update pack (generated). |
 | `BASELINE.txt` | Hash list of the binaries of this build (generated). |
 | `tools/` | Snapshot, audit and sandbox install-test scripts (Python 3). |
@@ -28,7 +30,8 @@ your download.
 | `CHANGELOG.md` | What changed per version. |
 
 The binaries themselves (setup EXE, update ZIPs) are **not** in git; they are attached
-to GitHub Releases. Pack source code will be added pack by pack.
+to GitHub Releases. `python -I tools/build_packs.py` rebuilds every ZIP from `packs/`;
+for the current build the result is byte-identical to the shipped ZIPs.
 
 ## Credits
 

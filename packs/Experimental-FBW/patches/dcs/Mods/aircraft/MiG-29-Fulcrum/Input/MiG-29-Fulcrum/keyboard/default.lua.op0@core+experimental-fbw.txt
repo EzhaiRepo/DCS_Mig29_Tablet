@@ -1,0 +1,702 @@
+local cockpit = folder.."../../../Cockpit/Scripts/"
+dofile(cockpit.."devices.lua")
+dofile(cockpit.."command_defs.lua")
+
+-- MiG-29A Fulcrum
+
+local res = external_profile("Config/Input/Aircrafts/common_keyboard_binding.lua")
+
+-- *** extends button action with default NWS action, as asked for compatibility with the lessons. *** --
+local lockOn_nws_combo_button = {}
+if defaultDeviceAssignmentFor("lock_aircraft") ~= nil then
+	lockOn_nws_combo_button = defaultDeviceAssignmentFor("lock_aircraft")
+end
+table.insert (lockOn_nws_combo_button,{key = 'Q',	reformers = {'LAlt'}})
+-- ***
+
+
+join(res.keyCommands,{
+
+---------------------------------------------
+-- Cheat ------------------------------------
+---------------------------------------------
+{	combos = {{key = 'Home',	reformers = {'LWin'}}},				down = iCommandEnginesStart,													name = _('29Fulcrum:Inp:Auto Start'),	category = _('Cheat')},
+{	combos = {{key = 'End',		reformers = {'LWin'}}},				down = iCommandEnginesStop,														name = _('29Fulcrum:Inp:Auto Stop'),	category = _('Cheat')},
+{	combos = {{key = 'R',		reformers = {'LWin','LShift'}}},	down = device_commands.Action_10,	cockpit_device_id = 0,	value_down = 1.0,	name = _('29Fulcrum:Inp:Recorder On'),	category = _('Cheat')},
+{	combos = {{key = 'R',		reformers = {'LAlt','LShift'}}},	down = device_commands.Action_11,	cockpit_device_id = 0,	value_down = 1.0,	name = _('29Fulcrum:Inp:Recorder Off'),	category = _('Cheat')},
+
+------------------------------------------------
+-- General -------------------------------------
+------------------------------------------------
+{	combos = {{key = 'P',	reformers = {'RShift'}}},		down = iCommandCockpitShowPilotOnOff,	name = _('29Fulcrum:Inp:Show Pilot Body'),			category = _('General')},
+{	combos = {{key = '\'',	reformers = {'RShift'}}},		down = iCommandDebriefing,				name = _('29Fulcrum:Inp:Debriefing Window'),		category = _('General')},
+{	combos = defaultDeviceAssignmentFor("plane_eject"),		down = iCommandPlaneEject,				name = _('29Fulcrum:Inp:Eject'),					category = _('Systems')},
+{	combos = {{key = 'M',	reformers = {'RWin'}}},			down = iCommandToggleMirrors,			name = _('29Fulcrum:Inp:Mirrors - toggle(ALL)'),	category = _('General')},
+{	combos = {{key = 'M',	reformers = {'LCtrl'}}},		down = cpt_mech_commands.MirrorLeft_ITER,	cockpit_device_id = devices.CPT_MECH,		value_down =  1.0,					name = _('29Fulcrum:Inp:Mirrors - toggle(LEFT)'),	category = _('General')},
+{	combos = {{key = 'M',	reformers = {'LShift'}}},		down = cpt_mech_commands.MirrorCenter_ITER,	cockpit_device_id = devices.CPT_MECH,		value_down =  1.0,					name = _('29Fulcrum:Inp:Mirrors - toggle(CENTER)'),	category = _('General')},
+{	combos = {{key = 'M',	reformers = {'LAlt'}}},			down = cpt_mech_commands.MirrorRight_ITER,	cockpit_device_id = devices.CPT_MECH,		value_down =  1.0,					name = _('29Fulcrum:Inp:Mirrors - toggle(RIGHT)'),	category = _('General')},
+{	combos = {{key = 'M',	reformers = {'RAlt'}}},			down = cpt_mech_commands.LeftMirrorReset,	cockpit_device_id = devices.CPT_MECH,		value_down =  1.0,					name = _('29Fulcrum:Inp:Mirrors - reset(LEFT)'),	category = _('General')},
+{	combos = {{key = 'M',	reformers = {'RShift'}}},		down = cpt_mech_commands.CenterMirrorReset,	cockpit_device_id = devices.CPT_MECH,		value_down =  1.0,					name = _('29Fulcrum:Inp:Mirrors - reset(CENTER)'),	category = _('General')},
+{	combos = {{key = 'M',	reformers = {'RCtrl'}}},		down = cpt_mech_commands.RightMirrorReset,	cockpit_device_id = devices.CPT_MECH,		value_down =  1.0,					name = _('29Fulcrum:Inp:Mirrors - reset(RIGHT)'),	category = _('General')},
+{															down = cpt_mech_commands.MirrorsReset,		cockpit_device_id = devices.CPT_MECH,		value_down =  1.0,					name = _('29Fulcrum:Inp:Mirrors - reset(ALL)'),		category = _('General')},
+{	combos = {{key = 'P',	reformers = {'LShift'}}},		down = crew_anim_commands.LockCrewBody,		cockpit_device_id = devices.CREW_ANIMATION,	value_down = -1.0,					name = _('29Fulcrum:Inp:Lock crew body position'),	category = _('General')},
+{	combos = {{key = 'K', reformers = {'RShift','RCtrl'}}},	down = nav_commands.OpenDTCInterface,		cockpit_device_id = devices.NAV,			value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:Open DTC Interface'),		category = _('DTC')},
+
+-- Helmet Visor
+{	combos = {{key = 'H', reformers = {'RShift','RCtrl'}}},	down = visor_commands.VISOR_TOGGLE,		cockpit_device_id = devices.VISOR,	value_down =  1.0,	name = _('29Fulcrum:Inp:Helmet Visor - toggle(Raise/Lower)'),	category = _('General')},
+{															down = visor_commands.VISOR,			cockpit_device_id = devices.VISOR,	value_down =  0.0,	name = _('29Fulcrum:Inp:Helmet Visor - Raise'),					category = _('General')},
+{															down = visor_commands.VISOR,			cockpit_device_id = devices.VISOR,	value_down =  1.0,	name = _('29Fulcrum:Inp:Helmet Visor - Lower'),					category = _('General')},
+-- HMS Monocle
+{	combos = {{key = 'M', reformers = {'RShift','RCtrl'}}},	down = hms_commands.HMS_MONOCLE_TOGGLE,	cockpit_device_id = devices.HMS,	value_down =  1.0,	name = _('29Fulcrum:Inp:HMS Monocle - toggle(Raise/Lower)'),	category = _('General')},
+{															down = hms_commands.HMS_MONOCLE,		cockpit_device_id = devices.HMS,	value_down =  0.0,	name = _('29Fulcrum:Inp:HMS Monocle - Raise'),					category = _('General')},
+{															down = hms_commands.HMS_MONOCLE,		cockpit_device_id = devices.HMS,	value_down =  1.0,	name = _('29Fulcrum:Inp:HMS Monocle - Lower'),					category = _('General')},
+
+
+------------------------------------------------
+-- Cockpit Mechanics ---------------------------
+------------------------------------------------
+{	combos = {{key = 'H', reformers = {'RShift','RAlt'}}},	down = cpt_mech_commands.OpenCloseServiceHatches_EXT,	cockpit_device_id = devices.CPT_MECH,				value_down =  0.0, name = _('29Fulcrum:Inp:Service hatches - toggle(Open/Close)'),	category = _('Systems')},
+{															down = cpt_mech_commands.OpenCloseServiceHatches_EXT,	cockpit_device_id = devices.CPT_MECH,				value_down =  1.0, name = _('29Fulcrum:Inp:Service hatches - Open'),				category = _('Systems')},
+{															down = cpt_mech_commands.OpenCloseServiceHatches_EXT,	cockpit_device_id = devices.CPT_MECH,				value_down = -1.0, name = _('29Fulcrum:Inp:Service hatches - Close'),				category = _('Systems')},
+{	combos = {{key = 'L', reformers = {'RShift','RAlt'}}},	down = cpt_mech_commands.Stepladder_EXT,				cockpit_device_id = devices.CPT_MECH,				value_down =  0.0, name = _('29Fulcrum:Inp:Stepladder - toggle(Use/Do Not Use)'),	category = _('Systems')},
+{															down = cpt_mech_commands.Stepladder_EXT,				cockpit_device_id = devices.CPT_MECH,				value_down =  1.0, name = _('29Fulcrum:Inp:Stepladder - Use'),						category = _('Systems')},
+{															down = cpt_mech_commands.Stepladder_EXT,				cockpit_device_id = devices.CPT_MECH,				value_down = -1.0, name = _('29Fulcrum:Inp:Stepladder - Do Not Use'),				category = _('Systems')},
+{	combos = {{key = 'P', reformers = {'RShift','RAlt'}}},	down = pplant_commands.ParkingKit_EXT,					cockpit_device_id = devices.POWER_PLANT_INTERFACE,	value_down =  0.0, name = _('29Fulcrum:Inp:Parking Kit - toggle(Use/Do Not Use)'),	category = _('Systems')},
+{															down = pplant_commands.ParkingKit_EXT,					cockpit_device_id = devices.POWER_PLANT_INTERFACE,	value_down =  1.0, name = _('29Fulcrum:Inp:Parking Kit - Use'),						category = _('Systems')},
+{															down = pplant_commands.ParkingKit_EXT,					cockpit_device_id = devices.POWER_PLANT_INTERFACE,	value_down = -1.0, name = _('29Fulcrum:Inp:Parking Kit - Do Not Use'),				category = _('Systems')},
+
+-- Ejection Seat
+{	down = cpt_mech_commands.SeatEjectionArmSafe_ITER,													cockpit_device_id = devices.CPT_MECH,	value_down =  1.0,					name = _('29Fulcrum:Inp:Ejection Handle - toggle(ARM/SAFE)'),	category = {_('29Fulcrum:Cat:Ejection Seat')}},
+{	down = cpt_mech_commands.SeatEjectionArmSafe,														cockpit_device_id = devices.CPT_MECH,	value_down =  0.0,					name = _('29Fulcrum:Inp:Ejection Handle - SAFE'),				category = {_('29Fulcrum:Cat:Ejection Seat')}},
+{	down = cpt_mech_commands.SeatEjectionArmSafe,														cockpit_device_id = devices.CPT_MECH,	value_down =  1.0,					name = _('29Fulcrum:Inp:Ejection Handle - ARM'),				category = {_('29Fulcrum:Cat:Ejection Seat')}},
+
+{	down = cpt_mech_commands.SeatEjectionHandleLeft,	up = cpt_mech_commands.SeatEjectionHandleLeft,	cockpit_device_id = devices.CPT_MECH,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:Ejection Handle (3 times) - EJECT'),	category = {_('29Fulcrum:Cat:Ejection Seat')}},
+{	down = cpt_mech_commands.SeatPositionSwitchUp,		up = cpt_mech_commands.SeatPositionSwitchUp,	cockpit_device_id = devices.CPT_MECH,	value_down = -1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:Seat Position Switch - UP'),			category = {_('29Fulcrum:Cat:Ejection Seat')}},
+{	down = cpt_mech_commands.SeatPositionSwitchDn,		up = cpt_mech_commands.SeatPositionSwitchDn,	cockpit_device_id = devices.CPT_MECH,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:Seat Position Switch - DOWN'),			category = {_('29Fulcrum:Cat:Ejection Seat')}},
+
+
+------------------------------------------------
+-- VOIP ---------------------------
+------------------------------------------------
+{	down = iCommandVoIPRadioPushToTalkEnableDisableVoice,		up = iCommandVoIPRadioPushToTalkEnableDisableVoice,		value_down = 1.0, value_up = 0.0,	name = _('29Fulcrum:Inp:Microphone Button - Press to talk (VOIP)'),	category = {_('Throttles'), _('HOTAS'), _('Communications')}},
+
+------------------------------------------------
+-- Trimmer -------------------------------------
+------------------------------------------------
+{	combos = {{key = 'T', reformers = {'LCtrl'}}},			down = iCommandPlaneTrimCancel,																																								name = _('29Fulcrum:Inp:Trimmer - Reset'),				category = {_('Trimmer'), _('Flight Control')}},
+{	combos = {{key = 'Z', reformers = {'RCtrl'}}},			down = control_system_commands.TrimPedalsTumbLeft,	up = control_system_commands.TrimPedalsTumbLeft,	cockpit_device_id = devices.CONTROL_INTERFACE,	value_down = -1.0, value_up = 0.0,	name = _('29Fulcrum:Inp:Rudder Trim Switch - LEFT'),	category = {_('Trimmer'), _('Flight Control'), _('29Fulcrum:Cat:Left Vertical Panel')}},
+{	combos = {{key = 'X', reformers = {'RCtrl'}}},			down = control_system_commands.TrimPedalsTumbRight,	up = control_system_commands.TrimPedalsTumbRight,	cockpit_device_id = devices.CONTROL_INTERFACE,	value_down =  1.0, value_up = 0.0,	name = _('29Fulcrum:Inp:Rudder Trim Switch - RIGHT'),	category = {_('Trimmer'), _('Flight Control'), _('29Fulcrum:Cat:Left Vertical Panel')}},
+
+------------------------------------------------
+-- Stick ---------------------------------------
+------------------------------------------------
+{	combos = defaultDeviceAssignmentFor("pitch_up"),		down = iCommandPlaneUpStart,			up = iCommandPlaneUpStop,			name = _('29Fulcrum:Inp:Aircraft Pitch Down'),	category = {_('Stick'), _('Flight Control')}},
+{	combos = defaultDeviceAssignmentFor("pitch_down"),		down = iCommandPlaneDownStart,			up = iCommandPlaneDownStop,			name = _('29Fulcrum:Inp:Aircraft Pitch Up'),	category = {_('Stick'), _('Flight Control')}},
+{	combos = defaultDeviceAssignmentFor("roll_left"),		down = iCommandPlaneLeftStart,			up = iCommandPlaneLeftStop,			name = _('29Fulcrum:Inp:Aircraft Bank Left'),	category = {_('Stick'), _('Flight Control')}},
+{	combos = defaultDeviceAssignmentFor("roll_right"),		down = iCommandPlaneRightStart,			up = iCommandPlaneRightStop,		name = _('29Fulcrum:Inp:Aircraft Bank Right'),	category = {_('Stick'), _('Flight Control')}},
+{	combos = {{key = 'Y'}}, 								down = iCommandPlane_HOTAS_LeftThrottleButton, up = iCommandPlane_HOTAS_LeftThrottleButton_Off, name = _('29Fulcrum:Inp:Stick Deflection Limiter Override'), category = {_('Flight Control')}},
+
+------------------------------------------------
+-- Ins Rudder ----------------------------------
+------------------------------------------------
+{	combos = defaultDeviceAssignmentFor("rudder_left"),		down = iCommandPlaneLeftRudderStart,	up = iCommandPlaneLeftRudderStop,	name = _('29Fulcrum:Inp:Rudder Left'),			category = {_('Rudder'), _('Flight Control')}},
+{	combos = defaultDeviceAssignmentFor("rudder_right"),	down = iCommandPlaneRightRudderStart,	up = iCommandPlaneRightRudderStop,	name = _('29Fulcrum:Inp:Rudder Right'),			category = {_('Rudder'), _('Flight Control')}},
+
+------------------------------------------------
+-- HOTAS ---------------------------------------
+------------------------------------------------
+-- Stick Grip
+{	combos = defaultDeviceAssignmentFor("fire"),					down = hotas_commands.GUN_TRIGGER_SECOND_DETENT,			up = hotas_commands.GUN_TRIGGER_SECOND_DETENT,			cockpit_device_id = devices.HOTAS,	value_down =  1.0,	value_up = 0.5,	name = _('29Fulcrum:Inp:Gun Trigger - SECOND DETENT (Fire)'),			category = {_('Stick'), _('HOTAS')}},
+{	combos = {{key = 'C'}},											down = hotas_commands.GUN_TRIGGER_FIRST_DETENT,				up = hotas_commands.GUN_TRIGGER_FIRST_DETENT,			cockpit_device_id = devices.HOTAS,	value_down =  0.5,	value_up = 0.0,	name = _('29Fulcrum:Inp:Gun Trigger - FIRST DETENT'),					category = {_('Stick'), _('HOTAS')}},
+{																	down = hotas_commands.GUN_TRIGGER_FIRST_DETENT_ITER,																cockpit_device_id = devices.HOTAS,	value_down =  0.5,					name = _('29Fulcrum:Inp:Gun Trigger - toggle(FIRST DETENT/RELEASE)'),	category = {_('Stick'), _('HOTAS'), _('29Fulcrum:Cat:Special')}},
+{	combos = defaultDeviceAssignmentFor("weapon_release_button"),	down = hotas_commands.WEAPON_TRIGGER,						up = hotas_commands.WEAPON_TRIGGER,						cockpit_device_id = devices.HOTAS,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:Missile Trigger - Fire'),						category = {_('Stick'), _('HOTAS')}},
+{	combos = defaultDeviceAssignmentFor("plane_trim_down"),			down = hotas_commands.TRIM_BUTTON_FWD,						up = hotas_commands.TRIM_BUTTON_FWD,					cockpit_device_id = devices.HOTAS,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:Trim Button - Fwd'),							category = {_('Stick'), _('HOTAS'), _('Trimmer'), _('Flight Control')}},
+{	combos = defaultDeviceAssignmentFor("plane_trim_up"),			down = hotas_commands.TRIM_BUTTON_AFT,						up = hotas_commands.TRIM_BUTTON_AFT,					cockpit_device_id = devices.HOTAS,	value_down = -1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:Trim Button - Aft'),							category = {_('Stick'), _('HOTAS'), _('Trimmer'), _('Flight Control')}},
+{	combos = defaultDeviceAssignmentFor("plane_trim_left"),			down = hotas_commands.TRIM_BUTTON_LEFT,						up = hotas_commands.TRIM_BUTTON_LEFT,					cockpit_device_id = devices.HOTAS,	value_down = -1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:Trim Button - Left'),							category = {_('Stick'), _('HOTAS'), _('Trimmer'), _('Flight Control')}},
+{	combos = defaultDeviceAssignmentFor("plane_trim_right"),		down = hotas_commands.TRIM_BUTTON_RIGHT,					up = hotas_commands.TRIM_BUTTON_RIGHT,					cockpit_device_id = devices.HOTAS,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:Trim Button - Right'),							category = {_('Stick'), _('HOTAS'), _('Trimmer'), _('Flight Control')}},
+{	combos = {{key = '7', reformers = {'LAlt'}}},					down = hotas_commands.LEVELING_BTN,							up = hotas_commands.LEVELING_BTN,						cockpit_device_id = devices.HOTAS,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:Leveling Button - Depress'),					category = {_('Stick'), _('HOTAS')}},
+{	combos = {{key = '9', reformers = {'LAlt'}}},					down = hotas_commands.AFCS_MODES_OFF_BTN,					up = hotas_commands.AFCS_MODES_OFF_BTN,					cockpit_device_id = devices.HOTAS,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:AFCS Modes Off Button - Depress'),				category = {_('Stick'), _('HOTAS')}},
+{	combos = {{key = ';'}},											down = hotas_commands.TARGET_ACQUISITION_SYMBOL_FWD,		up = hotas_commands.TARGET_ACQUISITION_SYMBOL_FWD,		cockpit_device_id = devices.HOTAS,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:Target Acquisition Symbol Button - Fwd'),		category = {_('Stick'), _('HOTAS')}},
+{	combos = {{key = '.'}},											down = hotas_commands.TARGET_ACQUISITION_SYMBOL_AFT,		up = hotas_commands.TARGET_ACQUISITION_SYMBOL_AFT,		cockpit_device_id = devices.HOTAS,	value_down = -1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:Target Acquisition Symbol Button - Aft'),		category = {_('Stick'), _('HOTAS')}},
+{	combos = {{key = ','}},											down = hotas_commands.TARGET_ACQUISITION_SYMBOL_LEFT,		up = hotas_commands.TARGET_ACQUISITION_SYMBOL_LEFT,		cockpit_device_id = devices.HOTAS,	value_down = -1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:Target Acquisition Symbol Button - Left'),		category = {_('Stick'), _('HOTAS')}},
+{	combos = {{key = '/'}},											down = hotas_commands.TARGET_ACQUISITION_SYMBOL_RIGHT,		up = hotas_commands.TARGET_ACQUISITION_SYMBOL_RIGHT,	cockpit_device_id = devices.HOTAS,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:Target Acquisition Symbol Button - Right'),		category = {_('Stick'), _('HOTAS')}},
+{	combos = {{key = 'L'}},											down = hotas_commands.TARGET_ACQUISITION_SYMBOL_DEPRESS,	up = hotas_commands.TARGET_ACQUISITION_SYMBOL_DEPRESS,	cockpit_device_id = devices.HOTAS,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:Target Acquisition Symbol Button - Depress'),	category = {_('Stick'), _('HOTAS')}},
+{	combos = {{key = 'Back', reformers = {'RAlt'}}},					down = hotas_commands.BREAK_LOCK_BTN,						up = hotas_commands.BREAK_LOCK_BTN,						cockpit_device_id = devices.HOTAS,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:Break Lock Button - Depress'),					category = {_('Stick'), _('HOTAS')}},
+-- Stick Stem
+{	combos = {{key = 'A', reformers = {'LShift'}}}, 				down = hotas_commands.AP_CUT_OUT_LVR,						up = hotas_commands.AP_CUT_OUT_LVR,						cockpit_device_id = devices.HOTAS,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:AP Cut-Out Lever - Depress'),					category = {_('Stick'), _('HOTAS')}},
+{	combos = defaultDeviceAssignmentFor("wheel_brake"),				down = hotas_commands.BRAKE_LVR,							up = hotas_commands.BRAKE_LVR,							cockpit_device_id = devices.HOTAS,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:Brake Lever - Depress'),						category = {_('Stick'), _('HOTAS')}},
+{	combos = {{key = 'W',	reformers = {'LShift'}}},				down = hotas_commands.RUN_UP_BRAKE_LVR,						up = hotas_commands.RUN_UP_BRAKE_LVR,					cockpit_device_id = devices.HOTAS,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:Run-Up Brake Lever - Depress'),					category = {_('Stick'), _('HOTAS')}},
+
+{																	down = hotas_commands.FUEL_EmrgJettison,					up = hotas_commands.FUEL_EmrgJettison,					cockpit_device_id = devices.HOTAS,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:FuelTank Emergency Jettison Button - Depress'),				category = {_('Stick'), _('HOTAS')}},
+{																	down = hotas_commands.FUEL_EmrgJettison_Cover,																		cockpit_device_id = devices.HOTAS,	value_down =  1.0,					name = _('29Fulcrum:Inp:FuelTank Emergency Jettison Guard - OPEN'),					category = {_('Stick'), _('HOTAS')}},
+{																	down = hotas_commands.FUEL_EmrgJettison_Cover,																		cockpit_device_id = devices.HOTAS,	value_down =  0.0,					name = _('29Fulcrum:Inp:FuelTank Emergency Jettison Guard - CLOSE'),				category = {_('Stick'), _('HOTAS')}},
+{																	down = hotas_commands.FUEL_EmrgJettison_Cover_ITER,																	cockpit_device_id = devices.HOTAS,	value_down =  1.0,					name = _('29Fulcrum:Inp:FuelTank Emergency Jettison Guard - toggle(OPEN/CLOSE)'),	category = {_('Stick'), _('HOTAS')}},
+-- Throttle Grip
+{	combos = {{key = '\\',	reformers = {'RAlt'}}},					down = hotas_commands.MICROPHONE_BTN,						up = hotas_commands.MICROPHONE_BTN,						cockpit_device_id = devices.HOTAS,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:Microphone Button - (call radio menu)'),		category = {_('Throttles'), _('HOTAS'), _('Communications')}},
+
+--{	combos = defaultDeviceAssignmentFor("lock_aircraft"),			down = hotas_commands.LOCK_ON_BTN,							up = hotas_commands.LOCK_ON_BTN,						cockpit_device_id = devices.HOTAS,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:LockOn / NWS Button - Depress'),						category = {_('Throttles'), _('HOTAS')}},
+{	combos = lockOn_nws_combo_button,								down = hotas_commands.LOCK_ON_BTN,							up = hotas_commands.LOCK_ON_BTN,						cockpit_device_id = devices.HOTAS,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:LockOn / NWS Button - Depress'),						category = {_('Throttles'), _('HOTAS')}},
+
+--{	combos = defaultDeviceAssignmentFor("airbrake"),				down = hotas_commands.SPEEDBRAKE_SW,						up = hotas_commands.SPEEDBRAKE_SW,						cockpit_device_id = devices.HOTAS,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:Speedbrake Switch - Depress'),					category = {_('Throttles'), _('HOTAS')}},
+{	combos = defaultDeviceAssignmentFor("airbrake"),				down = iCommandPlaneAirBrakeOn,								up = iCommandPlaneAirBrakeOff,																									name = _('29Fulcrum:Inp:Speedbrake Switch - Depress'),					category = {_('Throttles'), _('HOTAS')}},
+{																	down = hotas_commands.FLARE_DISPENSE_BTN,					up = hotas_commands.FLARE_DISPENSE_BTN,					cockpit_device_id = devices.HOTAS,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:Flare Dispense Button - Depress'),				category = {_('Throttles'), _('HOTAS')}},
+--{																	pressed = hotas_commands.MANUAL_RANGING_CONTROL_ITER,																cockpit_device_id = devices.HOTAS,	value_pressed =  1.0,				name = _('29Fulcrum:Inp:Manual Ranging Control - Fwd/Increase'),		category = {_('Throttles'), _('HOTAS')}},
+--{																	pressed = hotas_commands.MANUAL_RANGING_CONTROL_ITER,																cockpit_device_id = devices.HOTAS,	value_pressed = -1.0,				name = _('29Fulcrum:Inp:Manual Ranging Control - Aft/Decrease'),		category = {_('Throttles'), _('HOTAS')}},
+
+{	combos = {{key = 'Back'}},	down = cpt_mech_commands.StickHide_ITER,	cockpit_device_id = devices.CPT_MECH,	value_down =  1.0,	name = _('29Fulcrum:Inp:Stick Visibility - toggle(Hide/Show)'),	category = {_('Stick'), _('HOTAS')}},
+{								down = cpt_mech_commands.StickHide,			cockpit_device_id = devices.CPT_MECH,	value_down =  1.0,	name = _('29Fulcrum:Inp:Stick Visibility - Hide'),				category = {_('Stick'), _('HOTAS')}},
+{								down = cpt_mech_commands.StickHide,			cockpit_device_id = devices.CPT_MECH,	value_down =  0.0,	name = _('29Fulcrum:Inp:Stick Visibility - Show'),				category = {_('Stick'), _('HOTAS')}},
+
+
+---------------------------------------------
+-- Power Lever Quadrant ---------------------
+---------------------------------------------
+{	combos = defaultDeviceAssignmentFor("thrust_up"),			down = iCommandThrottleIncrease,			up = iCommandThrottleStop,		name = _('29Fulcrum:Inp:Throttle Smoothly (Both) - Increase'),	category = {_('Throttles'), _('Flight Control')}},
+{	combos = defaultDeviceAssignmentFor("thrust_down"),			down = iCommandThrottleDecrease,			up = iCommandThrottleStop,		name = _('29Fulcrum:Inp:Throttle Smoothly (Both) - Decrease'),	category = {_('Throttles'), _('Flight Control')}},
+{	combos = {{key = 'Num+',		reformers = {'RAlt'}}},		down = iCommandThrottle1Increase,			up = iCommandThrottle1Stop,		name = _('29Fulcrum:Inp:Throttle Smoothly (Left) - Increase'),	category = {_('Throttles'), _('Flight Control')}},
+{	combos = {{key = 'Num-',		reformers = {'RAlt'}}},		down = iCommandThrottle1Decrease,			up = iCommandThrottle1Stop,		name = _('29Fulcrum:Inp:Throttle Smoothly (Left) - Decrease'),	category = {_('Throttles'), _('Flight Control')}},
+{	combos = {{key = 'Num+',		reformers = {'RShift'}}},	down = iCommandThrottle2Increase,			up = iCommandThrottle2Stop,		name = _('29Fulcrum:Inp:Throttle Smoothly (Right) - Increase'),	category = {_('Throttles'), _('Flight Control')}},
+{	combos = {{key = 'Num-',		reformers = {'RShift'}}},	down = iCommandThrottle2Decrease,			up = iCommandThrottle2Stop,		name = _('29Fulcrum:Inp:Throttle Smoothly (Right) - Decrease'),	category = {_('Throttles'), _('Flight Control')}},
+{	combos = {{key = 'PageUp'}},								down = iCommandPlaneAUTIncreaseRegime,										name = _('29Fulcrum:Inp:Throttle Step (Both) - Increase'),		category = {_('Throttles'), _('Flight Control')}},
+{	combos = {{key = 'PageDown'}},								down = iCommandPlaneAUTDecreaseRegime,										name = _('29Fulcrum:Inp:Throttle Step (Both) - Decrease'),		category = {_('Throttles'), _('Flight Control')}},
+{	combos = {{key = 'PageUp',		reformers = {'RAlt'}}},		down = iCommandPlaneAUTIncreaseRegimeLeft,									name = _('29Fulcrum:Inp:Throttle Step (Left) - Increase'),		category = {_('Throttles'), _('Flight Control')}},
+{	combos = {{key = 'PageDown',	reformers = {'RAlt'}}},		down = iCommandPlaneAUTDecreaseRegimeLeft,									name = _('29Fulcrum:Inp:Throttle Step (Left) - Decrease'),		category = {_('Throttles'), _('Flight Control')}},
+{	combos = {{key = 'PageUp',		reformers = {'RShift'}}},	down = iCommandPlaneAUTIncreaseRegimeRight,									name = _('29Fulcrum:Inp:Throttle Step (Right) - Increase'),		category = {_('Throttles'), _('Flight Control')}},
+{	combos = {{key = 'PageDown',	reformers = {'RShift'}}},	down = iCommandPlaneAUTDecreaseRegimeRight,									name = _('29Fulcrum:Inp:Throttle Step (Right) - Decrease'),		category = {_('Throttles'), _('Flight Control')}},
+--
+{	combos = {{key = 'Home',		reformers = {'RAlt'}}},		down = iCommandLeftEngineStart,																					name = _('29Fulcrum:Inp:Throttle (Left) - IDLE'),					category = {_('Throttles')}},
+{	combos = {{key = 'End',			reformers = {'RAlt'}}},		down = iCommandLeftEngineStop,																					name = _('29Fulcrum:Inp:Throttle (Left) - OFF'),					category = {_('Throttles')}},
+{	combos = {{key = 'Home',		reformers = {'RShift'}}},	down = iCommandRightEngineStart,																				name = _('29Fulcrum:Inp:Throttle (Right) - IDLE'),					category = {_('Throttles')}},
+{	combos = {{key = 'End',			reformers = {'RShift'}}},	down = iCommandRightEngineStop,																					name = _('29Fulcrum:Inp:Throttle (Right) - OFF'),					category = {_('Throttles')}},
+{																down = iCommandLeftEngineStop,				up = iCommandLeftEngineStart,	value_down =  1.0,	value_up = 1.0,	name = _('29Fulcrum:Inp:Throttle (Left) - toggle(OFF/IDLE)'),		category = {_('Throttles')}},
+{																down = iCommandRightEngineStop,				up = iCommandRightEngineStart,	value_down =  1.0,	value_up = 1.0,	name = _('29Fulcrum:Inp:Throttle (Right) - toggle(OFF/IDLE)'),		category = {_('Throttles')}},
+--
+{	combos = {{key = '8',			reformers = {'RShift'}}},	down = hotas_commands.AB_LOCK_LATCH_LEFT,		up = hotas_commands.AB_LOCK_LATCH_LEFT,		cockpit_device_id = devices.HOTAS,	value_down =  1.0,		value_up = 0.0,	name = _('29Fulcrum:Inp:AB Lock Latch (Left) - Depress/Release'),		category = {_('Throttles'), _('HOTAS')}},
+{	combos = {{key = '9',			reformers = {'RShift'}}},	down = hotas_commands.AB_LOCK_LATCH_RIGHT,		up = hotas_commands.AB_LOCK_LATCH_RIGHT,	cockpit_device_id = devices.HOTAS,	value_down =  1.0,		value_up = 0.0,	name = _('29Fulcrum:Inp:AB Lock Latch (Right) - Depress/Release'),		category = {_('Throttles'), _('HOTAS')}},
+{	combos = {{key = '0'}},										down = hotas_commands.AB_LOCK_LATCH_BOTH,		up = hotas_commands.AB_LOCK_LATCH_BOTH,		cockpit_device_id = devices.HOTAS,	value_down =  1.0,		value_up = 0.0,	name = _('29Fulcrum:Inp:AB Lock Latch (Both) - Depress/Release'),		category = {_('Throttles'), _('HOTAS')}},
+{	combos = {{key = '0',			reformers = {'RShift'}}},	down = hotas_commands.AB_DETENT,															cockpit_device_id = devices.HOTAS,	value_down =  1.0,						name = _('29Fulcrum:Inp:Cycle AB Detent - toggle(ON/OFF)'),				category = {_('Throttles'), _('HOTAS')}},
+{	combos = {{key = '8',			reformers = {'RCtrl'}}},	down = hotas_commands.IDLE_LOCK_LATCH_LEFT,		up = hotas_commands.IDLE_LOCK_LATCH_LEFT,	cockpit_device_id = devices.HOTAS,	value_down =  1.0,		value_up = 0.0,	name = _('29Fulcrum:Inp:Idle Lock Latch (Left) - Depress/Release'),		category = {_('Throttles'), _('HOTAS')}},
+{	combos = {{key = '9',			reformers = {'RCtrl'}}},	down = hotas_commands.IDLE_LOCK_LATCH_RIGHT,	up = hotas_commands.IDLE_LOCK_LATCH_RIGHT,	cockpit_device_id = devices.HOTAS,	value_down =  1.0,		value_up = 0.0,	name = _('29Fulcrum:Inp:Idle Lock Latch (Right) - Depress/Release'),	category = {_('Throttles'), _('HOTAS')}},
+{	combos = {{key = '0',			reformers = {'RCtrl'}}},	down = hotas_commands.IDLE_LOCK_LATCH_BOTH,		up = hotas_commands.IDLE_LOCK_LATCH_BOTH,	cockpit_device_id = devices.HOTAS,	value_down =  1.0,		value_up = 0.0,	name = _('29Fulcrum:Inp:Idle Lock Latch (Both) - Depress/Release'),		category = {_('Throttles'), _('HOTAS')}},
+
+
+-- HUD
+{														pressed	= hud_commands.BRT_KNOB_ITER,							cockpit_device_id = devices.HUD,	value_pressed =  0.5,					name = _('29Fulcrum:Inp:HUD Brightness Control Knob - rotate(CW/Increase)'),	category = {_('29Fulcrum:Cat:HUD')}},
+{														pressed	= hud_commands.BRT_KNOB_ITER,							cockpit_device_id = devices.HUD,	value_pressed = -0.5,					name = _('29Fulcrum:Inp:HUD Brightness Control Knob - rotate(CCW/Decrease)'),	category = {_('29Fulcrum:Cat:HUD')}},
+{														down	= hud_commands.MODE_KNOB_ITER,							cockpit_device_id = devices.HUD,	value_down = -1.0,						name = _('29Fulcrum:Inp:HUD Selector Knob - cycle(CW)'),						category = {_('29Fulcrum:Cat:HUD')}},
+{														down	= hud_commands.MODE_KNOB_ITER,							cockpit_device_id = devices.HUD,	value_down =  1.0,						name = _('29Fulcrum:Inp:HUD Selector Knob - cycle(CCW)'),						category = {_('29Fulcrum:Cat:HUD')}},
+{														down	= hud_commands.MODE_KNOB,								cockpit_device_id = devices.HUD,	value_down =  0.0,						name = _('29Fulcrum:Inp:HUD Selector Knob - DAY'),								category = {_('29Fulcrum:Cat:HUD')}},
+{														down	= hud_commands.MODE_KNOB,								cockpit_device_id = devices.HUD,	value_down =  1.0,						name = _('29Fulcrum:Inp:HUD Selector Knob - NIGHT'),							category = {_('29Fulcrum:Cat:HUD')}},
+{														down	= hud_commands.MODE_KNOB,								cockpit_device_id = devices.HUD,	value_down = -1.0,						name = _('29Fulcrum:Inp:HUD Selector Knob - RETICLE'),							category = {_('29Fulcrum:Cat:HUD')}},
+{														down	= hud_commands.TEST,			up = hud_commands.TEST,	cockpit_device_id = devices.HUD,	value_down =  1.0,		value_up = 0.0,	name = _('29Fulcrum:Inp:HUD Test Button'),										category = {_('29Fulcrum:Cat:HUD')}},
+{	combos = {{key = 'H',	reformers = {'RShift'}}},	down	= hud_commands.FILTER_ITER,								cockpit_device_id = devices.HUD,	value_down =  1.0,						name = _('29Fulcrum:Inp:HUD Filter Operating Handle - toggle(Erect/Remove)'),	category = {_('29Fulcrum:Cat:HUD')}},
+{														down	= hud_commands.FILTER,									cockpit_device_id = devices.HUD,	value_down =  1.0,						name = _('29Fulcrum:Inp:HUD Filter Operating Handle - Erect'),					category = {_('29Fulcrum:Cat:HUD')}},
+{														down	= hud_commands.FILTER,									cockpit_device_id = devices.HUD,	value_down =  0.0,						name = _('29Fulcrum:Inp:HUD Filter Operating Handle - Remove'),					category = {_('29Fulcrum:Cat:HUD')}},
+
+-- HDD
+{	pressed	= hdd_commands.BRT_KNOB_ITER,							cockpit_device_id = devices.HDD,	value_pressed =  0.5,					name = _('29Fulcrum:Inp:CRT Brightness Control Knob - rotate(CW/Increase)'),	category = {_('29Fulcrum:Cat:HDD')}},
+{	pressed	= hdd_commands.BRT_KNOB_ITER,							cockpit_device_id = devices.HDD,	value_pressed = -0.5,					name = _('29Fulcrum:Inp:CRT Brightness Control Knob - rotate(CCW/Decrease)'),	category = {_('29Fulcrum:Cat:HDD')}},
+
+--{	down	= hdd_commands.MODE_KNOB_ITER,							cockpit_device_id = devices.HDD,	value_down =  1.0,						name = _('29Fulcrum:Inp:HDD MODE Switch - Up'),							category = {_('29Fulcrum:Cat:HDD')}},
+--{	down	= hdd_commands.MODE_KNOB_ITER,							cockpit_device_id = devices.HDD,	value_down =  0.0,						name = _('29Fulcrum:Inp:HDD MODE Switch - Down'),						category = {_('29Fulcrum:Cat:HDD')}},
+--{	down	= hdd_commands.MODE_KNOB,								cockpit_device_id = devices.HDD,	value_down =  1.0,						name = _('29Fulcrum:Inp:HDD MODE Switch - MARK'),						category = {_('29Fulcrum:Cat:HDD')}},
+--{	down	= hdd_commands.MODE_KNOB,								cockpit_device_id = devices.HDD,	value_down =  0.0,						name = _('29Fulcrum:Inp:HDD MODE Switch - TRACE'),						category = {_('29Fulcrum:Cat:HDD')}},
+
+{	down	= hdd_commands.SOURCE_KNOB_ITER,						cockpit_device_id = devices.HDD,	value_down =  1.0,						name = _('29Fulcrum:Inp:HDD SOURCE Switch - toggle(TACTICAL/DUBLICATION)'),		category = {_('29Fulcrum:Cat:HDD')}},
+{	down	= hdd_commands.SOURCE_KNOB,								cockpit_device_id = devices.HDD,	value_down =  1.0,						name = _('29Fulcrum:Inp:HDD SOURCE Switch - TACTICAL'),							category = {_('29Fulcrum:Cat:HDD')}},
+{	down	= hdd_commands.SOURCE_KNOB,								cockpit_device_id = devices.HDD,	value_down =  0.0,						name = _('29Fulcrum:Inp:HDD SOURCE Switch - DUBLICATION'),						category = {_('29Fulcrum:Cat:HDD')}},
+
+
+-- Weapon Control Panel (PSR - 31) (special mode control)
+{							pressed	= ip_commands.WCP_Base_Knob_ITER,			cockpit_device_id = devices.INPUT_PANEL,	value_pressed =  1.0,	name = _('29Fulcrum:Inp:SPAN Knob - rotate(CW/Increase)'),							category = {_('29Fulcrum:Cat:Weapon Control Panel')}},
+{							pressed	= ip_commands.WCP_Base_Knob_ITER,			cockpit_device_id = devices.INPUT_PANEL,	value_pressed = -1.0,	name = _('29Fulcrum:Inp:SPAN Knob - rotate(CCW/Decrease)'),							category = {_('29Fulcrum:Cat:Weapon Control Panel')}},
+{							down	= ip_commands.WCP_Mode_Knob_ITER,			cockpit_device_id = devices.INPUT_PANEL,	value_down = -1.0,		name = _('29Fulcrum:Inp:WCS Modes Selector Knob - cycle(CCW)'),						category = {_('29Fulcrum:Cat:Weapon Control Panel')}},
+{							down	= ip_commands.WCP_Mode_Knob_ITER,			cockpit_device_id = devices.INPUT_PANEL,	value_down =  1.0,		name = _('29Fulcrum:Inp:WCS Modes Selector Knob - cycle(CW)'),						category = {_('29Fulcrum:Cat:Weapon Control Panel')}},
+{	combos = {{key = '8'}},	down	= ip_commands.WCP_Mode_Knob,				cockpit_device_id = devices.INPUT_PANEL,	value_down =  0.0,		name = _('29Fulcrum:Inp:WCS Modes Selector Knob - TOSS'),							category = {_('29Fulcrum:Cat:Weapon Control Panel')}},
+{	combos = {{key = '1'}},	down	= ip_commands.WCP_Mode_Knob,				cockpit_device_id = devices.INPUT_PANEL,	value_down =  0.1,		name = _('29Fulcrum:Inp:WCS Modes Selector Knob - NAV'),							category = {_('29Fulcrum:Cat:Weapon Control Panel')}},
+{	combos = {{key = '2'}},	down	= ip_commands.WCP_Mode_Knob,				cockpit_device_id = devices.INPUT_PANEL,	value_down =  0.2,		name = _('29Fulcrum:Inp:WCS Modes Selector Knob - RADAR'),							category = {_('29Fulcrum:Cat:Weapon Control Panel')}},
+{	combos = {{key = '3'}},	down	= ip_commands.WCP_Mode_Knob,				cockpit_device_id = devices.INPUT_PANEL,	value_down =  0.3,		name = _('29Fulcrum:Inp:WCS Modes Selector Knob - IR'),								category = {_('29Fulcrum:Cat:Weapon Control Panel')}},
+{	combos = {{key = '4'}},	down	= ip_commands.WCP_Mode_Knob,				cockpit_device_id = devices.INPUT_PANEL,	value_down =  0.4,		name = _('29Fulcrum:Inp:WCS Modes Selector Knob - CC'),								category = {_('29Fulcrum:Cat:Weapon Control Panel')}},
+{	combos = {{key = '5'}},	down	= ip_commands.WCP_Mode_Knob,				cockpit_device_id = devices.INPUT_PANEL,	value_down =  0.5,		name = _('29Fulcrum:Inp:WCS Modes Selector Knob - HELM'),							category = {_('29Fulcrum:Cat:Weapon Control Panel')}},
+{	combos = {{key = '7'}},	down	= ip_commands.WCP_Mode_Knob,				cockpit_device_id = devices.INPUT_PANEL,	value_down =  0.6,		name = _('29Fulcrum:Inp:WCS Modes Selector Knob - OPT'),							category = {_('29Fulcrum:Cat:Weapon Control Panel')}},
+{	combos = {{key = '6'}},	down	= ip_commands.WCP_Mode_Knob,				cockpit_device_id = devices.INPUT_PANEL,	value_down =  0.7,		name = _('29Fulcrum:Inp:WCS Modes Selector Knob - BS'),								category = {_('29Fulcrum:Cat:Weapon Control Panel')}},
+{							pressed	= ip_commands.WCP_TP_Gain_Knob_ITER,		cockpit_device_id = devices.INPUT_PANEL,	value_pressed =  1.0,	name = _('29Fulcrum:Inp:IR GAIN/HELM BRIGHT Control Knob - rotate(CW/Increase)'),	category = {_('29Fulcrum:Cat:Weapon Control Panel')}},
+{							pressed	= ip_commands.WCP_TP_Gain_Knob_ITER,		cockpit_device_id = devices.INPUT_PANEL,	value_pressed = -1.0,	name = _('29Fulcrum:Inp:IR GAIN/HELM BRIGHT Control Knob - rotate(CCW/Decrease)'),	category = {_('29Fulcrum:Cat:Weapon Control Panel')}},
+{							down	= ip_commands.WCP_Zone_Sw_ITER,				cockpit_device_id = devices.INPUT_PANEL,	value_down = -1.0,		name = _('29Fulcrum:Inp:Zone Switch - cycle(Left)'),								category = {_('29Fulcrum:Cat:Weapon Control Panel')}},
+{							down	= ip_commands.WCP_Zone_Sw_ITER,				cockpit_device_id = devices.INPUT_PANEL,	value_down =  1.0,		name = _('29Fulcrum:Inp:Zone Switch - cycle(Right)'),								category = {_('29Fulcrum:Cat:Weapon Control Panel')}},
+{							down	= ip_commands.WCP_Zone_Sw,					cockpit_device_id = devices.INPUT_PANEL,	value_down = -1.0,		name = _('29Fulcrum:Inp:Zone Switch - LEFT'),										category = {_('29Fulcrum:Cat:Weapon Control Panel')}},
+{							down	= ip_commands.WCP_Zone_Sw,					cockpit_device_id = devices.INPUT_PANEL,	value_down =  0.0,		name = _('29Fulcrum:Inp:Zone Switch - CENTER'),										category = {_('29Fulcrum:Cat:Weapon Control Panel')}},
+{							down	= ip_commands.WCP_Zone_Sw,					cockpit_device_id = devices.INPUT_PANEL,	value_down =  1.0,		name = _('29Fulcrum:Inp:Zone Switch - RIGHT'),										category = {_('29Fulcrum:Cat:Weapon Control Panel')}},
+{	combos = {{key = 'M'}},	down	= ip_commands.WCP_MasterARM_Sw_ITER,		cockpit_device_id = devices.INPUT_PANEL,	value_down =  0.0,		name = _('29Fulcrum:Inp:MASTER ARM Switch - toggle(ARM/SAVE)'),						category = {_('29Fulcrum:Cat:Weapon Control Panel')}},
+{							down	= ip_commands.WCP_MasterARM_Sw,				cockpit_device_id = devices.INPUT_PANEL,	value_down =  0.0,		name = _('29Fulcrum:Inp:MASTER ARM Switch - SAVE'),									category = {_('29Fulcrum:Cat:Weapon Control Panel')}},
+{							down	= ip_commands.WCP_MasterARM_Sw,				cockpit_device_id = devices.INPUT_PANEL,	value_down =  1.0,		name = _('29Fulcrum:Inp:MASTER ARM Switch - ARM'),									category = {_('29Fulcrum:Cat:Weapon Control Panel')}},
+{							down	= weapons_commands.Burst_Mode_Knob_ITER,	cockpit_device_id = devices.WP,				value_down =  0.0,		name = _('29Fulcrum:Inp:Burst Mode Switch - toggle(ALL / SINGLE/0.5 ALL)'),			category = {_('29Fulcrum:Cat:Weapon Control Panel')}},
+{							down	= weapons_commands.Burst_Mode_Knob,			cockpit_device_id = devices.WP,				value_down =  1.0,		name = _('29Fulcrum:Inp:Burst Mode Switch - ALL'),									category = {_('29Fulcrum:Cat:Weapon Control Panel')}},
+{							down	= weapons_commands.Burst_Mode_Knob,			cockpit_device_id = devices.WP,				value_down =  0.0,		name = _('29Fulcrum:Inp:Burst Mode Switch - SINGLE/0.5 ALL'),						category = {_('29Fulcrum:Cat:Weapon Control Panel')}},
+{							down	= ip_commands.WCP_Preparation_Sw_ITER,		cockpit_device_id = devices.INPUT_PANEL,	value_down =  0.0,		name = _('29Fulcrum:Inp:Preparation Switch - toggle(MANUAL/AUTO)'),					category = {_('29Fulcrum:Cat:Weapon Control Panel')}},
+{							down	= ip_commands.WCP_Preparation_Sw,			cockpit_device_id = devices.INPUT_PANEL,	value_down =  0.0,		name = _('29Fulcrum:Inp:Preparation Switch - AUTO'),								category = {_('29Fulcrum:Cat:Weapon Control Panel')}},
+{							down	= ip_commands.WCP_Preparation_Sw,			cockpit_device_id = devices.INPUT_PANEL,	value_down =  1.0,		name = _('29Fulcrum:Inp:Preparation Switch - MANUAL'),								category = {_('29Fulcrum:Cat:Weapon Control Panel')}},
+
+-- PU-S31
+{	down	= ip_commands.AirGround_Sw_ITER,																		cockpit_device_id = devices.INPUT_PANEL,	value_down =  0.0,					name = _('29Fulcrum:Inp:AIR/GROUND Switch - toggle(AIR/GROUND)'),								category = {_('29Fulcrum:Cat:Left Console'), _('29Fulcrum:Cat:PU-S31')}},
+{	down	= ip_commands.AirGround_Sw,																				cockpit_device_id = devices.INPUT_PANEL,	value_down =  0.0,					name = _('29Fulcrum:Inp:AIR/GROUND Switch - AIR'),												category = {_('29Fulcrum:Cat:Left Console'), _('29Fulcrum:Cat:PU-S31')}},
+{	down	= ip_commands.AirGround_Sw,																				cockpit_device_id = devices.INPUT_PANEL,	value_down =  1.0,					name = _('29Fulcrum:Inp:AIR/GROUND Switch - GROUND'),											category = {_('29Fulcrum:Cat:Left Console'), _('29Fulcrum:Cat:PU-S31')}},
+{	down	= ip_commands.InteractionAndBrake_Sw_ITER,																cockpit_device_id = devices.INPUT_PANEL,	value_down =  0.0,					name = _('29Fulcrum:Inp:COOP Switch - toggle(DRAG/N DRAG)'),									category = {_('29Fulcrum:Cat:Left Console'), _('29Fulcrum:Cat:PU-S31')}},
+{	down	= ip_commands.InteractionAndBrake_Sw,																	cockpit_device_id = devices.INPUT_PANEL,	value_down =  1.0,					name = _('29Fulcrum:Inp:COOP Switch - DRAG'),													category = {_('29Fulcrum:Cat:Left Console'), _('29Fulcrum:Cat:PU-S31')}},
+{	down	= ip_commands.InteractionAndBrake_Sw,																	cockpit_device_id = devices.INPUT_PANEL,	value_down =  0.0,					name = _('29Fulcrum:Inp:COOP Switch - N DRAG'),													category = {_('29Fulcrum:Cat:Left Console'), _('29Fulcrum:Cat:PU-S31')}},
+{	down	= ip_commands.Guidance_Sw_ITER,																			cockpit_device_id = devices.INPUT_PANEL,	value_down =  0.0,					name = _('29Fulcrum:Inp:GUID Switch - toggle(ON/OFF)'),											category = {_('29Fulcrum:Cat:Left Console'), _('29Fulcrum:Cat:PU-S31')}},
+{	down	= ip_commands.Guidance_Sw,																				cockpit_device_id = devices.INPUT_PANEL,	value_down =  1.0,					name = _('29Fulcrum:Inp:GUID Switch - ON'),														category = {_('29Fulcrum:Cat:Left Console'), _('29Fulcrum:Cat:PU-S31')}},
+{	down	= ip_commands.Guidance_Sw,																				cockpit_device_id = devices.INPUT_PANEL,	value_down =  0.0,					name = _('29Fulcrum:Inp:GUID Switch - OFF'),													category = {_('29Fulcrum:Cat:Left Console'), _('29Fulcrum:Cat:PU-S31')}},
+{	down	= weapons_commands.BOMB_EmrgJettison_ARM_ITER,															cockpit_device_id = devices.WP,				value_down =  0.0,					name = _('29Fulcrum:Inp:Bombs Jettison Switch - toggle(ARMED/NOT ARMED)'),						category = {_('29Fulcrum:Cat:Left Console'), _('29Fulcrum:Cat:PU-S31')}},
+{	down	= weapons_commands.BOMB_EmrgJettison_ARM,																cockpit_device_id = devices.WP,				value_down =  1.0,					name = _('29Fulcrum:Inp:Bombs Jettison Switch - ARMED'),										category = {_('29Fulcrum:Cat:Left Console'), _('29Fulcrum:Cat:PU-S31')}},
+{	down	= weapons_commands.BOMB_EmrgJettison_ARM,																cockpit_device_id = devices.WP,				value_down =  0.0,					name = _('29Fulcrum:Inp:Bombs Jettison Switch - NOT ARMED'),									category = {_('29Fulcrum:Cat:Left Console'), _('29Fulcrum:Cat:PU-S31')}},
+{	down	= weapons_commands.Payloads_EmrgJettison_Cover_ITER,													cockpit_device_id = devices.WP,				value_down =  0.0,					name = _('29Fulcrum:Inp:Bombs and NURS Emergency Jettison Button Cover - toggle(OPEN/CLOSE)'),	category = {_('29Fulcrum:Cat:Left Console'), _('29Fulcrum:Cat:PU-S31')}},
+{	down	= weapons_commands.Payloads_EmrgJettison_Cover,															cockpit_device_id = devices.WP,				value_down =  1.0,					name = _('29Fulcrum:Inp:Bombs and NURS Emergency Jettison Button Cover - OPEN'),				category = {_('29Fulcrum:Cat:Left Console'), _('29Fulcrum:Cat:PU-S31')}},
+{	down	= weapons_commands.Payloads_EmrgJettison_Cover,															cockpit_device_id = devices.WP,				value_down =  0.0,					name = _('29Fulcrum:Inp:Bombs and NURS Emergency Jettison Button Cover - CLOSE'),				category = {_('29Fulcrum:Cat:Left Console'), _('29Fulcrum:Cat:PU-S31')}},
+{	down	= weapons_commands.Payloads_EmrgJettison,				up = weapons_commands.Payloads_EmrgJettison,	cockpit_device_id = devices.WP,				value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:Bombs and NURS Emergency Jettison Button'),								category = {_('29Fulcrum:Cat:Left Console'), _('29Fulcrum:Cat:PU-S31')}},
+{	down	= ip_commands.LockOnOnlyFoeSw_ITER,																		cockpit_device_id = devices.INPUT_PANEL,	value_down =  0.0,					name = _('29Fulcrum:Inp:LOCK Switch - toggle(FOE/FRIEND)'),										category = {_('29Fulcrum:Cat:Left Console'), _('29Fulcrum:Cat:PU-S31')}},
+{	down	= ip_commands.LockOnOnlyFoeSw,																			cockpit_device_id = devices.INPUT_PANEL,	value_down =  1.0,					name = _('29Fulcrum:Inp:LOCK Switch - FRIEND'),													category = {_('29Fulcrum:Cat:Left Console'), _('29Fulcrum:Cat:PU-S31')}},
+{	down	= ip_commands.LockOnOnlyFoeSw,																			cockpit_device_id = devices.INPUT_PANEL,	value_down =  0.0,					name = _('29Fulcrum:Inp:LOCK Switch - FOE'),													category = {_('29Fulcrum:Cat:Left Console'), _('29Fulcrum:Cat:PU-S31')}},
+
+
+-- Radar Control Panel
+{	down = ip_commands.RCP_Mode_Knob_ITER,			cockpit_device_id = devices.INPUT_PANEL,	value_down =  1.0,	name = _('29Fulcrum:Inp:Radar Mode Select Knob - cycle(CW)'),					category = {_('29Fulcrum:Cat:Left Vertical Panel'), _('29Fulcrum:Cat:Radar Control Panel')}},
+{	down = ip_commands.RCP_Mode_Knob_ITER,			cockpit_device_id = devices.INPUT_PANEL,	value_down = -1.0,	name = _('29Fulcrum:Inp:Radar Mode Select Knob - cycle(CCW)'),					category = {_('29Fulcrum:Cat:Left Vertical Panel'), _('29Fulcrum:Cat:Radar Control Panel')}},
+{	down = ip_commands.RCP_Mode_Knob,				cockpit_device_id = devices.INPUT_PANEL,	value_down =  0.0,	name = _('29Fulcrum:Inp:Radar Mode Select Knob - AUTO'),						category = {_('29Fulcrum:Cat:Left Vertical Panel'), _('29Fulcrum:Cat:Radar Control Panel')}},
+{	down = ip_commands.RCP_Mode_Knob,				cockpit_device_id = devices.INPUT_PANEL,	value_down =  0.1,	name = _('29Fulcrum:Inp:Radar Mode Select Knob - CLOSE CMBT'),					category = {_('29Fulcrum:Cat:Left Vertical Panel'), _('29Fulcrum:Cat:Radar Control Panel')}},
+{	down = ip_commands.RCP_Mode_Knob,				cockpit_device_id = devices.INPUT_PANEL,	value_down =  0.2,	name = _('29Fulcrum:Inp:Radar Mode Select Knob - HEAD UP'),						category = {_('29Fulcrum:Cat:Left Vertical Panel'), _('29Fulcrum:Cat:Radar Control Panel')}},
+{	down = ip_commands.RCP_Mode_Knob,				cockpit_device_id = devices.INPUT_PANEL,	value_down =  0.3,	name = _('29Fulcrum:Inp:Radar Mode Select Knob - PURSUIT'),						category = {_('29Fulcrum:Cat:Left Vertical Panel'), _('29Fulcrum:Cat:Radar Control Panel')}},
+{	down = ip_commands.RCP_dH_Knob_ITER,			cockpit_device_id = devices.INPUT_PANEL,	value_down =  1.0,	name = _('29Fulcrum:Inp:Target Elevation Select Knob - cycle(CW/Increase)'),	category = {_('29Fulcrum:Cat:Left Vertical Panel'), _('29Fulcrum:Cat:Radar Control Panel')}},
+{	down = ip_commands.RCP_dH_Knob_ITER,			cockpit_device_id = devices.INPUT_PANEL,	value_down = -1.0,	name = _('29Fulcrum:Inp:Target Elevation Select Knob - cycle(CCW/Decrease)'),	category = {_('29Fulcrum:Cat:Left Vertical Panel'), _('29Fulcrum:Cat:Radar Control Panel')}},
+{	down = ip_commands.RCP_dH_Knob,					cockpit_device_id = devices.INPUT_PANEL,	value_down = -0.4,	name = _('29Fulcrum:Inp:Target Elevation Select Knob - -6'),					category = {_('29Fulcrum:Cat:Left Vertical Panel'), _('29Fulcrum:Cat:Radar Control Panel')}},
+{	down = ip_commands.RCP_dH_Knob,					cockpit_device_id = devices.INPUT_PANEL,	value_down = -0.3,	name = _('29Fulcrum:Inp:Target Elevation Select Knob - -4'),					category = {_('29Fulcrum:Cat:Left Vertical Panel'), _('29Fulcrum:Cat:Radar Control Panel')}},
+{	down = ip_commands.RCP_dH_Knob,					cockpit_device_id = devices.INPUT_PANEL,	value_down = -0.2,	name = _('29Fulcrum:Inp:Target Elevation Select Knob - -2'),					category = {_('29Fulcrum:Cat:Left Vertical Panel'), _('29Fulcrum:Cat:Radar Control Panel')}},
+{	down = ip_commands.RCP_dH_Knob,					cockpit_device_id = devices.INPUT_PANEL,	value_down = -0.1,	name = _('29Fulcrum:Inp:Target Elevation Select Knob - -1'),					category = {_('29Fulcrum:Cat:Left Vertical Panel'), _('29Fulcrum:Cat:Radar Control Panel')}},
+{	down = ip_commands.RCP_dH_Knob,					cockpit_device_id = devices.INPUT_PANEL,	value_down =  0.0,	name = _('29Fulcrum:Inp:Target Elevation Select Knob - 0'),						category = {_('29Fulcrum:Cat:Left Vertical Panel'), _('29Fulcrum:Cat:Radar Control Panel')}},
+{	down = ip_commands.RCP_dH_Knob,					cockpit_device_id = devices.INPUT_PANEL,	value_down =  0.1,	name = _('29Fulcrum:Inp:Target Elevation Select Knob - 1'),						category = {_('29Fulcrum:Cat:Left Vertical Panel'), _('29Fulcrum:Cat:Radar Control Panel')}},
+{	down = ip_commands.RCP_dH_Knob,					cockpit_device_id = devices.INPUT_PANEL,	value_down =  0.2,	name = _('29Fulcrum:Inp:Target Elevation Select Knob - 2'),						category = {_('29Fulcrum:Cat:Left Vertical Panel'), _('29Fulcrum:Cat:Radar Control Panel')}},
+{	down = ip_commands.RCP_dH_Knob,					cockpit_device_id = devices.INPUT_PANEL,	value_down =  0.3,	name = _('29Fulcrum:Inp:Target Elevation Select Knob - 4'),						category = {_('29Fulcrum:Cat:Left Vertical Panel'), _('29Fulcrum:Cat:Radar Control Panel')}},
+{	down = ip_commands.RCP_dH_Knob,					cockpit_device_id = devices.INPUT_PANEL,	value_down =  0.4,	name = _('29Fulcrum:Inp:Target Elevation Select Knob - 6'),						category = {_('29Fulcrum:Cat:Left Vertical Panel'), _('29Fulcrum:Cat:Radar Control Panel')}},
+{	down = ip_commands.RCP_dH_Knob,					cockpit_device_id = devices.INPUT_PANEL,	value_down =  0.5,	name = _('29Fulcrum:Inp:Target Elevation Select Knob - 8'),						category = {_('29Fulcrum:Cat:Left Vertical Panel'), _('29Fulcrum:Cat:Radar Control Panel')}},
+{	down = ip_commands.RCP_dH_Knob,					cockpit_device_id = devices.INPUT_PANEL,	value_down =  0.6,	name = _('29Fulcrum:Inp:Target Elevation Select Knob - 10'),					category = {_('29Fulcrum:Cat:Left Vertical Panel'), _('29Fulcrum:Cat:Radar Control Panel')}},
+{	down = ip_commands.RCP_TWF_Sw_ITER,				cockpit_device_id = devices.INPUT_PANEL,	value_down =  1.0,	name = _('29Fulcrum:Inp:Radar TWF Switch - toggle(FHS/RHS)'),					category = {_('29Fulcrum:Cat:Left Vertical Panel'), _('29Fulcrum:Cat:Radar Control Panel')}},
+{	down = ip_commands.RCP_TWF_Sw,					cockpit_device_id = devices.INPUT_PANEL,	value_down =  1.0,	name = _('29Fulcrum:Inp:Radar TWF Switch - FHS'),								category = {_('29Fulcrum:Cat:Left Vertical Panel'), _('29Fulcrum:Cat:Radar Control Panel')}},
+{	down = ip_commands.RCP_TWF_Sw,					cockpit_device_id = devices.INPUT_PANEL,	value_down =  0.0,	name = _('29Fulcrum:Inp:Radar TWF Switch - RHS'),								category = {_('29Fulcrum:Cat:Left Vertical Panel'), _('29Fulcrum:Cat:Radar Control Panel')}},
+{	down = ip_commands.RCP_Compensation_Sw_ITER,	cockpit_device_id = devices.INPUT_PANEL,	value_down =  1.0,	name = _('29Fulcrum:Inp:Radar Compensation Switch - toggle(COMP/OFF)'),			category = {_('29Fulcrum:Cat:Left Vertical Panel'), _('29Fulcrum:Cat:Radar Control Panel')}},
+{	down = ip_commands.RCP_Compensation_Sw,			cockpit_device_id = devices.INPUT_PANEL,	value_down =  1.0,	name = _('29Fulcrum:Inp:Radar Compensation Switch - COMP'),						category = {_('29Fulcrum:Cat:Left Vertical Panel'), _('29Fulcrum:Cat:Radar Control Panel')}},
+{	down = ip_commands.RCP_Compensation_Sw,			cockpit_device_id = devices.INPUT_PANEL,	value_down =  0.0,	name = _('29Fulcrum:Inp:Radar Compensation Switch - OFF'),						category = {_('29Fulcrum:Cat:Left Vertical Panel'), _('29Fulcrum:Cat:Radar Control Panel')}},
+{	down = ip_commands.RCP_Illumination_Sw_ITER,	cockpit_device_id = devices.INPUT_PANEL,	value_down =  1.0,	name = _('29Fulcrum:Inp:Radar Illumination Switch - cycle(Up)'),				category = {_('29Fulcrum:Cat:Left Vertical Panel'), _('29Fulcrum:Cat:Radar Control Panel')}},
+{	down = ip_commands.RCP_Illumination_Sw_ITER,	cockpit_device_id = devices.INPUT_PANEL,	value_down = -1.0,	name = _('29Fulcrum:Inp:Radar Illumination Switch - cycle(Down)'),				category = {_('29Fulcrum:Cat:Left Vertical Panel'), _('29Fulcrum:Cat:Radar Control Panel')}},
+{	down = ip_commands.RCP_Illumination_Sw,			cockpit_device_id = devices.INPUT_PANEL,	value_down = -1.0,	name = _('29Fulcrum:Inp:Radar Illumination Switch - OFF'),						category = {_('29Fulcrum:Cat:Left Vertical Panel'), _('29Fulcrum:Cat:Radar Control Panel')}},
+{	down = ip_commands.RCP_Illumination_Sw,			cockpit_device_id = devices.INPUT_PANEL,	value_down =  0.0,	name = _('29Fulcrum:Inp:Radar Illumination Switch - DUMMY'),					category = {_('29Fulcrum:Cat:Left Vertical Panel'), _('29Fulcrum:Cat:Radar Control Panel')}},
+{	down = ip_commands.RCP_Illumination_Sw,			cockpit_device_id = devices.INPUT_PANEL,	value_down =  1.0,	name = _('29Fulcrum:Inp:Radar Illumination Switch - ILLUM'),					category = {_('29Fulcrum:Cat:Left Vertical Panel'), _('29Fulcrum:Cat:Radar Control Panel')}},
+{	down = ip_commands.RCP_ECCM_Sw_ITER,			cockpit_device_id = devices.INPUT_PANEL,	value_down =  1.0,	name = _('29Fulcrum:Inp:Radar ECCM Switch - cycle(Up)'),						category = {_('29Fulcrum:Cat:Left Vertical Panel'), _('29Fulcrum:Cat:Radar Control Panel')}},
+{	down = ip_commands.RCP_ECCM_Sw_ITER,			cockpit_device_id = devices.INPUT_PANEL,	value_down = -1.0,	name = _('29Fulcrum:Inp:Radar ECCM Switch - cycle(Down)'),						category = {_('29Fulcrum:Cat:Left Vertical Panel'), _('29Fulcrum:Cat:Radar Control Panel')}},
+{	down = ip_commands.RCP_ECCM_Sw,					cockpit_device_id = devices.INPUT_PANEL,	value_down = -1.0,	name = _('29Fulcrum:Inp:Radar ECCM Switch - CAJ'),								category = {_('29Fulcrum:Cat:Left Vertical Panel'), _('29Fulcrum:Cat:Radar Control Panel')}},
+{	down = ip_commands.RCP_ECCM_Sw,					cockpit_device_id = devices.INPUT_PANEL,	value_down =  0.0,	name = _('29Fulcrum:Inp:Radar ECCM Switch - OFF'),								category = {_('29Fulcrum:Cat:Left Vertical Panel'), _('29Fulcrum:Cat:Radar Control Panel')}},
+{	down = ip_commands.RCP_ECCM_Sw,					cockpit_device_id = devices.INPUT_PANEL,	value_down =  1.0,	name = _('29Fulcrum:Inp:Radar ECCM Switch - AJ'),								category = {_('29Fulcrum:Cat:Left Vertical Panel'), _('29Fulcrum:Cat:Radar Control Panel')}},
+
+
+-- Electrical Power Panel
+{	down = electric_commands.Bat_Ground_SupplyKnob_ITER,	cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  1.0,	name = _('29Fulcrum:Inp:BAT/GROUND Supply Switch - toggle(ON/OFF)'),	category = {_('29Fulcrum:Cat:Right Wall'), _('29Fulcrum:Cat:Electrical Power Panel')}},
+{	down = electric_commands.Bat_Ground_SupplyKnob,			cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  1.0,	name = _('29Fulcrum:Inp:BAT/GROUND Supply Switch - ON'),				category = {_('29Fulcrum:Cat:Right Wall'), _('29Fulcrum:Cat:Electrical Power Panel')}},
+{	down = electric_commands.Bat_Ground_SupplyKnob,			cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  0.0,	name = _('29Fulcrum:Inp:BAT/GROUND Supply Switch - OFF'),				category = {_('29Fulcrum:Cat:Right Wall'), _('29Fulcrum:Cat:Electrical Power Panel')}},
+{	down = electric_commands.DC_GenKnob_ITER,				cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  1.0,	name = _('29Fulcrum:Inp:DC Generator Switch - toggle(ON/OFF)'),			category = {_('29Fulcrum:Cat:Right Wall'), _('29Fulcrum:Cat:Electrical Power Panel')}},
+{	down = electric_commands.DC_GenKnob,					cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  1.0,	name = _('29Fulcrum:Inp:DC Generator Switch - ON'),						category = {_('29Fulcrum:Cat:Right Wall'), _('29Fulcrum:Cat:Electrical Power Panel')}},
+{	down = electric_commands.DC_GenKnob,					cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  0.0,	name = _('29Fulcrum:Inp:DC Generator Switch - OFF'),					category = {_('29Fulcrum:Cat:Right Wall'), _('29Fulcrum:Cat:Electrical Power Panel')}},
+{	down = electric_commands.AC_GenKnob_ITER,				cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  1.0,	name = _('29Fulcrum:Inp:AC Generator Switch - toggle(ON/OFF)'),			category = {_('29Fulcrum:Cat:Right Wall'), _('29Fulcrum:Cat:Electrical Power Panel')}},
+{	down = electric_commands.AC_GenKnob,					cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  1.0,	name = _('29Fulcrum:Inp:AC Generator Switch - ON'),						category = {_('29Fulcrum:Cat:Right Wall'), _('29Fulcrum:Cat:Electrical Power Panel')}},
+{	down = electric_commands.AC_GenKnob,					cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  0.0,	name = _('29Fulcrum:Inp:AC Generator Switch - OFF'),					category = {_('29Fulcrum:Cat:Right Wall'), _('29Fulcrum:Cat:Electrical Power Panel')}},
+{	down = electric_commands.PTO_Knob_ITER,					cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  1.0,	name = _('29Fulcrum:Inp:DC/AC Converter Switch - toggle(ON/OFF)'),		category = {_('29Fulcrum:Cat:Right Wall'), _('29Fulcrum:Cat:Electrical Power Panel')}},
+{	down = electric_commands.PTO_Knob,						cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  1.0,	name = _('29Fulcrum:Inp:DC/AC Converter Switch - ON'),					category = {_('29Fulcrum:Cat:Right Wall'), _('29Fulcrum:Cat:Electrical Power Panel')}},
+{	down = electric_commands.PTO_Knob,						cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  0.0,	name = _('29Fulcrum:Inp:DC/AC Converter Switch - OFF'),					category = {_('29Fulcrum:Cat:Right Wall'), _('29Fulcrum:Cat:Electrical Power Panel')}},
+{	down = electric_commands.EngSysKnob_ITER,				cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  1.0,	name = _('29Fulcrum:Inp:Engine System Switch - toggle(ON/OFF)'),		category = {_('29Fulcrum:Cat:Right Wall'), _('29Fulcrum:Cat:Electrical Power Panel')}},
+{	down = electric_commands.EngSysKnob,					cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  1.0,	name = _('29Fulcrum:Inp:Engine System Switch - ON'),					category = {_('29Fulcrum:Cat:Right Wall'), _('29Fulcrum:Cat:Electrical Power Panel')}},
+{	down = electric_commands.EngSysKnob,					cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  0.0,	name = _('29Fulcrum:Inp:Engine System Switch - OFF'),					category = {_('29Fulcrum:Cat:Right Wall'), _('29Fulcrum:Cat:Electrical Power Panel')}},
+{	down = electric_commands.FuelPumpKnob_ITER,				cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  1.0,	name = _('29Fulcrum:Inp:Fuel Pump Switch - toggle(ON/OFF)'),			category = {_('29Fulcrum:Cat:Right Wall'), _('29Fulcrum:Cat:Electrical Power Panel')}},
+{	down = electric_commands.FuelPumpKnob,					cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  1.0,	name = _('29Fulcrum:Inp:Fuel Pump Switch - ON'),						category = {_('29Fulcrum:Cat:Right Wall'), _('29Fulcrum:Cat:Electrical Power Panel')}},
+{	down = electric_commands.FuelPumpKnob,					cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  0.0,	name = _('29Fulcrum:Inp:Fuel Pump Switch - OFF'),						category = {_('29Fulcrum:Cat:Right Wall'), _('29Fulcrum:Cat:Electrical Power Panel')}},
+{	down = electric_commands.AntiSurgeKnob_ITER,			cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  1.0,	name = _('29Fulcrum:Inp:Anti Surge Switch - toggle(ON/OFF)'),			category = {_('29Fulcrum:Cat:Right Wall'), _('29Fulcrum:Cat:Electrical Power Panel')}},
+{	down = electric_commands.AntiSurgeKnob,					cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  1.0,	name = _('29Fulcrum:Inp:Anti Surge Switch - ON'),						category = {_('29Fulcrum:Cat:Right Wall'), _('29Fulcrum:Cat:Electrical Power Panel')}},
+{	down = electric_commands.AntiSurgeKnob,					cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  0.0,	name = _('29Fulcrum:Inp:Anti Surge Switch - OFF'),						category = {_('29Fulcrum:Cat:Right Wall'), _('29Fulcrum:Cat:Electrical Power Panel')}},
+
+{	down = electric_commands.ElectricSwitchesOn,	up = electric_commands.ElectricSwitchesOn,	cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:All Electric Power Switches ON'),	category = {_('29Fulcrum:Cat:Right Wall'), _('29Fulcrum:Cat:Electrical Power Panel')}},
+
+
+-- System Power Panel
+{	down = electric_commands.RadioKnob_ITER,		cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  1.0,	name = _('29Fulcrum:Inp:Radio Supply Switch - toggle(ON/OFF)'),				category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:System Power Panel')}},
+{	down = electric_commands.RadioKnob,				cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  1.0,	name = _('29Fulcrum:Inp:Radio Supply Switch - ON'),							category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:System Power Panel')}},
+{	down = electric_commands.RadioKnob,				cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  0.0,	name = _('29Fulcrum:Inp:Radio Supply Switch - OFF'),						category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:System Power Panel')}},
+{	down = electric_commands.ACFT_SysKnob_ITER,		cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  1.0,	name = _('29Fulcrum:Inp:Aircraft Systems Supply Switch - toggle(ON/OFF)'),	category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:System Power Panel')}},
+{	down = electric_commands.ACFT_SysKnob,			cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  1.0,	name = _('29Fulcrum:Inp:Aircraft Systems Supply Switch - ON'),				category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:System Power Panel')}},
+{	down = electric_commands.ACFT_SysKnob,			cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  0.0,	name = _('29Fulcrum:Inp:Aircraft Systems Supply Switch - OFF'),				category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:System Power Panel')}},
+{	down = electric_commands.GyroMainKnob_ITER,		cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  1.0,	name = _('29Fulcrum:Inp:GYRO Main Supply Switch - toggle(ON/OFF)'),			category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:System Power Panel')}},
+{	down = electric_commands.GyroMainKnob,			cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  1.0,	name = _('29Fulcrum:Inp:GYRO Main Supply Switch - ON'),						category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:System Power Panel')}},
+{	down = electric_commands.GyroMainKnob,			cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  0.0,	name = _('29Fulcrum:Inp:GYRO Main Supply Switch - OFF'),					category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:System Power Panel')}},
+{	down = electric_commands.GyroStbyKnob_ITER,		cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  1.0,	name = _('29Fulcrum:Inp:GYRO Stby Supply Switch - toggle(ON/OFF)'),			category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:System Power Panel')}},
+{	down = electric_commands.GyroStbyKnob,			cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  1.0,	name = _('29Fulcrum:Inp:GYRO Stby Supply Switch - ON'),						category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:System Power Panel')}},
+{	down = electric_commands.GyroStbyKnob,			cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  0.0,	name = _('29Fulcrum:Inp:GYRO Stby Supply Switch - OFF'),					category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:System Power Panel')}},
+{	down = electric_commands.NavigationKnob_ITER,	cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  1.0,	name = _('29Fulcrum:Inp:Navigation Supply Switch - toggle(ON/OFF)'),		category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:System Power Panel')}},
+{	down = electric_commands.NavigationKnob,		cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  1.0,	name = _('29Fulcrum:Inp:Navigation Supply Switch - ON'),					category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:System Power Panel')}},
+{	down = electric_commands.NavigationKnob,		cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  0.0,	name = _('29Fulcrum:Inp:Navigation Supply Switch - OFF'),					category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:System Power Panel')}},
+{	down = electric_commands.AFCS_Knob_ITER,		cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  1.0,	name = _('29Fulcrum:Inp:AFCS Supply Switch - toggle(ON/OFF)'),				category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:System Power Panel')}},
+{	down = electric_commands.AFCS_Knob,				cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  1.0,	name = _('29Fulcrum:Inp:AFCS Supply Switch - ON'),							category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:System Power Panel')}},
+{	down = electric_commands.AFCS_Knob,				cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  0.0,	name = _('29Fulcrum:Inp:AFCS Supply Switch - OFF'),							category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:System Power Panel')}},
+{	down = electric_commands.TransponderKnob_ITER,	cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  1.0,	name = _('29Fulcrum:Inp:TRANSPONDER Supply Switch - toggle(ON/OFF)'),		category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:System Power Panel')}},
+{	down = electric_commands.TransponderKnob,		cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  1.0,	name = _('29Fulcrum:Inp:TRANSPONDER Supply Switch - ON'),					category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:System Power Panel')}},
+{	down = electric_commands.TransponderKnob,		cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  0.0,	name = _('29Fulcrum:Inp:TRANSPONDER Supply Switch - OFF'),					category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:System Power Panel')}},
+{	down = electric_commands.RecorderKnob_ITER,		cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  1.0,	name = _('29Fulcrum:Inp:RECORD Supply Switch - toggle(ON/OFF)'),			category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:System Power Panel')}},
+{	down = electric_commands.RecorderKnob,			cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  1.0,	name = _('29Fulcrum:Inp:RECORD Supply Switch - ON'),						category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:System Power Panel')}},
+{	down = electric_commands.RecorderKnob,			cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  0.0,	name = _('29Fulcrum:Inp:RECORD Supply Switch - OFF'),						category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:System Power Panel')}},
+{	down = electric_commands.WeaponKnob_ITER,		cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  1.0,	name = _('29Fulcrum:Inp:Weapon Supply Switch - toggle(ON/OFF)'),			category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:System Power Panel')}},
+{	down = electric_commands.WeaponKnob,			cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  1.0,	name = _('29Fulcrum:Inp:Weapon Supply Switch - ON'),						category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:System Power Panel')}},
+{	down = electric_commands.WeaponKnob,			cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  0.0,	name = _('29Fulcrum:Inp:Weapon Supply Switch - OFF'),						category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:System Power Panel')}},
+{	down = electric_commands.ACS_Knob_ITER,			cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  1.0,	name = _('29Fulcrum:Inp:ACS Supply Switch - toggle(ON/OFF)'),				category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:System Power Panel')}},
+{	down = electric_commands.ACS_Knob,				cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  1.0,	name = _('29Fulcrum:Inp:ACS Supply Switch - ON'),							category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:System Power Panel')}},
+{	down = electric_commands.ACS_Knob,				cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  0.0,	name = _('29Fulcrum:Inp:ACS Supply Switch - OFF'),							category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:System Power Panel')}},
+
+{	down = electric_commands.SystemSwitchesOn,	up = electric_commands.SystemSwitchesOn,	cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:All System Power Switches ON'),	category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:System Power Panel')}},
+
+
+-- Air Conditioning and Pressurization
+{	down = air_commands.CabinTemp_OFF,					cockpit_device_id = devices.AIR_INTERFACE,	value_down =  0.00,		name = _('29Fulcrum:Inp:CABIN TEMP Switch - OFF'),												category = {_('29Fulcrum:Cat:Right Wall')}},
+{	down = air_commands.CabinTemp_AUTO,					cockpit_device_id = devices.AIR_INTERFACE,	value_down =  0.15,		name = _('29Fulcrum:Inp:CABIN TEMP Switch - AUTO'),												category = {_('29Fulcrum:Cat:Right Wall')}},
+{	down = air_commands.CabinTemp_HOT,					cockpit_device_id = devices.AIR_INTERFACE,	value_down =  0.45,		name = _('29Fulcrum:Inp:CABIN TEMP Switch - HOT'),												category = {_('29Fulcrum:Cat:Right Wall')}},
+{	down = air_commands.CabinTemp_COLD,					cockpit_device_id = devices.AIR_INTERFACE,	value_down =  0.75,		name = _('29Fulcrum:Inp:CABIN TEMP Switch - COLD'),												category = {_('29Fulcrum:Cat:Right Wall')}},
+{	down = air_commands.AirLever_ITER,					cockpit_device_id = devices.AIR_INTERFACE,	value_down =  0.0,		name = _('29Fulcrum:Inp:Air Lever - toggle(OPEN/PILOT)'),										category = {_('29Fulcrum:Cat:Right Console')}},
+{	down = air_commands.AirLever,						cockpit_device_id = devices.AIR_INTERFACE,	value_down =  1.0,		name = _('29Fulcrum:Inp:Air Lever - OPEN'),														category = {_('29Fulcrum:Cat:Right Console')}},
+{	down = air_commands.AirLever,						cockpit_device_id = devices.AIR_INTERFACE,	value_down = -1.0,		name = _('29Fulcrum:Inp:Air Lever - PILOT'),													category = {_('29Fulcrum:Cat:Right Console')}},
+{	down = air_commands.CabinAirLever_ITER,				cockpit_device_id = devices.AIR_INTERFACE,	value_down =  0.0,		name = _('29Fulcrum:Inp:Cabin Air Lever - toggle(OPEN/CLOSED)'),								category = {_('29Fulcrum:Cat:Right Console')}},
+{	down = air_commands.CabinAirLever,					cockpit_device_id = devices.AIR_INTERFACE,	value_down =  1.0,		name = _('29Fulcrum:Inp:Cabin Air Lever - OPEN'),												category = {_('29Fulcrum:Cat:Right Console')}},
+{	down = air_commands.CabinAirLever,					cockpit_device_id = devices.AIR_INTERFACE,	value_down = -1.0,		name = _('29Fulcrum:Inp:Cabin Air Lever - CLOSED'),												category = {_('29Fulcrum:Cat:Right Console')}},
+{	down = air_commands.CabinEmergDecompress_ITER,		cockpit_device_id = devices.AIR_INTERFACE,	value_down =  0.0,		name = _('29Fulcrum:Inp:Cabin Emergency Decompression Lever - toggle(PRESSURE/DECOMPRESSION)'),	category = {_('29Fulcrum:Cat:Left Wall')}},
+{	down = air_commands.CabinEmergDecompress,			cockpit_device_id = devices.AIR_INTERFACE,	value_down =  1.0,		name = _('29Fulcrum:Inp:Cabin Emergency Decompression Lever - PRESSURE'),						category = {_('29Fulcrum:Cat:Left Wall')}},
+{	down = air_commands.CabinEmergDecompress,			cockpit_device_id = devices.AIR_INTERFACE,	value_down = -1.0,		name = _('29Fulcrum:Inp:Cabin Emergency Decompression Lever - DECOMPRESSION'),					category = {_('29Fulcrum:Cat:Left Wall')}},
+{	pressed	= air_commands.CabinTemp_ControlKnob_ITER,	cockpit_device_id = devices.AIR_INTERFACE,	value_pressed =  0.2,	name = _('29Fulcrum:Inp:Cabin Temperature Control Knob - rotate(CW/Decrease)'),					category = {_('29Fulcrum:Cat:Pedestal Panel')}},
+{	pressed	= air_commands.CabinTemp_ControlKnob_ITER,	cockpit_device_id = devices.AIR_INTERFACE,	value_pressed = -0.2,	name = _('29Fulcrum:Inp:Cabin Temperature Control Knob - rotate(CCW/Increase)'),				category = {_('29Fulcrum:Cat:Pedestal Panel')}},
+
+
+{	combos = {{key = 'C',	reformers = {'LCtrl'}}},	down = iCommandPlaneFonar,																				name = _('29Fulcrum:Inp:Canopy Control Handle - toggle(OPEN/CLOSE)'),	category = {_('29Fulcrum:Cat:Left Wall')}},
+{														down = air_commands.CanopyHandle_ITER,	cockpit_device_id = devices.AIR_INTERFACE,	value_down = -1.0,	name = _('29Fulcrum:Inp:Canopy Control Handle - cycle(Fwd)'),			category = {_('29Fulcrum:Cat:Left Wall')}},
+{														down = air_commands.CanopyHandle_ITER,	cockpit_device_id = devices.AIR_INTERFACE,	value_down =  1.0,	name = _('29Fulcrum:Inp:Canopy Control Handle - cycle(Aft)'),			category = {_('29Fulcrum:Cat:Left Wall')}},
+{														down = air_commands.CanopyHandle,		cockpit_device_id = devices.AIR_INTERFACE,	value_down =  1.0,	name = _('29Fulcrum:Inp:Canopy Control Handle - OPEN'),					category = {_('29Fulcrum:Cat:Left Wall')}},
+{														down = air_commands.CanopyHandle,		cockpit_device_id = devices.AIR_INTERFACE,	value_down =  0.5,	name = _('29Fulcrum:Inp:Canopy Control Handle - TAXI'),					category = {_('29Fulcrum:Cat:Left Wall')}},
+{														down = air_commands.CanopyHandle,		cockpit_device_id = devices.AIR_INTERFACE,	value_down =  0.0,	name = _('29Fulcrum:Inp:Canopy Control Handle - CLOSE'),				category = {_('29Fulcrum:Cat:Left Wall')}},
+
+{														down = cpt_mech_commands.CanopyEmerjencyJettisonHandle,	up = cpt_mech_commands.CanopyEmerjencyJettisonHandle,	cockpit_device_id = devices.CPT_MECH,		value_down =  1.0,	value_up =  0.0,	name = _('29Fulcrum:Inp:Canopy Emergency Jettison Handle'),	category = {_('29Fulcrum:Cat:Right Wall')}},
+
+--
+{	down = sensors_commands.PitotSelectorLever_ITER,	cockpit_device_id = devices.SNSR_SYS_INTERFACE,	value_down =  0.0,		name = _('29Fulcrum:Inp:Pitot Selector Lever - toggle(MAIN/STBY)'),	category = {_('29Fulcrum:Cat:Pedestal Panel')}},
+{	down = sensors_commands.PitotSelectorLever,			cockpit_device_id = devices.SNSR_SYS_INTERFACE,	value_down =  0.0,		name = _('29Fulcrum:Inp:Pitot Selector Lever - MAIN'),				category = {_('29Fulcrum:Cat:Pedestal Panel')}},
+{	down = sensors_commands.PitotSelectorLever,			cockpit_device_id = devices.SNSR_SYS_INTERFACE,	value_down =  1.0,		name = _('29Fulcrum:Inp:Pitot Selector Lever - STBY'),				category = {_('29Fulcrum:Cat:Pedestal Panel')}},
+{	down = sensors_commands.PitotHeatSw_ITER,			cockpit_device_id = devices.SNSR_SYS_INTERFACE,	value_down =  0.0,		name = _('29Fulcrum:Inp:Pitot Heat Switch - toggle(ON/OFF)'),		category = {_('29Fulcrum:Cat:Right Wall')}},
+{	down = sensors_commands.PitotHeatSw,				cockpit_device_id = devices.SNSR_SYS_INTERFACE,	value_down =  0.0,		name = _('29Fulcrum:Inp:Pitot Heat Switch - OFF'),					category = {_('29Fulcrum:Cat:Right Wall')}},
+{	down = sensors_commands.PitotHeatSw,				cockpit_device_id = devices.SNSR_SYS_INTERFACE,	value_down =  1.0,		name = _('29Fulcrum:Inp:Pitot Heat Switch - ON'),					category = {_('29Fulcrum:Cat:Right Wall')}},
+
+
+-- Armament
+{													down	= weapons_commands.MSLs_EmrgLaunch,				up = weapons_commands.MSLs_EmrgLaunch,	cockpit_device_id = devices.WP,		value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:Emergency Missile Jettison Button'),			category = {_('29Fulcrum:Cat:Left Vertical Panel')}},
+{	combos = {{key = 'P', reformers = {'RAlt'}}},	down	= weapons_commands.Payloads_InnersFirst_ITER,											cockpit_device_id = devices.WP,		value_down =  1.0,					name = _('29Fulcrum:Inp:External Stores Switch - toggle(INBD/OUTBD)'),	category = {_('29Fulcrum:Cat:Left Wall')}},
+{													down	= weapons_commands.Payloads_InnersFirst,												cockpit_device_id = devices.WP,		value_down =  0.0,					name = _('29Fulcrum:Inp:External Stores Switch - INBD'),				category = {_('29Fulcrum:Cat:Left Wall')}},
+{													down	= weapons_commands.Payloads_InnersFirst,												cockpit_device_id = devices.WP,		value_down =  1.0,					name = _('29Fulcrum:Inp:External Stores Switch - OUTBD'),				category = {_('29Fulcrum:Cat:Left Wall')}},
+
+
+-- Oxygen Control Panel
+{	down	= air_commands.O2MixSwitch_ITER,	cockpit_device_id = devices.AIR_INTERFACE,	value_down =  1.0,	name = _('29Fulcrum:Inp:Oxygen MIX-100% Switch - toggle(MIX/100%)'),					category = {_('29Fulcrum:Cat:Left Console'), _('29Fulcrum:Cat:Oxygen Control Panel')}},
+{	down	= air_commands.O2MixSwitch,			cockpit_device_id = devices.AIR_INTERFACE,	value_down =  0.0,	name = _('29Fulcrum:Inp:Oxygen MIX-100% Switch - MIX'),									category = {_('29Fulcrum:Cat:Left Console'), _('29Fulcrum:Cat:Oxygen Control Panel')}},
+{	down	= air_commands.O2MixSwitch,			cockpit_device_id = devices.AIR_INTERFACE,	value_down =  1.0,	name = _('29Fulcrum:Inp:Oxygen MIX-100% Switch - 100%'),								category = {_('29Fulcrum:Cat:Left Console'), _('29Fulcrum:Cat:Oxygen Control Panel')}},
+{	down	= air_commands.O2EmergSwitch_ITER,	cockpit_device_id = devices.AIR_INTERFACE,	value_down =  1.0,	name = _('29Fulcrum:Inp:Oxygen Emergency ON-OFF Switch - toggle(ON/OFF)'),				category = {_('29Fulcrum:Cat:Left Console'), _('29Fulcrum:Cat:Oxygen Control Panel')}},
+{	down	= air_commands.O2EmergSwitch,		cockpit_device_id = devices.AIR_INTERFACE,	value_down =  0.0,	name = _('29Fulcrum:Inp:Oxygen Emergency ON-OFF Switch - OFF'),							category = {_('29Fulcrum:Cat:Left Console'), _('29Fulcrum:Cat:Oxygen Control Panel')}},
+{	down	= air_commands.O2EmergSwitch,		cockpit_device_id = devices.AIR_INTERFACE,	value_down =  1.0,	name = _('29Fulcrum:Inp:Oxygen Emergency ON-OFF Switch - ON'),							category = {_('29Fulcrum:Cat:Left Console'), _('29Fulcrum:Cat:Oxygen Control Panel')}},
+{	down	= air_commands.O2HemletSwitch_ITER,	cockpit_device_id = devices.AIR_INTERFACE,	value_down =  1.0,	name = _('29Fulcrum:Inp:HELM VENT ON-OFF Switch - toggle(ON/OFF)'),						category = {_('29Fulcrum:Cat:Left Console'), _('29Fulcrum:Cat:Oxygen Control Panel')}},
+{	down	= air_commands.O2HemletSwitch,		cockpit_device_id = devices.AIR_INTERFACE,	value_down =  0.0,	name = _('29Fulcrum:Inp:HELM VENT ON-OFF Switch - OFF'),								category = {_('29Fulcrum:Cat:Left Console'), _('29Fulcrum:Cat:Oxygen Control Panel')}},
+{	down	= air_commands.O2HemletSwitch,		cockpit_device_id = devices.AIR_INTERFACE,	value_down =  1.0,	name = _('29Fulcrum:Inp:HELM VENT ON-OFF Switch - ON'),									category = {_('29Fulcrum:Cat:Left Console'), _('29Fulcrum:Cat:Oxygen Control Panel')}},
+
+
+-- Survivability
+{	down = weapons_commands.FLAREs_EmrgJettison,	up = weapons_commands.FLAREs_EmrgJettison,	cockpit_device_id = devices.WP,		value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:FLAREs Emergency Jettison Button'),			category = {_('29Fulcrum:Cat:Instrument Panel')}},
+{	down = weapons_commands.FLAREs_SetMode_ITER,												cockpit_device_id = devices.WP,		value_down = -1.0,					name = _('29Fulcrum:Inp:FLAREs Program Switch - cycle(Down)'),		category = {_('29Fulcrum:Cat:Instrument Panel')}},
+{	down = weapons_commands.FLAREs_SetMode_ITER,												cockpit_device_id = devices.WP,		value_down =  1.0,					name = _('29Fulcrum:Inp:FLAREs Program Switch - cycle(Up)'),		category = {_('29Fulcrum:Cat:Instrument Panel')}},
+{	down = weapons_commands.FLAREs_SetMode,														cockpit_device_id = devices.WP,		value_down =  1.0,					name = _('29Fulcrum:Inp:FLAREs Program Switch - GROUND'),			category = {_('29Fulcrum:Cat:Instrument Panel')}},
+{	down = weapons_commands.FLAREs_SetMode,														cockpit_device_id = devices.WP,		value_down =  0.0,					name = _('29Fulcrum:Inp:FLAREs Program Switch - FHS'),				category = {_('29Fulcrum:Cat:Instrument Panel')}},
+{	down = weapons_commands.FLAREs_SetMode,														cockpit_device_id = devices.WP,		value_down = -1.0,					name = _('29Fulcrum:Inp:FLAREs Program Switch - RHS'),				category = {_('29Fulcrum:Cat:Instrument Panel')}},
+
+
+-- External Lights
+{	down = extlights_commands.LdgTaxiLights_ITER,	cockpit_device_id = devices.EXTLIGHTS_SYSTEM,	value_down = -1.0,	name = _('29Fulcrum:Inp:LAND LIGHT / TAXI Switch - cycle(Down)'),	category = {_('29Fulcrum:Cat:Left Vertical Panel')}},
+{	down = extlights_commands.LdgTaxiLights_ITER,	cockpit_device_id = devices.EXTLIGHTS_SYSTEM,	value_down =  1.0,	name = _('29Fulcrum:Inp:LAND LIGHT / TAXI Switch - cycle(Up)'),		category = {_('29Fulcrum:Cat:Left Vertical Panel')}},
+{	down = extlights_commands.LdgTaxiLights,		cockpit_device_id = devices.EXTLIGHTS_SYSTEM,	value_down =  1.0,	name = _('29Fulcrum:Inp:LAND LIGHT / TAXI Switch - LAND LIGHT'),	category = {_('29Fulcrum:Cat:Left Vertical Panel')}},
+{	down = extlights_commands.LdgTaxiLights,		cockpit_device_id = devices.EXTLIGHTS_SYSTEM,	value_down =  0.0,	name = _('29Fulcrum:Inp:LAND LIGHT / TAXI Switch - TAXI'),			category = {_('29Fulcrum:Cat:Left Vertical Panel')}},
+{	down = extlights_commands.LdgTaxiLights,		cockpit_device_id = devices.EXTLIGHTS_SYSTEM,	value_down = -1.0,	name = _('29Fulcrum:Inp:LAND LIGHT / TAXI Switch - OFF'),			category = {_('29Fulcrum:Cat:Left Vertical Panel')}},
+{	down = extlights_commands.NavLightsVert,		cockpit_device_id = devices.EXTLIGHTS_SYSTEM,	value_down =  1.0,	name = _('29Fulcrum:Inp:NAV LTS Switch - FLASH'),					category = {_('29Fulcrum:Cat:Right Wall'), _('29Fulcrum:Cat:FWD Lighting Control Panel')}},
+{	down = extlights_commands.NavLightsVert,		cockpit_device_id = devices.EXTLIGHTS_SYSTEM,	value_down = -1.0,	name = _('29Fulcrum:Inp:NAV LTS Switch - OFF'),						category = {_('29Fulcrum:Cat:Right Wall'), _('29Fulcrum:Cat:FWD Lighting Control Panel')}},
+{	down = extlights_commands.NavLightsHor,			cockpit_device_id = devices.EXTLIGHTS_SYSTEM,	value_down = -1.0,	name = _('29Fulcrum:Inp:NAV LTS Switch - 100%'),					category = {_('29Fulcrum:Cat:Right Wall'), _('29Fulcrum:Cat:FWD Lighting Control Panel')}},
+{	down = extlights_commands.NavLightsHor,			cockpit_device_id = devices.EXTLIGHTS_SYSTEM,	value_down =  1.0,	name = _('29Fulcrum:Inp:NAV LTS Switch - 10%'),						category = {_('29Fulcrum:Cat:Right Wall'), _('29Fulcrum:Cat:FWD Lighting Control Panel')}},
+
+
+-- Internal Lights
+{	down = intlights_commands.LampTest,				up = intlights_commands.LampTest,		cockpit_device_id = devices.INTLIGHTS_SYSTEM,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:Lamp Test Button'),										category = {_('29Fulcrum:Cat:Right Wall'), _('29Fulcrum:Cat:FWD Lighting Control Panel')}},
+{	down = intlights_commands.MasterCaution,		up = intlights_commands.MasterCaution,	cockpit_device_id = devices.INTLIGHTS_SYSTEM,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:Master Caution'),										category = {_('29Fulcrum:Cat:Instrument Panel')}},
+{	pressed	= intlights_commands.Floodlight_ITER,											cockpit_device_id = devices.INTLIGHTS_SYSTEM,	value_pressed =  1.0,				name = _('29Fulcrum:Inp:FLOODLIGHT Control Knob - rotate(CW/Increase)'),		category = {_('29Fulcrum:Cat:Right Wall'), _('29Fulcrum:Cat:FWD Lighting Control Panel')}},
+{	pressed	= intlights_commands.Floodlight_ITER,											cockpit_device_id = devices.INTLIGHTS_SYSTEM,	value_pressed = -1.0,				name = _('29Fulcrum:Inp:FLOODLIGHT Control Knob - rotate(CCW/Decrease)'),		category = {_('29Fulcrum:Cat:Right Wall'), _('29Fulcrum:Cat:FWD Lighting Control Panel')}},
+{	pressed	= intlights_commands.LightsIllum_ITER,											cockpit_device_id = devices.INTLIGHTS_SYSTEM,	value_pressed =  1.0,				name = _('29Fulcrum:Inp:LTS ILLUM BRIGHT Control Knob - rotate(CW/Increase)'),	category = {_('29Fulcrum:Cat:Right Wall'), _('29Fulcrum:Cat:FWD Lighting Control Panel')}},
+{	pressed	= intlights_commands.LightsIllum_ITER,											cockpit_device_id = devices.INTLIGHTS_SYSTEM,	value_pressed = -1.0,				name = _('29Fulcrum:Inp:LTS ILLUM BRIGHT Control Knob - rotate(CCW/Decrease)'),	category = {_('29Fulcrum:Cat:Right Wall'), _('29Fulcrum:Cat:FWD Lighting Control Panel')}},
+{	pressed	= intlights_commands.Map_ITER,													cockpit_device_id = devices.INTLIGHTS_SYSTEM,	value_pressed =  1.0,				name = _('29Fulcrum:Inp:MAP ILLUM Control Knob - rotate(CW/Increase)'),			category = {_('29Fulcrum:Cat:Right Wall'), _('29Fulcrum:Cat:AFT Lighting Control Panel')}},
+{	pressed	= intlights_commands.Map_ITER,													cockpit_device_id = devices.INTLIGHTS_SYSTEM,	value_pressed = -1.0,				name = _('29Fulcrum:Inp:MAP ILLUM Control Knob - rotate(CCW/Decrease)'),		category = {_('29Fulcrum:Cat:Right Wall'), _('29Fulcrum:Cat:AFT Lighting Control Panel')}},
+{	pressed	= intlights_commands.Instrument_ITER,											cockpit_device_id = devices.INTLIGHTS_SYSTEM,	value_pressed =  1.0,				name = _('29Fulcrum:Inp:INSTRUMENT Control Knob - rotate(CW/Increase)'),		category = {_('29Fulcrum:Cat:Right Wall'), _('29Fulcrum:Cat:AFT Lighting Control Panel')}},
+{	pressed	= intlights_commands.Instrument_ITER,											cockpit_device_id = devices.INTLIGHTS_SYSTEM,	value_pressed = -1.0,				name = _('29Fulcrum:Inp:INSTRUMENT Control Knob - rotate(CCW/Decrease)'),		category = {_('29Fulcrum:Cat:Right Wall'), _('29Fulcrum:Cat:AFT Lighting Control Panel')}},
+{	pressed	= intlights_commands.Console_ITER,												cockpit_device_id = devices.INTLIGHTS_SYSTEM,	value_pressed =  1.0,				name = _('29Fulcrum:Inp:CONSOLE Control Knob - rotate(CW/Increase)'),			category = {_('29Fulcrum:Cat:Right Wall'), _('29Fulcrum:Cat:AFT Lighting Control Panel')}},
+{	pressed	= intlights_commands.Console_ITER,												cockpit_device_id = devices.INTLIGHTS_SYSTEM,	value_pressed = -1.0,				name = _('29Fulcrum:Inp:CONSOLE Control Knob - rotate(CCW/Decrease)'),			category = {_('29Fulcrum:Cat:Right Wall'), _('29Fulcrum:Cat:AFT Lighting Control Panel')}},
+{	pressed	= intlights_commands.PanelRotate_ITER,											cockpit_device_id = devices.INTLIGHTS_SYSTEM,	value_pressed =  1.0,				name = _('29Fulcrum:Inp:PANEL Control Knob - rotate(CW/Increase)'),				category = {_('29Fulcrum:Cat:Right Wall'), _('29Fulcrum:Cat:AFT Lighting Control Panel')}},
+{	pressed	= intlights_commands.PanelRotate_ITER,											cockpit_device_id = devices.INTLIGHTS_SYSTEM,	value_pressed = -1.0,				name = _('29Fulcrum:Inp:PANEL Control Knob - rotate(CCW/Decrease)'),			category = {_('29Fulcrum:Cat:Right Wall'), _('29Fulcrum:Cat:AFT Lighting Control Panel')}},
+{	down = intlights_commands.PanelPull,			up = intlights_commands.PanelPull,		cockpit_device_id = devices.INTLIGHTS_SYSTEM,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:PANEL Control Knob - toggle(Push/Pull)'),				category = {_('29Fulcrum:Cat:Right Wall'), _('29Fulcrum:Cat:AFT Lighting Control Panel')}},
+
+
+-- Instrument Panel (Instruments)
+{	down = ekran_commands.Call,	up = ekran_commands.Call,	cockpit_device_id = devices.EKRAN,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:AEKRAN CALL Button'),	category = {_('29Fulcrum:Cat:Instrument Panel')}},
+
+-- Radar Altimeter
+{	pressed	= radalt_commands.SetDangerousAltitude_ITER,											cockpit_device_id = devices.RADALT,	value_pressed =  0.1,				name = _('29Fulcrum:Inp:RAD ALT Minimum Height Set Knob - rotate(CW/Increase)'),	category = {_('29Fulcrum:Cat:Instrument Panel')}},
+{	pressed	= radalt_commands.SetDangerousAltitude_ITER,											cockpit_device_id = devices.RADALT,	value_pressed = -0.1,				name = _('29Fulcrum:Inp:RAD ALT Minimum Height Set Knob - rotate(CCW/Decrease)'),	category = {_('29Fulcrum:Cat:Instrument Panel')}},
+{	down = radalt_commands.TestPushbutton,					up = radalt_commands.TestPushbutton,	cockpit_device_id = devices.RADALT,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:RAD ALT Test Button'),										category = {_('29Fulcrum:Cat:Instrument Panel')}},
+
+-- Clock
+{	down = clock_commands.left_lev_down,			up = clock_commands.left_lev_down,	cockpit_device_id = devices.CLOCK,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:Mech Clock Left Winding and Setting Knob - Push'),				category = {_('29Fulcrum:Cat:Instrument Panel')}},
+{	down = clock_commands.left_lev_up,				up = clock_commands.left_lev_up,	cockpit_device_id = devices.CLOCK,	value_down = -1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:Mech Clock Left Winding and Setting Knob - Pull'),				category = {_('29Fulcrum:Cat:Instrument Panel')}},
+{	pressed	= iCommandMechClock_LeftLever_TurnRight,																											name = _('29Fulcrum:Inp:Mech Clock Left Winding and Setting Knob - CW/Increase'),		category = {_('29Fulcrum:Cat:Instrument Panel')}},
+{	pressed	= iCommandMechClock_LeftLever_TurnLeft,																												name = _('29Fulcrum:Inp:Mech Clock Left Winding and Setting Knob - CCW/Decrease'),		category = {_('29Fulcrum:Cat:Instrument Panel')}},
+{	down = iCommandMechClock_RightLever_Down,		up = iCommandMechClock_RightLever_Down_up,																	name = _('29Fulcrum:Inp:Mech Clock Right Setting Knob - Push'),							category = {_('29Fulcrum:Cat:Instrument Panel')}},
+{	down = iCommandMechClock_RightLever_Rotate_left,																											name = _('29Fulcrum:Inp:Mech Clock Right Setting Knob - CW/Increase'),					category = {_('29Fulcrum:Cat:Instrument Panel')}},
+{	down = iCommandMechClock_RightLever_Rotate_right,																											name = _('29Fulcrum:Inp:Mech Clock Right Setting Knob - CCW/Decrease'),					category = {_('29Fulcrum:Cat:Instrument Panel')}},
+
+-- Barometric Altimeter
+{	pressed	= baroalt_commands.PressureSet_ITER,											cockpit_device_id = devices.BAROMETRIC_ALTIMETER,	value_pressed =  0.1,	name = _('29Fulcrum:Inp:Barometric Setting Knob - rotate(CW/Increase)'),				category = {_('29Fulcrum:Cat:Instrument Panel')}},
+{	pressed	= baroalt_commands.PressureSet_ITER,											cockpit_device_id = devices.BAROMETRIC_ALTIMETER,	value_pressed = -0.1,	name = _('29Fulcrum:Inp:Barometric Setting Knob - rotate(CCW/Decrease)'),				category = {_('29Fulcrum:Cat:Instrument Panel')}},
+
+-- Combined AOA / G Meter
+{	down = aoagmeter_commands.ResetButton,			up = aoagmeter_commands.ResetButton,	cockpit_device_id = devices.AOA_G_METER,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:Reset Button For G-Ingex Tab'),				category = {_('29Fulcrum:Cat:Instrument Panel')}},
+
+-- Attitude Director Indicator
+{	pressed	= adi_commands.AircraftSymbolSettingKnob_ITER,									cockpit_device_id = devices.ADI,	value_pressed =  0.1,				name = _('29Fulcrum:Inp:ADI Aircraft Symbol Setting Knob - rotate(CW/Increase)'),			category = {_('29Fulcrum:Cat:Instrument Panel')}},
+{	pressed	= adi_commands.AircraftSymbolSettingKnob_ITER,									cockpit_device_id = devices.ADI,	value_pressed = -0.1,				name = _('29Fulcrum:Inp:ADI Aircraft Symbol Setting Knob - rotate(CCW/Decrease)'),			category = {_('29Fulcrum:Cat:Instrument Panel')}},
+{	down = adi_commands.GyroCageButton,					up = adi_commands.GyroCageButton,	cockpit_device_id = devices.ADI,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:ADI Gyro Cage Button'),												category = {_('29Fulcrum:Cat:Instrument Panel')}},
+
+-- Horizontal Situation Indicator
+{	pressed	= hsi_commands.CourseSetKnob_ITER,									cockpit_device_id = devices.HSI,	value_pressed =  0.3,				name = _('29Fulcrum:Inp:HSI Course Selector Knob - rotate(CW/Increase)'),			category = {_('29Fulcrum:Cat:Instrument Panel')}},
+{	pressed	= hsi_commands.CourseSetKnob_ITER,									cockpit_device_id = devices.HSI,	value_pressed = -0.3,				name = _('29Fulcrum:Inp:HSI Course Selector Knob - rotate(CCW/Decrease)'),			category = {_('29Fulcrum:Cat:Instrument Panel')}},
+{	down = hsi_commands.TestButton,				up = hsi_commands.TestButton,	cockpit_device_id = devices.HSI,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:HSI Test Button'),											category = {_('29Fulcrum:Cat:Instrument Panel')}},
+
+-- Vertical Velocity Indicator
+{	pressed	= vvi_commands.SetKnob_ITER,									cockpit_device_id = devices.VVI_TURN_SLIP,	value_pressed =  0.3,				name = _('29Fulcrum:Inp:VVI Adjustment Knob - rotate(CW/Increase)'),				category = {_('29Fulcrum:Cat:Instrument Panel')}},
+{	pressed	= vvi_commands.SetKnob_ITER,									cockpit_device_id = devices.VVI_TURN_SLIP,	value_pressed = -0.3,				name = _('29Fulcrum:Inp:VVI Adjustment Knob - rotate(CCW/Decrease)'),				category = {_('29Fulcrum:Cat:Instrument Panel')}},
+
+-- Fuel Indicator
+{	down = fuelind_commands.TPswitch_ITER,		cockpit_device_id = devices.FUEL_INDICATOR,	value_down =  1.0,	name = _('29Fulcrum:Inp:T/P Switch - toggle(T/P)'),			category = {_('29Fulcrum:Cat:Instrument Panel')}},
+{	down = fuelind_commands.TPswitch,			cockpit_device_id = devices.FUEL_INDICATOR,	value_down =  0.0,	name = _('29Fulcrum:Inp:T/P Switch - T'),					category = {_('29Fulcrum:Cat:Instrument Panel')}},
+{	down = fuelind_commands.TPswitch,			cockpit_device_id = devices.FUEL_INDICATOR,	value_down =  1.0,	name = _('29Fulcrum:Inp:T/P Switch - P'),					category = {_('29Fulcrum:Cat:Instrument Panel')}},
+
+
+-- SPO-15
+{	down = ase_commands.L006LM_4_Test_manual,	up = ase_commands.L006LM_4_Test_manual,	cockpit_device_id = devices.L006LM,	value_down = -1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:SPO-15 BIT Switch - MANUAL'),								category = {_('29Fulcrum:Cat:Instrument Panel'), _('29Fulcrum:Cat:RHAW Display Panel')}},
+{	down = ase_commands.L006LM_4_Test_auto,		up = ase_commands.L006LM_4_Test_auto,	cockpit_device_id = devices.L006LM,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:SPO-15 BIT Switch - AUTO'),									category = {_('29Fulcrum:Cat:Instrument Panel'), _('29Fulcrum:Cat:RHAW Display Panel')}},
+{	pressed	= ase_commands.L006LM_4_Night_ITER,											cockpit_device_id = devices.L006LM,	value_pressed =  0.3,				name = _('29Fulcrum:Inp:SPO-15 Lamp Brightness Knob - rotate(CW/Increase)'),		category = {_('29Fulcrum:Cat:Instrument Panel'), _('29Fulcrum:Cat:RHAW Display Panel')}},
+{	pressed	= ase_commands.L006LM_4_Night_ITER,											cockpit_device_id = devices.L006LM,	value_pressed = -0.3,				name = _('29Fulcrum:Inp:SPO-15 Lamp Brightness Knob - rotate(CCW/Decrease)'),		category = {_('29Fulcrum:Cat:Instrument Panel'), _('29Fulcrum:Cat:RHAW Display Panel')}},
+{	down = ase_commands.L006LM_6_Power_ITER,											cockpit_device_id = devices.L006LM,	value_down =  1.0,					name = _('29Fulcrum:Inp:SPO-15 Power Switch - toggle(ON/OFF)'),						category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:RHAW Control Panel')}},
+{	down = ase_commands.L006LM_6_Power,													cockpit_device_id = devices.L006LM,	value_down =  0.0,					name = _('29Fulcrum:Inp:SPO-15 Power Switch - OFF'),								category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:RHAW Control Panel')}},
+{	down = ase_commands.L006LM_6_Power,													cockpit_device_id = devices.L006LM,	value_down =  1.0,					name = _('29Fulcrum:Inp:SPO-15 Power Switch - ON'),									category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:RHAW Control Panel')}},
+{	down = ase_commands.L006LM_6_Search_ITER,											cockpit_device_id = devices.L006LM,	value_down =  1.0,					name = _('29Fulcrum:Inp:SPO-15 Allow Search Switch - toggle(ON/OFF)'),				category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:RHAW Control Panel')}},
+{	down = ase_commands.L006LM_6_Search,												cockpit_device_id = devices.L006LM,	value_down =  0.0,					name = _('29Fulcrum:Inp:SPO-15 Allow Search Switch - OFF'),							category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:RHAW Control Panel')}},
+{	down = ase_commands.L006LM_6_Search,												cockpit_device_id = devices.L006LM,	value_down =  1.0,					name = _('29Fulcrum:Inp:SPO-15 Allow Search Switch - ON'),							category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:RHAW Control Panel')}},
+{	pressed	= ase_commands.L006LM_6_Volume_ITER,										cockpit_device_id = devices.L006LM,	value_pressed =  0.3,				name = _('29Fulcrum:Inp:SPO-15 Warning Tone Volume Knob - rotate(CW/Increase)'),	category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:RHAW Control Panel')}},
+{	pressed	= ase_commands.L006LM_6_Volume_ITER,										cockpit_device_id = devices.L006LM,	value_pressed = -0.3,				name = _('29Fulcrum:Inp:SPO-15 Warning Tone Volume Knob - rotate(CCW/Decrease)'),	category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:RHAW Control Panel')}},
+
+
+-- VHF/UHF Radio
+{	down = radio_commands.CMD_R_862_AM_FM_ITER,			cockpit_device_id = devices.VHF_UHF_R862,	value_down =  1.0,		name = _('29Fulcrum:Inp:VHF/UHF Modulation Switch - toggle(AM/FM)'),				category = {_('29Fulcrum:Cat:Right Console')}},
+{	down = radio_commands.CMD_R_862_AM_FM,				cockpit_device_id = devices.VHF_UHF_R862,	value_down =  0.0,		name = _('29Fulcrum:Inp:VHF/UHF Modulation Switch - FM'),							category = {_('29Fulcrum:Cat:Right Console')}},
+{	down = radio_commands.CMD_R_862_AM_FM,				cockpit_device_id = devices.VHF_UHF_R862,	value_down =  1.0,		name = _('29Fulcrum:Inp:VHF/UHF Modulation Switch - AM'),							category = {_('29Fulcrum:Cat:Right Console')}},
+{	down = radio_commands.CMD_R_862_EMERG_RCV_ITER,		cockpit_device_id = devices.VHF_UHF_R862,	value_down =  1.0,		name = _('29Fulcrum:Inp:VHF/UHF Guard Receiver Select Switch - toggle(ON/OFF)'),	category = {_('29Fulcrum:Cat:Left Console'), _('29Fulcrum:Cat:VHF/UHF Radio Panel')}},
+{	down = radio_commands.CMD_R_862_EMERG_RCV,			cockpit_device_id = devices.VHF_UHF_R862,	value_down =  0.0,		name = _('29Fulcrum:Inp:VHF/UHF Guard Receiver Select Switch - OFF'),				category = {_('29Fulcrum:Cat:Left Console'), _('29Fulcrum:Cat:VHF/UHF Radio Panel')}},
+{	down = radio_commands.CMD_R_862_EMERG_RCV,			cockpit_device_id = devices.VHF_UHF_R862,	value_down =  1.0,		name = _('29Fulcrum:Inp:VHF/UHF Guard Receiver Select Switch - ON'),				category = {_('29Fulcrum:Cat:Left Console'), _('29Fulcrum:Cat:VHF/UHF Radio Panel')}},
+{	down = radio_commands.CMD_R_862_ARC_ITER,			cockpit_device_id = devices.VHF_UHF_R862,	value_down =  1.0,		name = _('29Fulcrum:Inp:VHF/UHF ADF Switch - toggle(ON/OFF)'),						category = {_('29Fulcrum:Cat:Left Console'), _('29Fulcrum:Cat:VHF/UHF Radio Panel')}},
+{	down = radio_commands.CMD_R_862_ARC,				cockpit_device_id = devices.VHF_UHF_R862,	value_down =  0.0,		name = _('29Fulcrum:Inp:VHF/UHF ADF Switch - OFF'),									category = {_('29Fulcrum:Cat:Left Console'), _('29Fulcrum:Cat:VHF/UHF Radio Panel')}},
+{	down = radio_commands.CMD_R_862_ARC,				cockpit_device_id = devices.VHF_UHF_R862,	value_down =  1.0,		name = _('29Fulcrum:Inp:VHF/UHF ADF Switch - ON'),									category = {_('29Fulcrum:Cat:Left Console'), _('29Fulcrum:Cat:VHF/UHF Radio Panel')}},
+{	down = radio_commands.CMD_R_862_SQUELCH_ITER,		cockpit_device_id = devices.VHF_UHF_R862,	value_down =  1.0,		name = _('29Fulcrum:Inp:VHF/UHF Squelch Switch - toggle(ON/OFF)'),					category = {_('29Fulcrum:Cat:Left Console'), _('29Fulcrum:Cat:VHF/UHF Radio Panel')}},
+{	down = radio_commands.CMD_R_862_SQUELCH,			cockpit_device_id = devices.VHF_UHF_R862,	value_down =  0.0,		name = _('29Fulcrum:Inp:VHF/UHF Squelch Switch - OFF'),								category = {_('29Fulcrum:Cat:Left Console'), _('29Fulcrum:Cat:VHF/UHF Radio Panel')}},
+{	down = radio_commands.CMD_R_862_SQUELCH,			cockpit_device_id = devices.VHF_UHF_R862,	value_down =  1.0,		name = _('29Fulcrum:Inp:VHF/UHF Squelch Switch - ON'),								category = {_('29Fulcrum:Cat:Left Console'), _('29Fulcrum:Cat:VHF/UHF Radio Panel')}},
+{	pressed	= radio_commands.CMD_R_862_VOLUME_ITER,		cockpit_device_id = devices.VHF_UHF_R862,	value_pressed =  0.3,	name = _('29Fulcrum:Inp:VHF/UHF Volume Control Knob - rotate(CW/Increase)'),		category = {_('29Fulcrum:Cat:Left Console'), _('29Fulcrum:Cat:VHF/UHF Radio Panel')}},
+{	pressed	= radio_commands.CMD_R_862_VOLUME_ITER,		cockpit_device_id = devices.VHF_UHF_R862,	value_pressed = -0.3,	name = _('29Fulcrum:Inp:VHF/UHF Volume Control Knob - rotate(CCW/Decrease)'),		category = {_('29Fulcrum:Cat:Left Console'), _('29Fulcrum:Cat:VHF/UHF Radio Panel')}},
+{	down = radio_commands.CMD_R_862_CHANNEL_SEL_ITER,	cockpit_device_id = devices.VHF_UHF_R862,	value_down = -1.0,		name = _('29Fulcrum:Inp:VHF/UHF Channel Selector Knob - cycle(CCW/Decrease)'),		category = {_('29Fulcrum:Cat:Left Console'), _('29Fulcrum:Cat:VHF/UHF Radio Panel')}},
+{	down = radio_commands.CMD_R_862_CHANNEL_SEL_ITER,	cockpit_device_id = devices.VHF_UHF_R862,	value_down =  1.0,		name = _('29Fulcrum:Inp:VHF/UHF Channel Selector Knob - cycle(CW/Increase)'),		category = {_('29Fulcrum:Cat:Left Console'), _('29Fulcrum:Cat:VHF/UHF Radio Panel')}},
+
+
+-- VIWAS
+{	down = viwas_commands.Repeat,	up = viwas_commands.Repeat,	cockpit_device_id = devices.VIWAS,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:Repeat Voice Warn Button'),	category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:VIWAS')}},
+{	down = viwas_commands.Check,	up = viwas_commands.Check,	cockpit_device_id = devices.VIWAS,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:Check Voice Warn Button'),	category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:VIWAS')}},
+
+
+-- ADF
+{	down = ark_commands.ChannelSelector_ITER,							cockpit_device_id = devices.ARK,	value_down = -1.0,					name = _('29Fulcrum:Inp:ADF Channel Select Knob - cycle(CCW/Decrease)'),		category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:ADF Control Panel')}},
+{	down = ark_commands.ChannelSelector_ITER,							cockpit_device_id = devices.ARK,	value_down =  1.0,					name = _('29Fulcrum:Inp:ADF Channel Select Knob - cycle(CW/Increase)'),			category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:ADF Control Panel')}},
+{	down = ark_commands.ChannelSelector,								cockpit_device_id = devices.ARK,	value_down =  0.1,					name = _('29Fulcrum:Inp:ADF Channel Select Knob - 1'),							category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:ADF Control Panel')}},
+{	down = ark_commands.ChannelSelector,								cockpit_device_id = devices.ARK,	value_down =  0.2,					name = _('29Fulcrum:Inp:ADF Channel Select Knob - 2'),							category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:ADF Control Panel')}},
+{	down = ark_commands.ChannelSelector,								cockpit_device_id = devices.ARK,	value_down =  0.3,					name = _('29Fulcrum:Inp:ADF Channel Select Knob - 3'),							category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:ADF Control Panel')}},
+{	down = ark_commands.ChannelSelector,								cockpit_device_id = devices.ARK,	value_down =  0.4,					name = _('29Fulcrum:Inp:ADF Channel Select Knob - 4'),							category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:ADF Control Panel')}},
+{	down = ark_commands.ChannelSelector,								cockpit_device_id = devices.ARK,	value_down =  0.5,					name = _('29Fulcrum:Inp:ADF Channel Select Knob - P'),							category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:ADF Control Panel')}},
+{	down = ark_commands.SignalSw_ITER,									cockpit_device_id = devices.ARK,	value_down =  1.0,					name = _('29Fulcrum:Inp:ADF Voice/CW Switch - toggle(VOICE/CW)'),				category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:ADF Control Panel')}},
+{	down = ark_commands.SignalSw,										cockpit_device_id = devices.ARK,	value_down =  0.0,					name = _('29Fulcrum:Inp:ADF Voice/CW Switch - CW'),								category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:ADF Control Panel')}},
+{	down = ark_commands.SignalSw,										cockpit_device_id = devices.ARK,	value_down =  1.0,					name = _('29Fulcrum:Inp:ADF Voice/CW Switch - VOICE'),							category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:ADF Control Panel')}},
+{	down = ark_commands.ModeSw_ITER,									cockpit_device_id = devices.ARK,	value_down =  1.0,					name = _('29Fulcrum:Inp:ADF Compass/Antenna Select Switch - toggle(COMP/ANT)'),	category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:ADF Control Panel')}},
+{	down = ark_commands.ModeSw,											cockpit_device_id = devices.ARK,	value_down =  0.0,					name = _('29Fulcrum:Inp:ADF Compass/Antenna Select Switch - ANT'),				category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:ADF Control Panel')}},
+{	down = ark_commands.ModeSw,											cockpit_device_id = devices.ARK,	value_down =  1.0,					name = _('29Fulcrum:Inp:ADF Compass/Antenna Select Switch - COMP'),				category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:ADF Control Panel')}},
+{	pressed	= ark_commands.VolumeKnob_ITER,								cockpit_device_id = devices.ARK,	value_pressed =  1.0,				name = _('29Fulcrum:Inp:ADF Volume Control Knob - rotate(CW/Increase)'),		category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:ADF Control Panel')}},
+{	pressed	= ark_commands.VolumeKnob_ITER,								cockpit_device_id = devices.ARK,	value_pressed = -1.0,				name = _('29Fulcrum:Inp:ADF Volume Control Knob - rotate(CCW/Decrease)'),		category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:ADF Control Panel')}},
+{	down = ark_commands.LoopBtn,			up = ark_commands.LoopBtn,	cockpit_device_id = devices.ARK,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:ADF Loop Pushbutton'),									category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:ADF Control Panel')}},
+{	down = ark_commands.BeaconSw_ITER,									cockpit_device_id = devices.ARK,	value_down =  1.0,					name = _('29Fulcrum:Inp:ADF Inner/Outer Switch - toggle(INNER/OUTER)'),			category = {_('29Fulcrum:Cat:Instrument Panel')}},
+{	down = ark_commands.BeaconSw,										cockpit_device_id = devices.ARK,	value_down =  0.0,					name = _('29Fulcrum:Inp:ADF Inner/Outer Switch - OUTER'),						category = {_('29Fulcrum:Cat:Instrument Panel')}},
+{	down = ark_commands.BeaconSw,										cockpit_device_id = devices.ARK,	value_down =  1.0,					name = _('29Fulcrum:Inp:ADF Inner/Outer Switch - INNER'),						category = {_('29Fulcrum:Cat:Instrument Panel')}},
+
+
+-- Intercom
+{	pressed	= intercom_commands.LockVolume_ITER,	cockpit_device_id = devices.INTERCOM,	value_pressed =  0.5,	name = _('29Fulcrum:Inp:IR Volume Control Knob - rotate(CW/Increase)'),		category = {_('29Fulcrum:Cat:Left Vertical Panel')}},
+{	pressed	= intercom_commands.LockVolume_ITER,	cockpit_device_id = devices.INTERCOM,	value_pressed = -0.5,	name = _('29Fulcrum:Inp:IR Volume Control Knob - rotate(CCW/Decrease)'),	category = {_('29Fulcrum:Cat:Left Vertical Panel')}},
+
+
+-- Navigation
+{	down = electric_commands.GyroModeKnob_ITER,											cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  1.0,					name = _('29Fulcrum:Inp:PREPARE/OPERATE Switch - toggle(OPER/PREPARE)'),		category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:Control and Test Panel')}},
+{	down = electric_commands.GyroModeKnob,												cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  0.0,					name = _('29Fulcrum:Inp:PREPARE/OPERATE Switch - PREPARE'),						category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:Control and Test Panel')}},
+{	down = electric_commands.GyroModeKnob,												cockpit_device_id = devices.ELEC_INTERFACE,	value_down =  1.0,					name = _('29Fulcrum:Inp:PREPARE/OPERATE Switch - OPER'),						category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:Control and Test Panel')}},
+{	down = nav_commands.Switch_SetCourse_ITER,											cockpit_device_id = devices.NAV,			value_down =  1.0,					name = _('29Fulcrum:Inp:SET COURSE Switch - toggle(AUTO/MAN)'),					category = {_('29Fulcrum:Cat:Instrument Panel')}},
+{	down = nav_commands.Switch_SetCourse,												cockpit_device_id = devices.NAV,			value_down =  0.0,					name = _('29Fulcrum:Inp:SET COURSE Switch - MAN'),								category = {_('29Fulcrum:Cat:Instrument Panel')}},
+{	down = nav_commands.Switch_SetCourse,												cockpit_device_id = devices.NAV,			value_down =  1.0,					name = _('29Fulcrum:Inp:SET COURSE Switch - AUTO'),								category = {_('29Fulcrum:Cat:Instrument Panel')}},
+{	combos = {{key = 'J'}},	down = nav_commands.Button_MagHdgSlave,		up = nav_commands.Button_MagHdgSlave,	cockpit_device_id = devices.NAV,			value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:MAG HDG SLAVE Button'),									category = {_('29Fulcrum:Cat:Instrument Panel')}},
+
+
+-- Navigation Control Panel
+{	down = nav_commands.Switch_Gyro_ITER,													cockpit_device_id = devices.NAV,	value_down =  1.0,					name = _('29Fulcrum:Inp:GYRO Switch - toggle(MAIN/STBY)'),						category = {_('29Fulcrum:Cat:Navigation Control Panel')}},
+{	down = nav_commands.Switch_Gyro,														cockpit_device_id = devices.NAV,	value_down =  0.0,					name = _('29Fulcrum:Inp:GYRO Switch - MAIN'),									category = {_('29Fulcrum:Cat:Navigation Control Panel')}},
+{	down = nav_commands.Switch_Gyro,														cockpit_device_id = devices.NAV,	value_down =  1.0,					name = _('29Fulcrum:Inp:GYRO Switch - STBY'),									category = {_('29Fulcrum:Cat:Navigation Control Panel')}},
+{	down = nav_commands.Switch_Channels_ITER,												cockpit_device_id = devices.NAV,	value_down =  1.0,					name = _('29Fulcrum:Inp:CHANNELS Switch - toggle(AUTO/MAN)'),					category = {_('29Fulcrum:Cat:Navigation Control Panel')}},
+{	down = nav_commands.Switch_Channels,													cockpit_device_id = devices.NAV,	value_down =  0.0,					name = _('29Fulcrum:Inp:CHANNELS Switch - AUTO'),								category = {_('29Fulcrum:Cat:Navigation Control Panel')}},
+{	down = nav_commands.Switch_Channels,													cockpit_device_id = devices.NAV,	value_down =  1.0,					name = _('29Fulcrum:Inp:CHANNELS Switch - MAN'),								category = {_('29Fulcrum:Cat:Navigation Control Panel')}},
+{	down = nav_commands.Switch_WP_AD_ITER,													cockpit_device_id = devices.NAV,	value_down =  1.0,					name = _('29Fulcrum:Inp:WP-A/D Switch - toggle(WP / A/D)'),						category = {_('29Fulcrum:Cat:Navigation Control Panel')}},
+{	down = nav_commands.Switch_WP_AD,														cockpit_device_id = devices.NAV,	value_down =  0.0,					name = _('29Fulcrum:Inp:WP-A/D Switch - WP'),									category = {_('29Fulcrum:Cat:Navigation Control Panel')}},
+{	down = nav_commands.Switch_WP_AD,														cockpit_device_id = devices.NAV,	value_down =  1.0,					name = _('29Fulcrum:Inp:WP-A/D Switch - A/D'),									category = {_('29Fulcrum:Cat:Navigation Control Panel')}},
+{	down = nav_commands.Switch_RelBearing_ITER,												cockpit_device_id = devices.NAV,	value_down =  1.0,					name = _('29Fulcrum:Inp:REL BEARING Switch - toggle(RSBN/ADF)'),				category = {_('29Fulcrum:Cat:Navigation Control Panel')}},
+{	down = nav_commands.Switch_RelBearing,													cockpit_device_id = devices.NAV,	value_down =  0.0,					name = _('29Fulcrum:Inp:REL BEARING Switch - RSBN'),							category = {_('29Fulcrum:Cat:Navigation Control Panel')}},
+{	down = nav_commands.Switch_RelBearing,													cockpit_device_id = devices.NAV,	value_down =  1.0,					name = _('29Fulcrum:Inp:REL BEARING Switch - ADF'),								category = {_('29Fulcrum:Cat:Navigation Control Panel')}},
+{	down = nav_commands.Switch_Course_ITER,													cockpit_device_id = devices.NAV,	value_down =  1.0,					name = _('29Fulcrum:Inp:COURSE Switch - toggle(180-359/0-179)'),				category = {_('29Fulcrum:Cat:Navigation Control Panel')}},
+{	down = nav_commands.Switch_Course,														cockpit_device_id = devices.NAV,	value_down =  0.0,					name = _('29Fulcrum:Inp:COURSE Switch - 0-179'),								category = {_('29Fulcrum:Cat:Navigation Control Panel')}},
+{	down = nav_commands.Switch_Course,														cockpit_device_id = devices.NAV,	value_down =  1.0,					name = _('29Fulcrum:Inp:COURSE Switch - 180-359'),								category = {_('29Fulcrum:Cat:Navigation Control Panel')}},
+{	down = nav_commands.Switch_Circle_ITER,													cockpit_device_id = devices.NAV,	value_down =  1.0,					name = _('29Fulcrum:Inp:CIRCLE Switch - toggle(LEFT/RIGHT)'),					category = {_('29Fulcrum:Cat:Navigation Control Panel')}},
+{	down = nav_commands.Switch_Circle,														cockpit_device_id = devices.NAV,	value_down =  0.0,					name = _('29Fulcrum:Inp:CIRCLE Switch - LEFT'),									category = {_('29Fulcrum:Cat:Navigation Control Panel')}},
+{	down = nav_commands.Switch_Circle,														cockpit_device_id = devices.NAV,	value_down =  1.0,					name = _('29Fulcrum:Inp:CIRCLE Switch - RIGHT'),								category = {_('29Fulcrum:Cat:Navigation Control Panel')}},
+{	down = nav_commands.Switch_Landing_ITER,												cockpit_device_id = devices.NAV,	value_down =  1.0,					name = _('29Fulcrum:Inp:LANDING Switch - toggle(ON/AUTO)'),						category = {_('29Fulcrum:Cat:Navigation Control Panel')}},
+{	down = nav_commands.Switch_Landing,														cockpit_device_id = devices.NAV,	value_down =  0.0,					name = _('29Fulcrum:Inp:LANDING Switch - ON'),									category = {_('29Fulcrum:Cat:Navigation Control Panel')}},
+{	down = nav_commands.Switch_Landing,														cockpit_device_id = devices.NAV,	value_down =  1.0,					name = _('29Fulcrum:Inp:LANDING Switch - AUTO'),								category = {_('29Fulcrum:Cat:Navigation Control Panel')}},
+{	down = nav_commands.Button_Ident,			up = nav_commands.Button_Ident,				cockpit_device_id = devices.NAV,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:IDENT Button'),											category = {_('29Fulcrum:Cat:Navigation Control Panel')}},
+{	down = nav_commands.Button_WP_AD_1,			up = nav_commands.Button_WP_AD_1,			cockpit_device_id = devices.NAV,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:WP-A/D Button - 1'),									category = {_('29Fulcrum:Cat:Navigation Control Panel')}},
+{	down = nav_commands.Button_WP_AD_2,			up = nav_commands.Button_WP_AD_2,			cockpit_device_id = devices.NAV,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:WP-A/D Button - 2'),									category = {_('29Fulcrum:Cat:Navigation Control Panel')}},
+{	down = nav_commands.Button_WP_AD_3,			up = nav_commands.Button_WP_AD_3,			cockpit_device_id = devices.NAV,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:WP-A/D Button - 3'),									category = {_('29Fulcrum:Cat:Navigation Control Panel')}},
+{	down = nav_commands.Button_Beacon_1,		up = nav_commands.Button_Beacon_1,			cockpit_device_id = devices.NAV,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:BEACON Button - 1'),									category = {_('29Fulcrum:Cat:Navigation Control Panel')}},
+{	down = nav_commands.Button_Beacon_2,		up = nav_commands.Button_Beacon_2,			cockpit_device_id = devices.NAV,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:BEACON Button - 2'),									category = {_('29Fulcrum:Cat:Navigation Control Panel')}},
+{	down = nav_commands.Button_Beacon_3,		up = nav_commands.Button_Beacon_3,			cockpit_device_id = devices.NAV,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:BEACON Button - 3'),									category = {_('29Fulcrum:Cat:Navigation Control Panel')}},
+{	down = nav_commands.Button_Reset,			up = nav_commands.Button_Reset,				cockpit_device_id = devices.NAV,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:RESET Button'),											category = {_('29Fulcrum:Cat:Navigation Control Panel')}},
+{	combos = {{key = '9'}},						down = nav_commands.Button_CourseCmptrZero,	up = nav_commands.Button_CourseCmptrZero,	cockpit_device_id = devices.NAV,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:COURSE CMPTR ZERO Button'),								category = {_('29Fulcrum:Cat:Navigation Control Panel')}},
+{	down = nav_commands.Button_Return,			up = nav_commands.Button_Return,			cockpit_device_id = devices.NAV,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:RETURN Button'),										category = {_('29Fulcrum:Cat:Navigation Control Panel')}},
+{	down = nav_commands.Selector_RSBN_BeaconType_ITER,										cockpit_device_id = devices.NAV,	value_down = -1.0,					name = _('29Fulcrum:Inp:RSBN Beacon Type Selector Knob - cycle(CCW/Decrease)'),	category = {_('29Fulcrum:Cat:Navigation Control Panel')}},
+{	down = nav_commands.Selector_RSBN_BeaconType_ITER,										cockpit_device_id = devices.NAV,	value_down =  1.0,					name = _('29Fulcrum:Inp:RSBN Beacon Type Selector Knob - cycle(CW/Increase)'),	category = {_('29Fulcrum:Cat:Navigation Control Panel')}},
+{	down = nav_commands.Selector_RSBN_Channel_ITER,											cockpit_device_id = devices.NAV,	value_down = -1.0,					name = _('29Fulcrum:Inp:RSBN Channel Selector Knob - cycle(CCW/Decrease)'),		category = {_('29Fulcrum:Cat:Navigation Control Panel')}},
+{	down = nav_commands.Selector_RSBN_Channel_ITER,											cockpit_device_id = devices.NAV,	value_down =  1.0,					name = _('29Fulcrum:Inp:RSBN Channel Selector Knob - cycle(CW/Increase)'),		category = {_('29Fulcrum:Cat:Navigation Control Panel')}},
+{	down = nav_commands.Selector_ILS_Channel_ITER,											cockpit_device_id = devices.NAV,	value_down = -1.0,					name = _('29Fulcrum:Inp:ILS Selector Knob - cycle(CCW/Decrease)'),				category = {_('29Fulcrum:Cat:Navigation Control Panel')}},
+{	down = nav_commands.Selector_ILS_Channel_ITER,											cockpit_device_id = devices.NAV,	value_down =  1.0,					name = _('29Fulcrum:Inp:ILS Selector Knob - cycle(CW/Increase)'),				category = {_('29Fulcrum:Cat:Navigation Control Panel')}},
+
+
+-- AFCS
+{	combos = {{key = 'A'}, {key = '1', reformers = {'LAlt'}}},	down = afcs_commands.Button_Damper,			up = afcs_commands.Button_Damper,			cockpit_device_id = devices.AFCS_INTERFACE,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:DAMPER Pushbutton'),			category = {_('29Fulcrum:Cat:Left Vertical Panel'), _('29Fulcrum:Cat:AFCS Control Panel')}},
+{	combos = {{key = '2', reformers = {'LAlt'}}},	down = afcs_commands.Button_AutoRecover,	up = afcs_commands.Button_AutoRecover,		cockpit_device_id = devices.AFCS_INTERFACE,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:AUTO RECOVER Pushbutton'),		category = {_('29Fulcrum:Cat:Left Vertical Panel'), _('29Fulcrum:Cat:AFCS Control Panel')}},
+{	combos = {{key = 'H'}, {key = '3', reformers = {'LAlt'}}},	down = afcs_commands.Button_AltHold,		up = afcs_commands.Button_AltHold,			cockpit_device_id = devices.AFCS_INTERFACE,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:ALT HOLD Pushbutton'),			category = {_('29Fulcrum:Cat:Left Vertical Panel'), _('29Fulcrum:Cat:AFCS Control Panel')}},
+{	combos = {{key = '4', reformers = {'LAlt'}}},	down = afcs_commands.Button_AttHold,		up = afcs_commands.Button_AttHold,			cockpit_device_id = devices.AFCS_INTERFACE,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:ATT HOLD Pushbutton'),			category = {_('29Fulcrum:Cat:Left Vertical Panel'), _('29Fulcrum:Cat:AFCS Control Panel')}},
+{	combos = {{key = '5', reformers = {'LAlt'}}},	down = afcs_commands.Button_Approach,		up = afcs_commands.Button_Approach,			cockpit_device_id = devices.AFCS_INTERFACE,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:APPROACH Pushbutton'),			category = {_('29Fulcrum:Cat:Left Vertical Panel'), _('29Fulcrum:Cat:AFCS Control Panel')}},
+{	combos = {{key = '6', reformers = {'LAlt'}}},	down = afcs_commands.Button_MissedApproach,	up = afcs_commands.Button_MissedApproach,	cockpit_device_id = devices.AFCS_INTERFACE,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:MISSED APPROACH Pushbutton'),	category = {_('29Fulcrum:Cat:Left Vertical Panel'), _('29Fulcrum:Cat:AFCS Control Panel')}},
+
+
+-- Engine Start
+{	down = pplant_commands.StartType_Sw,										cockpit_device_id = devices.POWER_PLANT_INTERFACE,	value_down =  0.00,					name = _('29Fulcrum:Inp:APU Switch - START NORM'),						category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:Engine Start Panel')}},
+{	down = pplant_commands.StartType3_Sw,										cockpit_device_id = devices.POWER_PLANT_INTERFACE,	value_down =  0.15,					name = _('29Fulcrum:Inp:APU Switch - APU MODE'),						category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:Engine Start Panel')}},
+{	down = pplant_commands.StartType1_Sw,										cockpit_device_id = devices.POWER_PLANT_INTERFACE,	value_down =  0.45,					name = _('29Fulcrum:Inp:APU Switch - APU COLD CRANK'),					category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:Engine Start Panel')}},
+{	down = pplant_commands.StartType2_Sw,										cockpit_device_id = devices.POWER_PLANT_INTERFACE,	value_down =  0.75,					name = _('29Fulcrum:Inp:APU Switch - ENG COLD CRANK'),					category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:Engine Start Panel')}},
+{	down = pplant_commands.StartType_Cvr_ITER,									cockpit_device_id = devices.POWER_PLANT_INTERFACE,	value_down =  1.0,					name = _('29Fulcrum:Inp:APU Switch Cover - toggle(OPEN/CLOSE)'),		category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:Engine Start Panel')}},
+{	down = pplant_commands.StartType_Cvr,										cockpit_device_id = devices.POWER_PLANT_INTERFACE,	value_down =  1.0,					name = _('29Fulcrum:Inp:APU Switch Cover - OPEN'),						category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:Engine Start Panel')}},
+{	down = pplant_commands.StartType_Cvr,										cockpit_device_id = devices.POWER_PLANT_INTERFACE,	value_down =  0.0,					name = _('29Fulcrum:Inp:APU Switch Cover - CLOSE'),						category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:Engine Start Panel')}},
+{	down = pplant_commands.StartEng_Sw_ITER,									cockpit_device_id = devices.POWER_PLANT_INTERFACE,	value_down = -1.0,					name = _('29Fulcrum:Inp:Start-Up Mode Switch - cycle(Left)'),			category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:Engine Start Panel')}},
+{	down = pplant_commands.StartEng_Sw_ITER,									cockpit_device_id = devices.POWER_PLANT_INTERFACE,	value_down =  1.0,					name = _('29Fulcrum:Inp:Start-Up Mode Switch - cycle(Right)'),			category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:Engine Start Panel')}},
+{	down = pplant_commands.StartEng_Sw,											cockpit_device_id = devices.POWER_PLANT_INTERFACE,	value_down = -1.0,					name = _('29Fulcrum:Inp:Start-Up Mode Switch - LH'),					category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:Engine Start Panel')}},
+{	down = pplant_commands.StartEng_Sw,											cockpit_device_id = devices.POWER_PLANT_INTERFACE,	value_down =  0.0,					name = _('29Fulcrum:Inp:Start-Up Mode Switch - START BOTH'),			category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:Engine Start Panel')}},
+{	down = pplant_commands.StartEng_Sw,											cockpit_device_id = devices.POWER_PLANT_INTERFACE,	value_down =  1.0,					name = _('29Fulcrum:Inp:Start-Up Mode Switch - RH'),					category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:Engine Start Panel')}},
+{	down = pplant_commands.StartGr_Btn,		up = pplant_commands.StartGr_Btn,	cockpit_device_id = devices.POWER_PLANT_INTERFACE,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:Ground Startup Button'),						category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:Engine Start Panel')}},
+
+
+-- HYDRO
+{	combos = defaultDeviceAssignmentFor("plane_gear"),		down = iCommandPlaneGear,		name = _('29Fulcrum:Inp:Landing Gear Handle - RETRACTED/EXTENDED'),	category = {_('29Fulcrum:Cat:Left Vertical Panel'), _('Systems')}},
+{	combos = {{key = 'G', reformers = {'LCtrl'}}},			down = iCommandPlaneGearUp,		name = _('29Fulcrum:Inp:Landing Gear Handle - RETRACTED'),			category = {_('29Fulcrum:Cat:Left Vertical Panel'), _('Systems')}},
+{	combos = {{key = 'G', reformers = {'LShift'}}},			down = iCommandPlaneGearDown,	name = _('29Fulcrum:Inp:Landing Gear Handle - EXTENDED'),			category = {_('29Fulcrum:Cat:Left Vertical Panel'), _('Systems')}},
+
+{	combos = defaultDeviceAssignmentFor("plane_flaps_off"),	down = hydraulic_commands.FlapsRetractedBtn,	up = hydraulic_commands.FlapsRetractedBtn,	cockpit_device_id = devices.HYDRO_INTERFACE,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:Flaps Up Pushbutton'),					category = {_('29Fulcrum:Cat:Left Console'), _('Systems')}},
+{															down = hydraulic_commands.FlapsMiddleBtn,		up = hydraulic_commands.FlapsMiddleBtn,		cockpit_device_id = devices.HYDRO_INTERFACE,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:Flaps Down (TAKEOFF) Pushbutton'),		category = {_('29Fulcrum:Cat:Left Console'), _('Systems')}},
+{	combos = defaultDeviceAssignmentFor("plane_flaps_on"),	down = hydraulic_commands.FlapsExtendedBtn,		up = hydraulic_commands.FlapsExtendedBtn,	cockpit_device_id = devices.HYDRO_INTERFACE,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:Flaps Down (LANDING) Pushbutton'),		category = {_('29Fulcrum:Cat:Left Console'), _('Systems')}},
+{															down = hydraulic_commands.FlapsResetBtn,		up = hydraulic_commands.FlapsResetBtn,		cockpit_device_id = devices.HYDRO_INTERFACE,	value_down =  1.0,	value_up = 0.0,	name = _('29Fulcrum:Inp:Flaps Off Button'),						category = {_('29Fulcrum:Cat:Left Console'), _('Systems')}},
+{	combos = {{key = 'F'}},									down = iCommandPlaneFlaps,																																						name = _('29Fulcrum:Inp:Flaps - toggle(Up/Down)'),				category = {_('29Fulcrum:Cat:Left Console'), _('Systems')}},
+
+-- GCI/KRU
+{	down = kru_datalink_commands.Channel_ITER,	cockpit_device_id = devices.KRU,	value_down = -1.00,	name = _('29Fulcrum:Inp:KRU Channel Select Knob - cycle(CCW/Decrease)'),	category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:GCI Control Panel')}},
+{	down = kru_datalink_commands.Channel_ITER,	cockpit_device_id = devices.KRU,	value_down =  1.00,	name = _('29Fulcrum:Inp:KRU Channel Select Knob - cycle(CW/Increase)'),		category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:GCI Control Panel')}},
+{	down = kru_datalink_commands.Channel,		cockpit_device_id = devices.KRU,	value_down =  0.00,	name = _('29Fulcrum:Inp:KRU Channel Select Knob - 01'),						category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:GCI Control Panel')}},
+{	down = kru_datalink_commands.Channel,		cockpit_device_id = devices.KRU,	value_down =  0.01,	name = _('29Fulcrum:Inp:KRU Channel Select Knob - 02'),						category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:GCI Control Panel')}},
+{	down = kru_datalink_commands.Channel,		cockpit_device_id = devices.KRU,	value_down =  0.02,	name = _('29Fulcrum:Inp:KRU Channel Select Knob - 03'),						category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:GCI Control Panel')}},
+{	down = kru_datalink_commands.Channel,		cockpit_device_id = devices.KRU,	value_down =  0.03,	name = _('29Fulcrum:Inp:KRU Channel Select Knob - 04'),						category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:GCI Control Panel')}},
+{	down = kru_datalink_commands.Channel,		cockpit_device_id = devices.KRU,	value_down =  0.04,	name = _('29Fulcrum:Inp:KRU Channel Select Knob - 05'),						category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:GCI Control Panel')}},
+{	down = kru_datalink_commands.Channel,		cockpit_device_id = devices.KRU,	value_down =  0.05,	name = _('29Fulcrum:Inp:KRU Channel Select Knob - 06'),						category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:GCI Control Panel')}},
+{	down = kru_datalink_commands.Channel,		cockpit_device_id = devices.KRU,	value_down =  0.06,	name = _('29Fulcrum:Inp:KRU Channel Select Knob - 07'),						category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:GCI Control Panel')}},
+{	down = kru_datalink_commands.Channel,		cockpit_device_id = devices.KRU,	value_down =  0.07,	name = _('29Fulcrum:Inp:KRU Channel Select Knob - 08'),						category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:GCI Control Panel')}},
+{	down = kru_datalink_commands.Channel,		cockpit_device_id = devices.KRU,	value_down =  0.08,	name = _('29Fulcrum:Inp:KRU Channel Select Knob - 09'),						category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:GCI Control Panel')}},
+{	down = kru_datalink_commands.Channel,		cockpit_device_id = devices.KRU,	value_down =  0.09,	name = _('29Fulcrum:Inp:KRU Channel Select Knob - 10'),						category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:GCI Control Panel')}},
+{	down = kru_datalink_commands.Channel,		cockpit_device_id = devices.KRU,	value_down =  0.10,	name = _('29Fulcrum:Inp:KRU Channel Select Knob - 11'),						category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:GCI Control Panel')}},
+{	down = kru_datalink_commands.Channel,		cockpit_device_id = devices.KRU,	value_down =  0.11,	name = _('29Fulcrum:Inp:KRU Channel Select Knob - 12'),						category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:GCI Control Panel')}},
+{	down = kru_datalink_commands.Channel,		cockpit_device_id = devices.KRU,	value_down =  0.12,	name = _('29Fulcrum:Inp:KRU Channel Select Knob - 13'),						category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:GCI Control Panel')}},
+{	down = kru_datalink_commands.Channel,		cockpit_device_id = devices.KRU,	value_down =  0.13,	name = _('29Fulcrum:Inp:KRU Channel Select Knob - 14'),						category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:GCI Control Panel')}},
+{	down = kru_datalink_commands.Channel,		cockpit_device_id = devices.KRU,	value_down =  0.14,	name = _('29Fulcrum:Inp:KRU Channel Select Knob - 15'),						category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:GCI Control Panel')}},
+{	down = kru_datalink_commands.Channel,		cockpit_device_id = devices.KRU,	value_down =  0.15,	name = _('29Fulcrum:Inp:KRU Channel Select Knob - 16'),						category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:GCI Control Panel')}},
+{	down = kru_datalink_commands.Channel,		cockpit_device_id = devices.KRU,	value_down =  0.16,	name = _('29Fulcrum:Inp:KRU Channel Select Knob - 17'),						category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:GCI Control Panel')}},
+{	down = kru_datalink_commands.Channel,		cockpit_device_id = devices.KRU,	value_down =  0.17,	name = _('29Fulcrum:Inp:KRU Channel Select Knob - 18'),						category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:GCI Control Panel')}},
+{	down = kru_datalink_commands.Channel,		cockpit_device_id = devices.KRU,	value_down =  0.18,	name = _('29Fulcrum:Inp:KRU Channel Select Knob - 19'),						category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:GCI Control Panel')}},
+{	down = kru_datalink_commands.Channel,		cockpit_device_id = devices.KRU,	value_down =  0.19,	name = _('29Fulcrum:Inp:KRU Channel Select Knob - 20'),						category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:GCI Control Panel')}},
+{	down = kru_datalink_commands.VK,		up = kru_datalink_commands.VK,		cockpit_device_id = devices.KRU,	value_down = 1,	value_up = 0,	name = _('29Fulcrum:Inp:KRU VK Button'),		category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:GCI Control Panel')}},
+{	combos = {{key = 'R'}},		down = kru_datalink_commands.RetargetingReject,	cockpit_device_id = devices.KRU,	value_down = 1,	name = _('29Fulcrum:Inp:KRU Retargeting Reject'),							category = {_('29Fulcrum:Cat:Right Console'), _('29Fulcrum:Cat:GCI Control Panel'), _('Cheat')}},
+
+
+--
+{	down = ip_commands.NOSE_WHEEL_BRAKE_HANDLE,			cockpit_device_id = devices.INPUT_PANEL,	value_down = 1, 		name = _('29Fulcrum:Inp:Nose wheel brake Handle - ON'),					category = {_('29Fulcrum:Cat:Instrument Panel'), _('Systems')}},
+{	down = ip_commands.NOSE_WHEEL_BRAKE_HANDLE,			cockpit_device_id = devices.INPUT_PANEL,	value_down = 0, 		name = _('29Fulcrum:Inp:Nose wheel brake Handle - OFF'),				category = {_('29Fulcrum:Cat:Instrument Panel'), _('Systems')}},
+{	down = ip_commands.NOSE_WHEEL_BRAKE_HANDLE_TOGGLE,	cockpit_device_id = devices.INPUT_PANEL,	value_down = 1, 		name = _('29Fulcrum:Inp:Nose wheel brake Handle - toggle(ON/OFF)'),		category = {_('29Fulcrum:Cat:Instrument Panel'), _('Systems')}},
+
+{	combos = {{key = 'P'}},							down = ip_commands.DRAG_CHUTE_LAUNCH_BTN,	up = ip_commands.DRAG_CHUTE_LAUNCH_BTN,	cockpit_device_id = devices.INPUT_PANEL,	value_down = 1,	value_up = 0.0,	name = _('29Fulcrum:Inp:Drag Chute Launch Button'),				category = {_('29Fulcrum:Cat:Instrument Panel'), _('Systems')}},
+{	combos = {{key = 'P', reformers = {'RCtrl'}}},	down = ip_commands.DRAG_CHUTE_DROP_BTN,		up = ip_commands.DRAG_CHUTE_DROP_BTN,	cockpit_device_id = devices.INPUT_PANEL,	value_down = 1,	value_up = 0.0,	name = _('29Fulcrum:Inp:Drag Chute Drop Button'),				category = {_('29Fulcrum:Cat:Instrument Panel'), _('Systems')}},
+
+
+})
+
+-- MIGTABLET_RUNTIME
+for _, binding in ipairs(res.keyCommands) do
+    if binding.cockpit_device_id == devices.HOTAS and binding.down == hotas_commands.WEAPON_TRIGGER then
+        binding.cockpit_device_id = devices.TABLET
+        binding.down, binding.up = 3005, 3005
+    end
+end
+table.insert(res.keyCommands, {down=3002, up=3002, cockpit_device_id=devices.TABLET, value_down=1, value_up=0,
+    name=_("MiG Tablet - Show / Hide iPad"), category=_("MiG Tablet"), combos={{key='I', reformers={'RCtrl','LShift'}}}})
+table.insert(res.keyCommands, {down=3003, cockpit_device_id=devices.TABLET, value_down=1,
+    name=_("MiG Tablet - Left Page Next"), category=_("MiG Tablet")})
+table.insert(res.keyCommands, {down=3004, cockpit_device_id=devices.TABLET, value_down=1,
+    name=_("MiG Tablet - Right Page Next"), category=_("MiG Tablet")})
+

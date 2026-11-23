@@ -1,0 +1,1 @@
+	return symmetric(LOADOUT_TABLE, station, opposite_station)

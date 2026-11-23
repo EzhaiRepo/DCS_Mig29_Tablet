@@ -1,0 +1,102 @@
+declare_mig29_empty_pylon(_("Empty Pylon APU-73"), EMPTY_APU_73_CLSID, "APU-73")
+-- MIG29_MODERN_LOADOUT_DECLARATIONS
+declare_loadout({
+    CLSID="{MIG29M_GBU31_V1}", displayName="GBU-31(V)1/B", Picture="GBU31.png",
+    category=CAT_BOMBS, attribute={4,5,wsType_Container,WSTYPE_PLACEHOLDER},
+    wsTypeOfWeapon="weapons.bombs.GBU_31", Count=1, Weight_Empty=60, Weight=994.0, Cx_pil=0.00334,
+    JettisonSubmunitionOnly=true,
+    Elements={
+        {ShapeName="bdz_umk2b",IsAdapter=true},
+        {payload_CLSID="{GBU-31}",connector_name="Point Pilon"},
+    },
+})
+declare_loadout({
+    CLSID="{MIG29M_GBU31_V3}", displayName="GBU-31(V)3/B", Picture="GBU31.png",
+    category=CAT_BOMBS, attribute={4,5,wsType_Container,WSTYPE_PLACEHOLDER},
+    wsTypeOfWeapon="weapons.bombs.GBU_31_V_3B", Count=1, Weight_Empty=60, Weight=1041.0, Cx_pil=0.0024,
+    JettisonSubmunitionOnly=true,
+    Elements={
+        {ShapeName="bdz_umk2b",IsAdapter=true},
+        {payload_CLSID="{GBU-31V3B}",connector_name="Point Pilon"},
+    },
+})
+declare_loadout({
+    CLSID="{MIG29M_GBU38}", displayName="GBU-38", Picture="GBU31.png",
+    category=CAT_BOMBS, attribute={4,5,wsType_Container,WSTYPE_PLACEHOLDER},
+    wsTypeOfWeapon="weapons.bombs.GBU_38", Count=1, Weight_Empty=60, Weight=301.0, Cx_pil=0.0014399999999999999,
+    JettisonSubmunitionOnly=true,
+    Elements={
+        {ShapeName="bdz_umk2b",IsAdapter=true},
+        {payload_CLSID="{GBU-38}",connector_name="Point Pilon"},
+    },
+})
+declare_loadout({
+    CLSID="{MIG29M_GBU10}", displayName="GBU-10", Picture="GBU31.png",
+    category=CAT_BOMBS, attribute={4,5,wsType_Container,WSTYPE_PLACEHOLDER},
+    wsTypeOfWeapon={4,5,36,36}, Count=1, Weight_Empty=60, Weight=1019, Cx_pil=0.0012079999999999999,
+    JettisonSubmunitionOnly=true,
+    Elements={
+        {ShapeName="bdz_umk2b",IsAdapter=true},
+        {payload_CLSID="{51F9AAE5-964F-4D21-83FB-502E3BFE5F8A}",connector_name="Point Pilon"},
+    },
+})
+declare_loadout({
+    CLSID="{MIG29M_GBU12}", displayName="GBU-12", Picture="GBU31.png",
+    category=CAT_BOMBS, attribute={4,5,wsType_Container,WSTYPE_PLACEHOLDER},
+    wsTypeOfWeapon={4,5,36,38}, Count=1, Weight_Empty=60, Weight=337, Cx_pil=0.001113,
+    JettisonSubmunitionOnly=true,
+    Elements={
+        {ShapeName="bdz_umk2b",IsAdapter=true},
+        {payload_CLSID="{DB769D48-67D7-42ED-A2BE-108D566C8B1E}",connector_name="Point Pilon"},
+    },
+})
+declare_loadout({
+    CLSID="{MIG29M_GBU24A}", displayName="GBU-24A/B", Picture="GBU31.png",
+    category=CAT_BOMBS, attribute={4,5,wsType_Container,WSTYPE_PLACEHOLDER},
+    wsTypeOfWeapon={4,5,36,41}, Count=1, Weight_Empty=60, Weight=1147, Cx_pil=0.0012100000000000001,
+    JettisonSubmunitionOnly=true,
+    Elements={
+        {ShapeName="bdz_umk2b",IsAdapter=true},
+        {payload_CLSID="{34759BBC-AF1E-4AEE-A581-498FF7A6EBCE}",connector_name="Point Pilon"},
+    },
+})
+declare_loadout({
+    CLSID="{MIG29M_AGM88}", displayName="AGM-88C", Picture="agm88.png",
+    category=CAT_MISSILES, attribute={4,4,wsType_Container,WSTYPE_PLACEHOLDER},
+    wsTypeOfWeapon={4,4,8,65}, Count=1, Weight_Empty=60, Weight=421, Cx_pil=0.0021,
+    JettisonSubmunitionOnly=true,
+    Elements={
+        {ShapeName="bdz_umk2b",IsAdapter=true},
+        {payload_CLSID="{B06DD79A-F21E-4EB9-BD9D-AB3844618C9C}",connector_name="Point Pilon"},
+    },
+})
+declare_loadout({
+    CLSID="{MIG29M_GBU38_DUAL}", displayName="2 × GBU-38", Picture="GBU31.png",
+    category=CAT_BOMBS, attribute={4,5,wsType_Container,WSTYPE_PLACEHOLDER},
+    wsTypeOfWeapon={4,5,36,86}, Count=2, Weight_Empty=151, Weight=633, Cx_pil=0.00384140625,
+    JettisonSubmunitionOnly=true,
+    Elements={
+        {ShapeName="bdz_umk2b",IsAdapter=true},
+        {payload_CLSID="{BRU57_2*GBU-38}",connector_name="Point Pilon"},
+    },
+})
+declare_loadout({
+    CLSID="{MIG29M_GBU12_DUAL_L}", displayName="2 × GBU-12", Picture="GBU31.png",
+    category=CAT_BOMBS, attribute={4,5,wsType_Container,WSTYPE_PLACEHOLDER},
+    wsTypeOfWeapon={4,5,36,38}, Count=2, Weight_Empty=107.6, Weight=661.6, Cx_pil=0.001976,
+    JettisonSubmunitionOnly=true,
+    Elements={
+        {ShapeName="bdz_umk2b",IsAdapter=true},
+        {payload_CLSID="{TER_9A_2L*GBU-12}",connector_name="Point Pilon"},
+    },
+})
+declare_loadout({
+    CLSID="{MIG29M_GBU12_DUAL_R}", displayName="2 × GBU-12", Picture="GBU31.png",
+    category=CAT_BOMBS, attribute={4,5,wsType_Container,WSTYPE_PLACEHOLDER},
+    wsTypeOfWeapon={4,5,36,38}, Count=2, Weight_Empty=107.6, Weight=661.6, Cx_pil=0.001976,
+    JettisonSubmunitionOnly=true,
+    Elements={
+        {ShapeName="bdz_umk2b",IsAdapter=true},
+        {payload_CLSID="{TER_9A_2R*GBU-12}",connector_name="Point Pilon"},
+    },
+})

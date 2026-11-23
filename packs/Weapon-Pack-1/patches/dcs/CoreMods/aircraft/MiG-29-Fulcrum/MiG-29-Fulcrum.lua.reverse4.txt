@@ -1,0 +1,1 @@
+declare_mig29_empty_pylon(_("Empty Pylon APU-73"), EMPTY_APU_73_CLSID, "APU-73")

@@ -1,0 +1,227 @@
+{
+ "schema": 1,
+ "version": "1.5.2",
+ "dcsVersion": "2.9.31.29434",
+ "packSet": "migtablet-0.6.19",
+ "updateSchema": 1,
+ "id": "pack-browser-probe",
+ "minInstaller": "0.6.19",
+ "baseMin": "0.6.19",
+ "baseMax": "0.6.19",
+ "requiresUpdates": {
+  "pack-core-ui": "0.6.23"
+ },
+ "components": [
+  {
+   "id": "music",
+   "name": "Music player",
+   "requires": [
+    "core"
+   ],
+   "description": "Local MP3, WAV and M4A audio with native playback, static UI and separate music volume."
+  }
+ ],
+ "files": [
+  {
+   "root": "dcs",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/Shell.lua",
+   "components": [
+    "core"
+   ],
+   "kind": "file",
+   "hash": "e4a077cb1563f47c547066d391bb4ee312a250d2ab12c06f4d006120ddaa5e42",
+   "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/Shell.lua",
+   "variants": [
+    {
+     "components": [
+      "browser",
+      "music"
+     ],
+     "hash": "2d993a7c5dcde7128499d1d383de686d59af1170ca56c5c119ab91879ea402ab",
+     "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/Shell@browser+music.lua"
+    },
+    {
+     "components": [
+      "music"
+     ],
+     "hash": "2d993a7c5dcde7128499d1d383de686d59af1170ca56c5c119ab91879ea402ab",
+     "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/Shell@browser+music.lua"
+    },
+    {
+     "components": [
+      "browser"
+     ],
+     "hash": "e4a077cb1563f47c547066d391bb4ee312a250d2ab12c06f4d006120ddaa5e42",
+     "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/Shell.lua"
+    }
+   ]
+  },
+  {
+   "root": "dcs",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/HomeScreen.lua",
+   "components": [
+    "core"
+   ],
+   "kind": "file",
+   "hash": "0152a281be2df26eaa541775fa51bace01b32bfce97ed00e2a6632ba5aca02d4",
+   "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/HomeScreen.lua",
+   "variants": [
+    {
+     "components": [
+      "browser",
+      "music"
+     ],
+     "hash": "c18a3f5a0981d8ea79d6cc08f82ab5321b7110e729d34027c8a27b94b0208eac",
+     "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/HomeScreen@browser+music.lua"
+    },
+    {
+     "components": [
+      "music"
+     ],
+     "hash": "ea2ec84bd5401e19ef29f32804e87449f549e101c85b3a700f1958514cfabff5",
+     "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/HomeScreen@music.lua"
+    },
+    {
+     "components": [
+      "browser"
+     ],
+     "hash": "87c7b4a526d2d850920a802f8b205ebe509eca1d72e9e9b07af70fd98f376c7e",
+     "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/HomeScreen@browser.lua"
+    }
+   ]
+  },
+  {
+   "root": "dcs",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/ShellPage.lua",
+   "components": [
+    "core"
+   ],
+   "kind": "file",
+   "hash": "d408a4466001d3671ef91543f6ebd592543b522439fac141858b2d915106b565",
+   "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/ShellPage.lua",
+   "variants": [
+    {
+     "components": [
+      "browser",
+      "music"
+     ],
+     "hash": "2f64122cf4601e3fd900efac3536893e19e7b143da42928d9e70acc28abe80f0",
+     "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/ShellPage@browser+music.lua"
+    },
+    {
+     "components": [
+      "music"
+     ],
+     "hash": "76c0001dafe73bd077a017286980a3dbcffa50a035dcd3b856bca969bb3c2c78",
+     "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/ShellPage@music.lua"
+    },
+    {
+     "components": [
+      "browser"
+     ],
+     "hash": "25e2a7e92974a496a3c8ed12d356e9d60063a38f7002d8f448e93a12f0035c47",
+     "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/ShellPage@browser.lua"
+    }
+   ]
+  },
+  {
+   "root": "dcs",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/UniversalSettings.lua",
+   "kind": "file",
+   "components": [
+    "core"
+   ],
+   "hash": "db0f488fbd89b8bc6dad3c5500f86ccc5ee2c40b80bd67478a833635140f79c4",
+   "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/UniversalSettings.lua"
+  },
+  {
+   "root": "dcs",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/HomeScreenPage.lua",
+   "components": [
+    "core"
+   ],
+   "kind": "file",
+   "hash": "514163256deef1bb059777b169dc0ed7d39cc1e009e8138f383f18ab6142ae83",
+   "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/HomeScreenPage.lua",
+   "variants": [
+    {
+     "components": [
+      "music"
+     ],
+     "hash": "633b35d60e20294172aae866184465db3549c7938be64ef3358c4bd7107a6e1c",
+     "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/HomeScreenPage@music.lua"
+    }
+   ]
+  },
+  {
+   "root": "dcs",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/Music.lua",
+   "kind": "file",
+   "components": [
+    "music"
+   ],
+   "hash": "70813dd2a9c595aa9be0dd704fc8e812265a6d2a789b8ca56cedd3c1a49135da",
+   "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/Music.lua"
+  },
+  {
+   "root": "dcs",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/MusicLayout.lua",
+   "kind": "file",
+   "components": [
+    "music"
+   ],
+   "hash": "6a6338df766aa449d9f07bbf6acac171a681abaac81777f869d7d4f81499a687",
+   "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/MusicLayout.lua"
+  },
+  {
+   "root": "dcs",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/MusicPage.lua",
+   "kind": "file",
+   "components": [
+    "music"
+   ],
+   "hash": "2883bbd44ed38cda089364c157ceb2970177f53ea4c6db805172c4de46fb6471",
+   "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/MusicPage.lua"
+  },
+  {
+   "root": "dcs",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/MusicWall.dds",
+   "kind": "file",
+   "components": [
+    "music"
+   ],
+   "hash": "e3e89faa767688f7c3aebc333fb9655000177f800d015a5b3e2e10fd70d104dc",
+   "blob": "asset:e3e89faa767688f7c3aebc333fb9655000177f800d015a5b3e2e10fd70d104dc"
+  },
+  {
+   "root": "dcs",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/MusicIcon.dds",
+   "kind": "file",
+   "components": [
+    "music"
+   ],
+   "hash": "ccd5d3c4bd14e2bcdd65140763a561bcd0c6a60a8c0ebd5cdf6373896212a311",
+   "blob": "asset:ccd5d3c4bd14e2bcdd65140763a561bcd0c6a60a8c0ebd5cdf6373896212a311"
+  },
+  {
+   "root": "sg",
+   "path": "Scripts/MiGTablet/MiGTabletMusic.dll",
+   "kind": "file",
+   "components": [
+    "music"
+   ],
+   "hash": "40b98d1be2285c139fa3e9e84c7818fc1874b4d17a309fcfcbbe29aa71512793",
+   "blob": "asset:40b98d1be2285c139fa3e9e84c7818fc1874b4d17a309fcfcbbe29aa71512793"
+  },
+  {
+   "root": "sg",
+   "path": "Scripts/MiGTablet/Music/README.txt",
+   "kind": "file",
+   "components": [
+    "music"
+   ],
+   "hash": "b3f6819df26332d427ee59947aa5e8b07bebce3d51a817a59bc8904be53aced1",
+   "blob": "src/sg/Scripts/MiGTablet/Music/README.txt"
+  }
+ ]
+}

@@ -1,0 +1,337 @@
+{
+ "schema": 1,
+ "version": "1.5.1",
+ "dcsVersion": "2.9.31.29434",
+ "packSet": "migtablet-0.6.19",
+ "updateSchema": 1,
+ "id": "pack-browser-probe",
+ "minInstaller": "0.6.19",
+ "baseMin": "0.6.19",
+ "baseMax": "0.6.19",
+ "requiresUpdates": {
+  "pack-core-ui": "0.6.23"
+ },
+ "components": [
+  {
+   "id": "browser",
+   "name": "Browser (live cockpit)",
+   "requires": [
+    "core"
+   ],
+   "description": "Optional restricted tablet browser with on-screen input only, audio and automatic shutdown."
+  }
+ ],
+ "files": [
+  {
+   "root": "dcs",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/Shell.lua",
+   "components": [
+    "core"
+   ],
+   "kind": "file",
+   "hash": "e4a077cb1563f47c547066d391bb4ee312a250d2ab12c06f4d006120ddaa5e42",
+   "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/Shell.lua",
+   "variants": [
+    {
+     "components": [
+      "browser",
+      "music"
+     ],
+     "hash": "2d993a7c5dcde7128499d1d383de686d59af1170ca56c5c119ab91879ea402ab",
+     "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/Shell@browser+music.lua"
+    },
+    {
+     "components": [
+      "music"
+     ],
+     "hash": "2d993a7c5dcde7128499d1d383de686d59af1170ca56c5c119ab91879ea402ab",
+     "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/Shell@browser+music.lua"
+    },
+    {
+     "components": [
+      "browser"
+     ],
+     "hash": "e4a077cb1563f47c547066d391bb4ee312a250d2ab12c06f4d006120ddaa5e42",
+     "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/Shell.lua"
+    }
+   ]
+  },
+  {
+   "root": "dcs",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/HomeScreen.lua",
+   "components": [
+    "core"
+   ],
+   "kind": "file",
+   "hash": "0152a281be2df26eaa541775fa51bace01b32bfce97ed00e2a6632ba5aca02d4",
+   "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/HomeScreen.lua",
+   "variants": [
+    {
+     "components": [
+      "browser",
+      "music"
+     ],
+     "hash": "c18a3f5a0981d8ea79d6cc08f82ab5321b7110e729d34027c8a27b94b0208eac",
+     "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/HomeScreen@browser+music.lua"
+    },
+    {
+     "components": [
+      "music"
+     ],
+     "hash": "ea2ec84bd5401e19ef29f32804e87449f549e101c85b3a700f1958514cfabff5",
+     "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/HomeScreen@music.lua"
+    },
+    {
+     "components": [
+      "browser"
+     ],
+     "hash": "87c7b4a526d2d850920a802f8b205ebe509eca1d72e9e9b07af70fd98f376c7e",
+     "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/HomeScreen@browser.lua"
+    }
+   ]
+  },
+  {
+   "root": "dcs",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/ShellPage.lua",
+   "components": [
+    "core"
+   ],
+   "kind": "file",
+   "hash": "d408a4466001d3671ef91543f6ebd592543b522439fac141858b2d915106b565",
+   "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/ShellPage.lua",
+   "variants": [
+    {
+     "components": [
+      "browser",
+      "music"
+     ],
+     "hash": "2f64122cf4601e3fd900efac3536893e19e7b143da42928d9e70acc28abe80f0",
+     "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/ShellPage@browser+music.lua"
+    },
+    {
+     "components": [
+      "music"
+     ],
+     "hash": "76c0001dafe73bd077a017286980a3dbcffa50a035dcd3b856bca969bb3c2c78",
+     "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/ShellPage@music.lua"
+    },
+    {
+     "components": [
+      "browser"
+     ],
+     "hash": "25e2a7e92974a496a3c8ed12d356e9d60063a38f7002d8f448e93a12f0035c47",
+     "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/ShellPage@browser.lua"
+    }
+   ]
+  },
+  {
+   "root": "dcs",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/BrowserRequest.lua",
+   "kind": "file",
+   "components": [
+    "browser"
+   ],
+   "hash": "204429e4884df6221a1dcc124f8b8153a400e5919a3a1def2a1567f6abf7aebc",
+   "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/BrowserRequest.lua"
+  },
+  {
+   "root": "dcs",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/UniversalSettings.lua",
+   "kind": "file",
+   "components": [
+    "core"
+   ],
+   "hash": "db0f488fbd89b8bc6dad3c5500f86ccc5ee2c40b80bd67478a833635140f79c4",
+   "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/UniversalSettings.lua"
+  },
+  {
+   "root": "sg",
+   "path": "Scripts/Hooks/MiGTabletBrowser-hook.lua",
+   "kind": "file",
+   "components": [
+    "browser"
+   ],
+   "hash": "8c3446dd6fcb38af08edced7be0f3fbf0ba25bbddf5fd7b7058207a4a2e0d060",
+   "blob": "src/sg/Scripts/Hooks/MiGTabletBrowser-hook.lua"
+  },
+  {
+   "root": "sg",
+   "path": "Scripts/MiGTablet/Browser/BrowserState.lua",
+   "kind": "file",
+   "components": [
+    "browser"
+   ],
+   "hash": "2d3748c2d8d0c999226f07ba80544a1336294fd5acf51bacc0d7e9353d9bcf41",
+   "blob": "src/sg/Scripts/MiGTablet/Browser/BrowserState.lua"
+  },
+  {
+   "root": "sg",
+   "path": "Scripts/MiGTablet/Browser/TextureProbe.lua",
+   "kind": "file",
+   "components": [
+    "browser"
+   ],
+   "hash": "c914ac456aaee5f62b570304559ab42db9aeaad17bbf37973afbc44cf4dae9fc",
+   "blob": "src/sg/Scripts/MiGTablet/Browser/TextureProbe.lua"
+  },
+  {
+   "root": "sg",
+   "path": "Scripts/MiGTablet/Browser/index.html",
+   "kind": "file",
+   "components": [
+    "browser"
+   ],
+   "hash": "1d5b7136f6bf4a68c071146e33fc07b2fed8073e72e13c87edf770151ed29450",
+   "blob": "src/sg/Scripts/MiGTablet/Browser/index.html"
+  },
+  {
+   "root": "sg",
+   "path": "Scripts/MiGTablet/BrowserBridge/MiGTabletBrowserBridge.dll",
+   "kind": "file",
+   "components": [
+    "browser"
+   ],
+   "hash": "ff1345498694cbeb9a07b404910558d92d78a85c2257f9b62cc75e190ae791f6",
+   "blob": "asset:ff1345498694cbeb9a07b404910558d92d78a85c2257f9b62cc75e190ae791f6"
+  },
+  {
+   "root": "sg",
+   "path": "Scripts/MiGTablet/BrowserBridge/MiGTabletBrowser.dds",
+   "kind": "file",
+   "components": [
+    "browser"
+   ],
+   "hash": "ade05290f0a931f40583f0969a6f266d7efa394927f1832fba10572ca1f90293",
+   "blob": "asset:ade05290f0a931f40583f0969a6f266d7efa394927f1832fba10572ca1f90293"
+  },
+  {
+   "root": "sg",
+   "path": "Scripts/MiGTablet/BrowserBridge/BrowserClient.lua",
+   "kind": "file",
+   "components": [
+    "browser"
+   ],
+   "hash": "2ea1937ae84d2e292e8f822e5abbe2058d6ef4a9c7ca450ee7455ddb2c5acb82",
+   "blob": "src/sg/Scripts/MiGTablet/BrowserBridge/BrowserClient.lua"
+  },
+  {
+   "root": "sg",
+   "path": "Scripts/MiGTablet/BrowserBridge/Feature.lua",
+   "kind": "file",
+   "components": [
+    "browser"
+   ],
+   "hash": "6f2c150f92a1aca8adaa11b7b9eaeb99e027f7829ae9872f303c10268f61732e",
+   "blob": "src/sg/Scripts/MiGTablet/BrowserBridge/Feature.lua"
+  },
+  {
+   "root": "sg",
+   "path": "Scripts/Hooks/MiGTabletLiveBrowser-hook.lua",
+   "kind": "file",
+   "components": [
+    "browser"
+   ],
+   "hash": "9819614b0fae77899c68e83c98518d66f7843283292c70bfa8eabfac41860799",
+   "blob": "src/sg/Scripts/Hooks/MiGTabletLiveBrowser-hook.lua"
+  },
+  {
+   "root": "sg",
+   "path": "Scripts/MiGTablet/BrowserBridge/Helper/MiGTabletBrowser.exe",
+   "kind": "file",
+   "components": [
+    "browser"
+   ],
+   "hash": "2651046d7684daa261f1f7675e1d2374ee7029f7375a18699d61aeabb5dfc150",
+   "blob": "asset:2651046d7684daa261f1f7675e1d2374ee7029f7375a18699d61aeabb5dfc150"
+  },
+  {
+   "root": "sg",
+   "path": "Scripts/MiGTablet/BrowserBridge/Helper/MiGTabletBrowser.dll",
+   "kind": "file",
+   "components": [
+    "browser"
+   ],
+   "hash": "335b4cf844b21663389d9bfd6c897f875641ceb66eef3fb4932386c2c26d0e86",
+   "blob": "asset:335b4cf844b21663389d9bfd6c897f875641ceb66eef3fb4932386c2c26d0e86"
+  },
+  {
+   "root": "sg",
+   "path": "Scripts/MiGTablet/BrowserBridge/Helper/MiGTabletBrowser.runtimeconfig.json",
+   "kind": "file",
+   "components": [
+    "browser"
+   ],
+   "hash": "4d00045a14507338b2ef526da2b59d85c7bf46a59697247bfeb0322801bece75",
+   "blob": "src/sg/Scripts/MiGTablet/BrowserBridge/Helper/MiGTabletBrowser.runtimeconfig.json"
+  },
+  {
+   "root": "sg",
+   "path": "Scripts/MiGTablet/BrowserBridge/Helper/Microsoft.Web.WebView2.Core.dll",
+   "kind": "file",
+   "components": [
+    "browser"
+   ],
+   "hash": "acdd517b951829f763d1255f32df1e6a936cb8623a7ebff6b8b24172dede6bd6",
+   "blob": "asset:acdd517b951829f763d1255f32df1e6a936cb8623a7ebff6b8b24172dede6bd6"
+  },
+  {
+   "root": "sg",
+   "path": "Scripts/MiGTablet/BrowserBridge/Helper/Microsoft.Web.WebView2.WinForms.dll",
+   "kind": "file",
+   "components": [
+    "browser"
+   ],
+   "hash": "35879378cb078733af0e13ce6db8f0675593e3c8a10bfb0a5cedb0766f875a59",
+   "blob": "asset:35879378cb078733af0e13ce6db8f0675593e3c8a10bfb0a5cedb0766f875a59"
+  },
+  {
+   "root": "sg",
+   "path": "Scripts/MiGTablet/BrowserBridge/Helper/WebView2Loader.dll",
+   "kind": "file",
+   "components": [
+    "browser"
+   ],
+   "hash": "d3fce90bdeecb08596e377dea6a316354dd8949e32ff09b89d51be00c14e21b6",
+   "blob": "asset:d3fce90bdeecb08596e377dea6a316354dd8949e32ff09b89d51be00c14e21b6"
+  },
+  {
+   "root": "sg",
+   "path": "Scripts/MiGTablet/BrowserBridge/Helper/LICENSE.txt",
+   "kind": "file",
+   "components": [
+    "browser"
+   ],
+   "hash": "0af8f1b807512aae39c2ac1aa4d0cae65cabecb6fd554b8439a5162a0d6eca55",
+   "blob": "src/sg/Scripts/MiGTablet/BrowserBridge/Helper/LICENSE.txt"
+  },
+  {
+   "root": "sg",
+   "path": "Scripts/MiGTablet/BrowserBridge/Helper/local.html",
+   "kind": "file",
+   "components": [
+    "browser"
+   ],
+   "hash": "b104439b8391284e0737b5e364d2dcc4de4d4d30a83ec507cd0fca2d8dbd5a5e",
+   "blob": "src/sg/Scripts/MiGTablet/BrowserBridge/Helper/local.html"
+  },
+  {
+   "root": "dcs",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/HomeScreenPage.lua",
+   "components": [
+    "core"
+   ],
+   "kind": "file",
+   "hash": "514163256deef1bb059777b169dc0ed7d39cc1e009e8138f383f18ab6142ae83",
+   "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/HomeScreenPage.lua",
+   "variants": [
+    {
+     "components": [
+      "music"
+     ],
+     "hash": "633b35d60e20294172aae866184465db3549c7938be64ef3358c4bd7107a6e1c",
+     "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Shell/HomeScreenPage@music.lua"
+    }
+   ]
+  }
+ ]
+}

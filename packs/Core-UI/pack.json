@@ -1,0 +1,203 @@
+{
+ "dcsVersion": "2.9.31.29434",
+ "packSet": "migtablet-0.6.19",
+ "schema": 1,
+ "updateSchema": 1,
+ "minInstaller": "0.6.20",
+ "baseMin": "0.6.19",
+ "baseMax": "0.6.19",
+ "id": "pack-core-ui",
+ "version": "0.6.29.1",
+ "components": [
+  {
+   "id": "core",
+   "name": "Tablet Core",
+   "description": "Tablet, navigation, maps, waypoints, lock screen and home screen.",
+   "requires": []
+  }
+ ],
+ "files": [
+  {
+   "root": "dcs",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/device.lua",
+   "kind": "file",
+   "components": [
+    "core"
+   ],
+   "hash": "347d838f17d724367ebe0d96b28e70890897c573464812146451911c4c5aa3f5",
+   "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/device.lua",
+   "legacyHashes": [
+    "17836b7ee641f8cdc05a3625e8687268756685884a42519b2dc6a309f1ba4f13",
+    "1ec1a051334d57ff6d9913ba25eb0f1f42ff6081050c7f513148dcd090b438af",
+    "24be4e9f85c2350606495f5ee9d98c2c415721e6a0e14b60048fa4f9bb911d87",
+    "612c2b619753bc6996517e0adc97caac73c4c84bc448e141c4324b9f6e0ae189",
+    "8895ba4514db406feaf783677c874214e540f676d376fce0c38a3375e3276232"
+   ],
+   "variants": [
+    {
+     "components": [
+      "core"
+     ],
+     "hash": "f8c669d1d22d6952630a805feebd849634b90f442bdb9f498aa91dea8f305421",
+     "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/device@core.lua"
+    }
+   ]
+  },
+  {
+   "root": "dcs",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/page.lua",
+   "components": [
+    "core"
+   ],
+   "kind": "file",
+   "hash": "b7e6e48927733c87f831aeb2dcba0204d20e4730770f9090a45e580ee7cd3b42",
+   "legacyHashes": [
+    "ecbe67e79dcc783636ad9bb8338f0f8f0389f91ef3c5e32e71303e493e671083"
+   ],
+   "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/page.lua",
+   "variants": [
+    {
+     "components": [
+      "core"
+     ],
+     "hash": "ce70ff0923e47670a8309ba881fd97386b59902bcc9bdb70a5c29a401497c326",
+     "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/page@core.lua"
+    }
+   ]
+  },
+  {
+   "root": "dcs",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/NavigationLines.lua",
+   "kind": "file",
+   "components": [
+    "core"
+   ],
+   "hash": "024bc3a9194d6db7d16c6bbc52bd53d221c883c3565386e8344aaf7eda9ca9f6",
+   "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/NavigationLines.lua"
+  },
+  {
+   "root": "dcs",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Audio.lua",
+   "kind": "file",
+   "components": [
+    "core"
+   ],
+   "hash": "0c97362ee0fa71d4334dc00b0857d215190be449a5ec532660c81a575d075001",
+   "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Audio.lua"
+  },
+  {
+   "root": "dcs",
+   "components": [
+    "core"
+   ],
+   "kind": "file",
+   "legacyHashes": [
+    "ecbe67e79dcc783636ad9bb8338f0f8f0389f91ef3c5e32e71303e493e671083"
+   ],
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/UI055.lua",
+   "hash": "0ec80ae5bd15cd63467434998bcd68de1a6f7d4fae44d2b48f0b1d5d24e95534",
+   "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/UI055.lua",
+   "variants": []
+  },
+  {
+   "root": "sg",
+   "path": "Scripts/MiGTablet/MissionNativeLoader.lua",
+   "components": [
+    "core"
+   ],
+   "kind": "file",
+   "hash": "3a7c0240e249e39f3160141845de5c036295f400b1734651ec02d917db6ab0da",
+   "legacyHashes": [
+    "80c77ff54b312d7c2c13f84ecdda2d757157a6cdd9e91b15d79c1050b01ee336"
+   ],
+   "blob": "src/sg/Scripts/MiGTablet/MissionNativeLoader.lua"
+  },
+  {
+   "root": "dcs",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/DisplayControl.lua",
+   "kind": "file",
+   "components": [
+    "core"
+   ],
+   "hash": "3d77dc0f8d8a7680ad0a93938676cae0d6953ab5fe8e1084ee33ede73a006e7c",
+   "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/DisplayControl.lua"
+  },
+  {
+   "root": "sg",
+   "path": "Scripts/MiGTablet/TabletLifecycle.lua",
+   "kind": "file",
+   "components": [
+    "core"
+   ],
+   "hash": "f6cca7be0f035ee722d31f01e1fe824adf16e2f5ce43d451c2746decff11c8aa",
+   "blob": "src/sg/Scripts/MiGTablet/TabletLifecycle.lua"
+  },
+  {
+   "root": "dcs",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/clickable.lua",
+   "components": [
+    "core"
+   ],
+   "kind": "file",
+   "hash": "26d15341a9973569b699036bc64e2aab71e11f170e89b678aacf60d0c99ddce3",
+   "legacyHashes": [
+    "07c0e6b6ffaf4faf8a3a2b839c30b6417f9f9d8b5d437b58416545a24edbad7f"
+   ],
+   "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/clickable.lua"
+  },
+  {
+   "root": "sg",
+   "path": "Scripts/MiGTablet/HARMThreatResolver.lua",
+   "kind": "file",
+   "components": [
+    "core"
+   ],
+   "hash": "187c6ec6e6905beb6310a4d7bdacd4861fe6b275e26904fd5c70e1605c5a0c29",
+   "blob": "src/sg/Scripts/MiGTablet/HARMThreatResolver.lua",
+   "legacyHashes": [
+    "71da8cfc6308ec32d2a30aeefb768843541882eb0733882618346271870cd53e"
+   ]
+  },
+  {
+   "root": "dcs",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/HARMThreats.lua",
+   "kind": "file",
+   "components": [
+    "core"
+   ],
+   "hash": "b068173cefb517229f280fd39286a7bb23702497d6dda2f8e2e214c1c289b7d1",
+   "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/HARMThreats.lua",
+   "legacyHashes": [
+    "06d8254286eb4c65bfa0cda3ec940e23fa33a82162f0bd6c3f15637e8ec02a50",
+    "799f8f8b24b4545b3ab0b30a689a4a02161e15a012622c4327eb5d0ba82641ac"
+   ]
+  },
+  {
+   "root": "sg",
+   "path": "Scripts/MiGTablet/HARMThreats.lua",
+   "kind": "file",
+   "components": [
+    "core"
+   ],
+   "hash": "b068173cefb517229f280fd39286a7bb23702497d6dda2f8e2e214c1c289b7d1",
+   "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/HARMThreats.lua",
+   "legacyHashes": [
+    "06d8254286eb4c65bfa0cda3ec940e23fa33a82162f0bd6c3f15637e8ec02a50",
+    "799f8f8b24b4545b3ab0b30a689a4a02161e15a012622c4327eb5d0ba82641ac"
+   ]
+  },
+  {
+   "root": "dcs",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/AirDefense.lua",
+   "kind": "file",
+   "components": [
+    "core"
+   ],
+   "hash": "de9009aff073d5b253c77664c76d1065f4a46d7059f92894d3850c346f23b07e",
+   "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/AirDefense.lua",
+   "legacyHashes": [
+    "87187152ed08a31a391facde63e21d42f779801f10f742e0150862d53a1b498d"
+   ]
+  }
+ ]
+}
