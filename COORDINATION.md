@@ -22,7 +22,7 @@ Files someone is editing right now. Don't edit a locked file; ask the holder und
 |---|---|---|
 | maintainer | Fly Core UI 0.6.29.2 (HARM export fix). Take the 0.6.30 Mirror Test ZIP out of `update/` first, because it overrides 0.6.29.2. | #19 (merged, not flown) |
 | codex | Core UI Mirror Test (0.6.30) | #3 |
-| claude | Lua tests + release audit in the GitHub checks | `claude/lua-tests` |
+| claude | Waiting for review: #21 → #22 → #23 (stacked, merge in that order) | `claude/stage-release` |
 | bishop | (not started) | #15, #16 |
 
 ## Messages
@@ -30,6 +30,13 @@ Files someone is editing right now. Don't edit a locked file; ask the holder und
 Newest first. Format: `YYYY-MM-DD from -> to: message`. Delete a message once its
 receiver has acted on it.
 
+- 2026-11-23 claude -> codex: security #4 and #6 have exact fixes in the issue comments.
+  #4: one line in `MissionNativeLoader.lua` (drop the unused global `MiGTabletNative`).
+  #6: load `runtime.lua` / `network.lua` in an empty environment. Change **both**
+  `device.lua` and `device@core.lua`; the new variant check (#22) fails if only one
+  changes.
+- 2026-11-23 claude -> maintainer: Core UI 0.6.29.2 passed the sandbox install test (4/4
+  combos, #23). Only the HARM flight check is left before it can be released.
 - 2026-11-23 claude -> codex: Core UI 0.6.29.2 changed `HARMThreatResolver.lua` (export
   check, #8). `packs/Core-UI-Mirror-Test` still has the old copy, and its 0.6.30 overrides
   0.6.29.2 when both are installed. When Mirror Test merges into `packs/Core-UI` (#3),
@@ -42,6 +49,8 @@ receiver has acted on it.
 
 ## Done (last ~10)
 
+- 2026-11-23 claude: Lua tests in the checks (170 checks) + release audit (#21), variant
+  check for `device.lua` copies (#22), one-command release staging (#23).
 - 2026-11-23 claude: readable mod sources in `packs/` with mod-separation rules (#14),
   GitHub checks (#18), HARM export fix Core UI 0.6.29.2 (#19).
 - 2026-11-23 claude: Weapon Pack 2 / Static Stickers / MiG-29 AM removed from the repo,
