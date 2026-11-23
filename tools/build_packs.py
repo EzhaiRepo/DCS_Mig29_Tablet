@@ -74,10 +74,13 @@ def load_pack(folder):
         blobs['blobs/' + h] = data
         return 'blobs/' + h, h
 
+    local_refs = {}
     for f in m['files']:
         what = f"{f['root']}:{f['path']}"
         if 'blob' in f:
+            src_ref = f['blob']
             f['blob'], h = resolve(f['blob'], what)
+            local_refs[id(f)] = src_ref
             if h and f.get('hash') != h:
                 if f.get('hash') and 'legacyHashes' in f:
                     f['legacyHashes'] = sorted(set(f['legacyHashes']) | {f['hash']})
@@ -87,6 +90,7 @@ def load_pack(folder):
                 o['blob'], _ = resolve(o['blob'], what)
         for v in f.get('variants', []):
             if 'blob' in v:
+                local_refs[id(v)] = v['blob']
                 v['blob'], h = resolve(v['blob'], what)
                 if h and v.get('hash') != h:
                     if v.get('hash') and 'legacyHashes' in f:
@@ -104,7 +108,7 @@ def load_pack(folder):
     for ref, data in (('pack.json', (folder / 'pack.json').read_bytes()), ('README.txt', readme)):
         if ref in lock and lock[ref] != sha(data):
             changed.append(ref)
-    return {'folder': folder, 'm': m, 'layout': layout, 'blobs': blobs, 'readme': readme, 'changed': changed}
+    return {'local_refs': local_refs, 'folder': folder, 'm': m, 'layout': layout, 'blobs': blobs, 'readme': readme, 'changed': changed}
 
 
 def targets(m):
@@ -164,8 +168,33 @@ def build(p):
     return zpath
 
 
+def baseline_hashes():
+    """file name -> SHA-256 from BASELINE.txt (the released build)."""
+    out = {}
+    path = ROOT / 'BASELINE.txt'
+    if path.is_file():
+        for line in path.read_text(encoding='utf-8').splitlines():
+            parts = line.split()
+            if len(parts) >= 2 and len(parts[0]) == 64:
+                out[parts[1].split('/')[-1]] = parts[0]
+    return out
+
+
+def variant_drift(p):
+    """Warn when a file and its component variants were not edited together (the 0.6.29 device.lua bug)."""
+    edited = set(p['changed'])
+    warn = []
+    for f in p['m']['files']:
+        lr = p['local_refs']
+        refs = [r for r in [lr.get(id(f))] + [lr.get(id(v)) for v in f.get('variants', [])] if r]
+        if len(refs) > 1 and edited & set(refs) and not set(refs) <= edited:
+            warn.append(f"{f['path']}: edited {sorted(edited & set(refs))} but not {sorted(set(refs) - edited)}")
+    return warn
+
+
 def main(argv):
     verify = '--verify' in argv
+    baseline = '--baseline' in argv
     only = [a for a in argv if not a.startswith('--')]
     folders = sorted(d for d in PACKS.iterdir() if (d / 'pack.json').is_file())
     unknown = set(only) - {d.name for d in folders}
@@ -173,6 +202,7 @@ def main(argv):
         raise Stop(f'no such pack folder: {sorted(unknown)}')
     packs = [load_pack(d) for d in folders]
     check_separation(packs)
+    released = baseline_hashes() if baseline else {}
     bad = 0
     for p in packs:
         if only and p['folder'].name not in only:
@@ -185,9 +215,20 @@ def main(argv):
             same = ref.is_file() and ref.read_bytes() == zpath.read_bytes()
             bad += not same
             line += '  IDENTICAL to update/' if same else '  DIFFERS from update/ (or not there)'
+        if baseline:
+            h = released.get(zpath.name)
+            if h is None:
+                line += '  NEW (not in BASELINE.txt)'
+            elif h == sha(zpath.read_bytes()):
+                line += '  matches BASELINE.txt'
+            else:
+                bad += 1
+                line += '  DIFFERS from BASELINE.txt under the same file name'
         print(line)
+        for w in variant_drift(p):
+            print('   WARNING (see issue #2):', w)
     if bad:
-        raise Stop(f'{bad} ZIP(s) not identical')
+        raise Stop(f'{bad} ZIP(s) do not match the released build')
 
 
 if __name__ == '__main__':

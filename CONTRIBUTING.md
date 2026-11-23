@@ -79,6 +79,15 @@ Everyone uses the same flow. **Nobody changes `main` directly.**
    - which install records changed (`git diff manifests/` shows it);
    - what was tested, and what was **not** tested (in-game flight, VR, multiplayer...).
 
+   GitHub then runs the **checks** automatically (`.github/workflows/checks.yml`):
+   - Lua syntax;
+   - every mod is built with the separation rules;
+   - unchanged mods must match `BASELINE.txt`.
+
+   A red X means the change breaks one of the rules. The built ZIPs can be downloaded
+   from the check run ("update-zips"). The sandbox install test still runs on a PC with
+   DCS before a release.
+
 7. **Review.** The maintainer, and the area owner if it isn't yours, reads the diff and
    flies the build. Fixes go on the same branch. The maintainer merges.
 

@@ -1,0 +1,62 @@
+# Runs on every pull request and every push to main:
+#   - Lua 5.1 syntax check of all mod sources
+#   - build every update ZIP from packs/ with the mod-separation rules
+#   - compare unchanged packs with BASELINE.txt (the released build)
+# The built ZIPs are attached to the run as "update-zips" so the maintainer can fly them.
+# On a tag v*, the same build creates a DRAFT GitHub Release with the ZIPs (publish by hand).
+name: checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+env:
+  # Release that holds the binary pieces (DLLs, textures, models, sounds) the build needs.
+  ASSETS_RELEASE: assets-2026-11-23
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # only used by the draft-release step on tags
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Lua 5.1
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lua5.1
+
+      - name: Lua syntax
+        run: python -I tools/check_lua.py
+
+      - name: Get binary assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "$ASSETS_RELEASE" --repo "$GITHUB_REPOSITORY" --pattern '*.zip' --dir /tmp/assets
+          unzip -q /tmp/assets/*.zip -d .
+
+      - name: Build all mods (separation rules) and compare with BASELINE.txt
+        run: python -I tools/build_packs.py --baseline
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: update-zips
+          path: out/*.zip
+          retention-days: 14
+
+      - name: Draft release (tags only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" out/*.zip --repo "$GITHUB_REPOSITORY" --draft \
+            --title "$GITHUB_REF_NAME" --notes "Built by GitHub Actions from $GITHUB_SHA. Attach the setup EXE, check BASELINE.txt, then publish."
