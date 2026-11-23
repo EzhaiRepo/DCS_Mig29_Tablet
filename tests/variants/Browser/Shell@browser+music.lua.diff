@@ -1,0 +1,46 @@
+--- Shell.lua
++++ Shell@browser+music.lua
+@@ -1,8 +1,12 @@
+ local M={}
+ local MODES={app=0,lock=1,home=2,settings=3,black=4,browser=6}
++MODES.music=7 -- MUSIC HOOK
+ function M.new(put,base,options)
+  options=options or {}
+  local Layout=dofile(base..'Shell/ShellLayout.lua')
+  local Settings=dofile(base..'Shell/UniversalSettings.lua')
++ local Music -- MUSIC HOOK
++ do local ok,mod=pcall(dofile,base..'Shell/Music.lua') -- MUSIC HOOK
++  if ok and type(mod)=='table' and mod.new then local made,m=pcall(mod.new,put,base);if made then Music=m end end end -- MUSIC HOOK
+  local home
+  local good,hm=pcall(dofile,base..'Shell/HomeScreen.lua')
+@@ -30,4 +34,5 @@
+  function self:covering()return self.mode~='app'end
+  function self:blocks(command,value)
++  if Music and command==3001 and not(value and value>0)then pcall(Music.release,Music)end -- MUSIC HOOK
+   if command==3001 and not(value and value>0)then self.press=nil;self.drag=nil;return false end
+   return self.mode~='app'and command>=3006 and command<=3009
+@@ -38,4 +43,11 @@
+   context=context or {}
+   if self.mode=="app"and context.keypad then return false end
++  if Music and self.mode=='music'then -- MUSIC HOOK
++   if Layout.inside(Layout.appButton,x,y)then pcall(Music.release,Music);self:setMode(home and 'home'or 'lock');return true end
++   local ok,result=pcall(Music.capture,Music,x,y,self.now)
++   if not ok then self:setMode(home and 'home'or 'lock');self:toast('Music input error; reopen to retry');if log and log.write then log.write('MIGTABLET_MUSIC',log.ERROR,tostring(result))end
++   elseif result=='home'then self:setMode(home and 'home'or 'lock')end -- MUSIC HOOK
++   return true -- MUSIC HOOK
++  end -- MUSIC HOOK
+   local p=self.press
+   if p and p.x==x and p.y==y and self.now-p.seen<Layout.repeatGap then p.seen=self.now;return p.consumed end
+@@ -46,4 +58,5 @@
+   elseif self.mode=='home'then
+    local intent=home and home:tap(x,y,self.features)
++   if intent=='music'then if Music then self:setMode('music')else self:toast('Music is not installed')end;return true end -- MUSIC HOOK
+    if intent=='app'then self:setMode('app')
+    elseif intent=='settings'then self:setMode('settings')
+@@ -86,4 +99,6 @@
+   if self.terminated or self.mode=='black'then return end
+   self.now=now or self.now
++  if Music then local ok,error=pcall(Music.update,Music,self.now,self.mode=='music'and visible and power,power,self.preferences)
++   if not ok then self:setMode(home and 'home'or 'lock');self:toast('Music error; reopen to retry');if log and log.write then log.write('MIGTABLET_MUSIC',log.ERROR,tostring(error))end end end -- MUSIC HOOK
+   if browser and browser.setVolume and self.preferences then browser:setVolume(self.preferences.volume)end
+   if browser then browser:update(self.mode=='browser'and visible and power,self.now)end

@@ -1,0 +1,14 @@
+--- HomeScreen.lua
++++ HomeScreen@music.lua
+@@ -18,4 +18,5 @@
+  {id='pcplay',label='PC Play',unavailable=true},
+  {id='lock',label='Lock'},
++ {id='music',label='Music'}, -- MUSIC HOOK
+ }
+ M.tiles={}
+@@ -32,4 +33,5 @@
+ M.tiles[#M.tiles+1]={id='search',label='Search',unavailable=true,bar=true}
+ -- Icon square (drawing).
++for _,t in ipairs(M.tiles)do if t.id=='music'then t.texture='MusicIcon.dds'end end -- MUSIC HOOK
+ function M.icon(t)
+  local hw,hh=t.size*M.A/2,t.size/2

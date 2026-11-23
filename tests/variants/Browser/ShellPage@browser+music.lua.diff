@@ -1,0 +1,30 @@
+--- ShellPage.lua
++++ ShellPage@browser+music.lua
+@@ -44,8 +44,8 @@
+  -- Textured quad. uv = {u0,v0,u1,v1}, v=0 at the top of the image.
+  local texMats={}
+- local function tex(parent,x0,y0,x1,y1,file,uv,c)
++ local function tex(parent,x0,y0,x1,y1,file,uv,c,absolute)
+   c=c or {255,255,255,255}
+   local k=file..table.concat(c,',')
+-  if not texMats[k] then texMats[k]=MakeMaterial(base..'Shell/'..file,c) end
++  if not texMats[k] then texMats[k]=MakeMaterial(absolute and file or base..'Shell/'..file,c) end
+   uv=uv or {0,0,1,1}
+   local e=element('ceTexPoly',parent,0,0)
+@@ -196,5 +196,5 @@
+ 
+  -- Full-screen shell, shown for lock (1) and home (2), only while screen power is on.
+- local shell=node(root,-.5,-.5,{'MIGTAB_SHELL_MODE','MIGTAB_ON'},{{'parameter_in_range',0,.9,2.1},{'parameter_in_range',1,.9,1.1}})
++ local shell=node(root,-.5,-.5,{'MIGTAB_SHELL_MODE','MIGTAB_ON'},{{'parameter_in_range',0,.9,7.1}--[[MUSIC HOOK was {'parameter_in_range',0,.9,6.1}]],{'parameter_in_range',1,.9,1.1}})
+ 
+  -- Lock screen: soft colour-field wallpaper, centred large clock, home bar.
+@@ -216,4 +216,9 @@
+  round(toast,.30,.69,.70,.755,.032,C.toast)
+  text(toast,.50,.7225,nil,C.white,.03,'CenterCenter','SHELL_TOAST','r')
++ dofile(base..'Shell/UniversalSettings.lua').draw(api,shell)
++ do local ok,draw=pcall(dofile,base..'Shell/MusicPage.lua') -- MUSIC HOOK
++  if ok and type(draw)=='function'then pcall(draw,api,gate(shell,'SHELL_MODE',6.9,7.1))end end -- MUSIC HOOK
++ local browserOK,browserPage=pcall(dofile,require('lfs').writedir()..'Scripts/MiGTablet/BrowserBridge/BrowserClient.lua')
++ if browserOK and type(browserPage)=='table'and browserPage.draw then browserPage.draw(api,shell)end
+  dim(shell,0,0,1,1)
+ 

@@ -4,6 +4,7 @@
 #   - compare unchanged packs with BASELINE.txt (the released build)
 #   - Lua tests (base modules come from the setup EXE in the build Release, cached)
 #   - release audit: no payload piece missing that tools/known_missing.txt doesn't list
+#   - files with component variants (device.lua / device@core.lua ...) keep their accepted difference
 # The built ZIPs are attached to the run as "update-zips" so the maintainer can fly them.
 # On a tag v*, the same build creates a DRAFT GitHub Release with the ZIPs (publish by hand).
 name: checks
@@ -40,6 +41,9 @@ jobs:
 
       - name: Lua syntax
         run: python -I tools/check_lua.py
+
+      - name: Files with variants changed in both copies (issue #2)
+        run: python -I tools/variant_check.py
 
       - name: Get binary assets
         env:
