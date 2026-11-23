@@ -81,6 +81,9 @@ jobs:
       - name: Build all mods (separation rules) and compare with BASELINE.txt
         run: python -I tools/build_packs.py --baseline
 
+      - name: Mod-separation rules still hold (each rule broken on purpose must be refused)
+        run: python -I tests/tools/test_build_rules.py
+
       - name: Release audit (no new missing payload pieces)
         run: python -I tools/release_audit.py setup-cache/setup.exe out --known-missing tools/known_missing.txt
 
