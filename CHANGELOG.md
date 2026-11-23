@@ -21,6 +21,13 @@ file version say 0.6.24.
 Not part of the project at the moment: Static Stickers, Sticker Generator, Weapon Pack 2
 and anything MiG-29 AM related.
 
+### Core UI 0.6.29.2, claude (merged, not flown yet)
+- HARM threat list respects the server's object-export setting (#8). When a multiplayer
+  server blocks object export, the HARM resolver no longer reads the mission's units (the
+  air-defence page already behaved this way). No change in single player.
+- Note: Mirror Test 0.6.30 still has the old resolver and overrides 0.6.29.2 when both are
+  installed (#3).
+
 ### Core UI 0.6.30 (Mirror Test), codex
 - Test build on top of 0.6.29.1; changes `device.lua` and `page.lua`.
 - Keeps the 0.6.29.1 airport taps.
