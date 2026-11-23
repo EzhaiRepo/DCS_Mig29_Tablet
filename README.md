@@ -1,25 +1,37 @@
-MiGTablet 0.6.20 — release candidate
+# MiGTablet for the DCS MiG-29
 
-Run MiGTablet-0.6.20-Setup.exe with this update folder beside it. DCS must be closed
-to install/remove. Select all and Clear all only change checkmarks; Apply selection
-performs installation. Per-feature install/uninstall and full restore remain.
+A kneeboard tablet and cockpit additions for the DCS World MiG-29 (Fulcrum):
 
-Weapon Pack 1: JDAM, LGB, HARM and SLAM (stock-weapon integration).
-Weapon Pack 2: FAB-UMBK, SCALP/Storm Shadow and JDAM-ER.
-Both packs include the same shared weapon support where needed. Pack 2 can be used
-without the Pack 1 ZIP. The checklist groups the backend component IDs into these
-two choices. Existing partial weapon selections migrate to their corresponding pack.
+- moving map with routes and airport information;
+- HARM threat targeting with SR/TR selection;
+- optional RWR tape, HUD flight-path overlay, experimental FBW, weapon packs, browser
+  and music player.
 
-Browser and Music remain separate optional ZIPs. Toki uses complete model files.
-The distribution excludes static stickers, sticker generator and experimental
-cargo camera. Old cached definitions cannot make these features selectable again;
-managed files from retired features are restored/removed during Apply. Keep original
-Manager backups and caches. User music and unmanaged personal assets are preserved.
+DCS is pinned to **2.9.31.29434**. Other DCS versions are not supported.
 
-The internal baseline and update family stay compatible with 0.6.19. DCS is pinned
-to 2.9.31.29434. This is not a promise of compatibility with future DCS versions.
-SLAM is marked flight-tested based on the user's report. Other outstanding live
-checks (including browser FPS/VR and shutdown behavior) remain as documented in
-prior updates. Installer/package tests do not establish all in-game features ready.
-Nothing is published or installed by preparing this candidate. Original third-party
-asset rights/credits remain with their owners; compatibility work uses OpenAI Codex.
+## Installing (players)
+
+Download the latest **GitHub Release** (setup EXE plus `update` folder), keep them
+together, close DCS and run the setup. `README.txt` holds the installer's own notes.
+`BASELINE.txt` at the release tag lists the SHA-256 of every file, so you can check
+your download.
+
+## What's in this repository
+
+| Path | What |
+|---|---|
+| `manifests/` | Install records of the setup and every update pack (generated). |
+| `BASELINE.txt` | Hash list of the binaries of this build (generated). |
+| `tools/` | Snapshot, audit and sandbox install-test scripts (Python 3). |
+| `owners.md` | Who owns which part, and the version rules. |
+| `CONTRIBUTING.md` | Branch, pull request and release workflow. |
+| `CHANGELOG.md` | What changed per version. |
+
+The binaries themselves (setup EXE, update ZIPs) are **not** in git; they are attached
+to GitHub Releases. Pack source code will be added pack by pack.
+
+## Credits
+
+Original third-party asset rights and credits remain with their owners. Visual assets
+are not redistributed in the public release. Development uses OpenAI Codex and
+Anthropic Claude Code under the maintainer's direction.

@@ -1,0 +1,95 @@
+# How we work
+
+Four contributors: the maintainer, a friend, Codex and Claude (see `owners.md`).
+Everyone uses the same flow. **Nobody changes `main` directly.**
+
+## One-time setup
+
+1. Get collaborator access: the maintainer adds you in GitHub under
+   *Settings -> Collaborators*.
+2. Clone into **your own folder**. Never share a working folder with another
+   contributor or agent:
+
+   ```
+   git clone https://github.com/EzhaiRepo/DCS_Mig29_Tablet.git
+   ```
+
+3. Put the current binaries beside the clone: the setup EXE in the root and the update
+   ZIPs in `update/`. Take them from the latest GitHub Release, or from the maintainer.
+   Git ignores them (see `.gitignore`).
+4. Agents commit under their own name, so history shows who did what:
+
+   ```
+   git config user.name "Claude (for EzhaiRepo)"
+   ```
+
+   Set it per clone (no `--global`).
+
+## Every task
+
+1. **Start from fresh `main`**
+
+   ```
+   git switch main
+   git pull
+   git switch -c claude/gun-pipper
+   ```
+
+   Use the branch prefix from `owners.md`. Use one branch per task.
+
+2. **Work in your area.** If you need to touch someone else's area, say so in the pull
+   request and ask them.
+
+3. **Build with a new version number** (see `owners.md`). Put the ZIP in `update/`. If it
+   replaces an older ZIP of the same pack, remove the old one.
+
+4. **Record and check:**
+
+   ```
+   python -I tools/snapshot_release.py
+   python -I tools/release_audit.py MiGTablet-0.6.25-Setup.exe update
+   python -I tools/install_test.py MiGTablet-0.6.25-Setup.exe update "core" "core,rwr" "<your combo>"
+   ```
+
+   - `snapshot_release.py` updates `manifests/` and `BASELINE.txt`.
+   - `release_audit.py` must show no new **MISSING** payloads. Those break installs.
+   - `install_test.py` installs into a sandbox, checks every file, uninstalls, and checks
+     DCS is back to byte-identical stock. Close DCS first.
+
+5. **Commit.** The message says *what* changed and *why*, and how it was tested. Commit
+   the pack's source and build script too, once that pack has source in the repo.
+
+6. **Push your branch and open a pull request.** Attach the built ZIP to the pull
+   request, or say where it is, so the maintainer can fly it. Include:
+   - what changed in the cockpit (what the pilot will notice);
+   - which install records changed (`git diff manifests/` shows it);
+   - what was tested, and what was **not** tested (in-game flight, VR, multiplayer...).
+
+7. **Review.** The maintainer, and the area owner if it isn't yours, reads the diff and
+   flies the build. Fixes go on the same branch. The maintainer merges.
+
+If `git pull` or the pull request reports a **conflict**, someone else changed the same
+lines. Don't overwrite their work: merge `main` into your branch, keep both changes,
+rebuild, and retest.
+
+## Releases (maintainer)
+
+1. When `main` has everything for a release, check that `BASELINE.txt` matches the exact
+   binaries to ship.
+2. Tag it:
+
+   ```
+   git tag v0.6.30
+   git push origin v0.6.30
+   ```
+
+3. Create a GitHub Release from the tag and attach the setup EXE and every ZIP in
+   `update/`.
+4. Anyone can verify a download against `BASELINE.txt` at that tag.
+
+## Never commit
+
+- Binaries (EXE, ZIP, DLL): they go to Releases.
+- API keys, tokens, passwords, anything from `Saved Games`.
+- Third-party art or models: the public release excludes them for rights reasons.
+- Files from another contributor's working folder that they haven't pushed themselves.

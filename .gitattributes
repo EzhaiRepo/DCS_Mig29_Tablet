@@ -1,0 +1,9 @@
+# Text is stored with LF in git and checked out natively; binaries are never diffed or converted.
+* text=auto
+*.lua text eol=crlf
+*.bat text eol=crlf
+*.exe binary
+*.zip binary
+*.dll binary
+*.dds binary
+*.edm binary
