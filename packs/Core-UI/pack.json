@@ -7,7 +7,7 @@
  "baseMin": "0.6.19",
  "baseMax": "0.6.19",
  "id": "pack-core-ui",
- "version": "0.6.29.1",
+ "version": "0.6.29.2",
  "components": [
   {
    "id": "core",

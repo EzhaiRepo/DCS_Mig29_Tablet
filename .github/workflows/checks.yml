@@ -47,6 +47,9 @@ jobs:
           unzip -q /tmp/assets/*.zip -d .
           gh release download "$BUILD_RELEASE" --repo "$GITHUB_REPOSITORY" --pattern '*.zip' --dir update
 
+      - name: Lua tests
+        run: python -I tools/run_lua_tests.py
+
       - name: Build all mods (separation rules) and compare with BASELINE.txt
         run: python -I tools/build_packs.py --baseline
 
