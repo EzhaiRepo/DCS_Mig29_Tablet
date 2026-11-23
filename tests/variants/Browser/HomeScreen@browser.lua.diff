@@ -1,0 +1,18 @@
+--- HomeScreen.lua
++++ HomeScreen@browser.lua
+@@ -15,6 +15,6 @@
+  {id='settings',label='Settings'},
+  {id='camera',label='Camera',feature='camera'},
+- {id='browser',label='Browser',unavailable=true},
+- {id='pcplay',label='PC Play',unavailable=true},
++ {id='browser',label='Browser'},
++ {id='pcplay',label='PC Play'},
+  {id='lock',label='Lock'},
+ }
+@@ -30,5 +30,5 @@
+  end end
+ end
+-M.tiles[#M.tiles+1]={id='search',label='Search',unavailable=true,bar=true}
++-- Search artwork is a non-interactive placeholder.
+ -- Icon square (drawing).
+ function M.icon(t)

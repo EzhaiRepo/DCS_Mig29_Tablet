@@ -36,11 +36,14 @@ you "remember" disagree, this file wins.
   Build with `python -I tools/build_packs.py <Mod>`. Never hand-edit `patches/`; the build
   refuses it.
 - `device.lua` exists twice in Core UI (`device.lua` and `device@core.lua`). The installer
-  uses `device@core.lua`. Change both, or the build warns (issue #2).
+  uses `device@core.lua`. Change both. `tools/variant_check.py` fails when only one copy
+  changed (issue #2). If the new difference between the copies is intended, run it with
+  `--accept` and commit the updated `tests/variants/` file.
 - Run before every pull request:
 
   ```
   python -I tools/check_lua.py
+  python -I tools/variant_check.py
   python -I tools/run_lua_tests.py
   python -I tools/build_packs.py --baseline
   ```

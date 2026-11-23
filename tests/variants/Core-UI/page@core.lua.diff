@@ -1,0 +1,16 @@
+--- page.lua
++++ page@core.lua
+@@ -845,2 +845,13 @@
+ text(airportNotice,.50,.057,'to select airport.','uiWhite',.0045)
+ 
++
++-- MiGTablet shell overlay: lock screen and optional home screen (Tablet lock screen component).
++-- A missing or failing module leaves the page above unchanged.
++do
++ local ok,draw=pcall(dofile,LockOn_Options.script_path..'MiGTablet/Shell/ShellPage.lua')
++ if ok and type(draw)=='function' then
++  clipLevel=nil;foregroundLevel=45
++  pcall(draw,{root=root,element=element,add=add,node=node,W=SW,H=SH,script_path=LockOn_Options.script_path..'MiGTablet/'})
++  clipLevel=nil
++ end
++end

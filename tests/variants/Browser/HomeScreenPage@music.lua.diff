@@ -1,0 +1,10 @@
+--- HomeScreenPage.lua
++++ HomeScreenPage@music.lua
+@@ -43,5 +43,7 @@
+     local off=st[2]
+     local cell=Home.cells[(t.id=='camera' and off) and 'camera_off' or t.id]
++    if t.texture then tex(p,x0,y0,x1,y1,t.texture)else -- MUSIC HOOK
+     tex(p,x0,y0,x1,y1,ICONS,cellUV(cell))
++    end -- MUSIC HOOK
+     if t.labelled and t.id=='pcplay' then
+      local cy=y1+Home.row.labelGap

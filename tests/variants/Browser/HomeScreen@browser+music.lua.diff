@@ -1,0 +1,22 @@
+--- HomeScreen.lua
++++ HomeScreen@browser+music.lua
+@@ -15,7 +15,8 @@
+  {id='settings',label='Settings'},
+  {id='camera',label='Camera',feature='camera'},
+- {id='browser',label='Browser',unavailable=true},
+- {id='pcplay',label='PC Play',unavailable=true},
++ {id='browser',label='Browser'},
++ {id='pcplay',label='PC Play'},
+  {id='lock',label='Lock'},
++ {id='music',label='Music'}, -- MUSIC HOOK
+ }
+ M.tiles={}
+@@ -30,6 +31,7 @@
+  end end
+ end
+-M.tiles[#M.tiles+1]={id='search',label='Search',unavailable=true,bar=true}
++-- Search artwork is a non-interactive placeholder.
+ -- Icon square (drawing).
++for _,t in ipairs(M.tiles)do if t.id=='music'then t.texture='MusicIcon.dds'end end -- MUSIC HOOK
+ function M.icon(t)
+  local hw,hh=t.size*M.A/2,t.size/2
