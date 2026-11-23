@@ -21,7 +21,7 @@ import zipfile
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding='utf-8')
-SETUP, UPD_SRC, COMBOS = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3:]
+SETUP, UPD_SRC, COMBOS = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve(), sys.argv[3:]
 REAL_DCS = Path(os.environ.get('MIGTAB_DCS', r'E:\DCS World'))
 REAL_SG = Path(os.environ.get('MIGTAB_SG', Path.home() / 'Saved Games' / 'DCS'))
 _states = sorted(REAL_SG.glob('MiGTabletManager/*/state.json'), key=lambda p: p.stat().st_mtime)

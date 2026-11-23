@@ -103,18 +103,33 @@ rebuild, and retest.
 
 ## Releases (maintainer)
 
-1. When `main` has everything for a release, check that `BASELINE.txt` matches the exact
-   binaries to ship.
-2. Tag it:
+1. Fly the merged changes. Pull requests labelled `needs-flight-test` must have been flown.
+2. Stage the release on a branch:
 
    ```
-   git tag v0.6.30
-   git push origin v0.6.30
+   git switch -c release/v0.6.31
+   python -I tools/stage_release.py            # dry run: shows which ZIPs get replaced
+   python -I tools/stage_release.py --apply
+   python -I tools/install_test.py MiGTablet-0.6.25-Setup.exe update "core" "core,rwr" "core,browser,music,experimental-fbw,hud-fpv,rwr,weapons,slam"
    ```
 
-3. Create a GitHub Release from the tag and attach the setup EXE and every ZIP in
-   `update/`.
-4. Anyone can verify a download against `BASELINE.txt` at that tag.
+   `stage_release.py` does four things:
+   - builds every mod;
+   - swaps each new ZIP into `update/`, moving the old one to `update/.replaced/`;
+   - regenerates `manifests/` and `BASELINE.txt`;
+   - stops if the release audit finds a missing payload piece.
+
+   Close DCS before `install_test.py`.
+3. Commit, open a pull request, and merge it once the checks are green.
+4. Tag `main`:
+
+   ```
+   git tag v0.6.31
+   git push origin v0.6.31
+   ```
+
+   GitHub then builds the ZIPs and creates a **draft** Release. Attach the setup EXE, check
+   the hashes against `BASELINE.txt`, and publish.
 
 ## Never commit
 
