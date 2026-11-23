@@ -28,6 +28,9 @@ Everyone uses the same flow. **Nobody changes `main` directly.**
 
 ## Every task
 
+0. **Read `COORDINATION.md`.** Check what others are doing and which files are locked.
+   Add your line under "Now" (and a lock for hotspot files) on your branch.
+
 1. **Start from fresh `main`**
 
    ```
