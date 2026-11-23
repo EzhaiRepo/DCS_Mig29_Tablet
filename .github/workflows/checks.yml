@@ -18,6 +18,8 @@ permissions:
 env:
   # Release that holds the binary pieces (DLLs, textures, models, sounds) the build needs.
   ASSETS_RELEASE: assets-2026-11-23
+  # Released build the unchanged mods are compared with (content, since Linux zlib compresses differently).
+  BUILD_RELEASE: build-2026-11-23
 
 jobs:
   build:
@@ -43,6 +45,7 @@ jobs:
         run: |
           gh release download "$ASSETS_RELEASE" --repo "$GITHUB_REPOSITORY" --pattern '*.zip' --dir /tmp/assets
           unzip -q /tmp/assets/*.zip -d .
+          gh release download "$BUILD_RELEASE" --repo "$GITHUB_REPOSITORY" --pattern '*.zip' --dir update
 
       - name: Build all mods (separation rules) and compare with BASELINE.txt
         run: python -I tools/build_packs.py --baseline

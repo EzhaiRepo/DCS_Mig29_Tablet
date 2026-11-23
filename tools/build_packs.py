@@ -180,6 +180,15 @@ def baseline_hashes():
     return out
 
 
+def same_content(released, built, released_hash):
+    """True when `released` is the BASELINE file and holds exactly the same entries as `built`."""
+    if not released.is_file() or sha(released.read_bytes()) != released_hash:
+        return False
+    a, b = zipfile.ZipFile(released), zipfile.ZipFile(built)
+    ia, ib = a.infolist(), b.infolist()
+    return [(i.filename, i.date_time) for i in ia] == [(i.filename, i.date_time) for i in ib] and         all(a.read(i.filename) == b.read(i.filename) for i in ia)
+
+
 def variant_drift(p):
     """Warn when a file and its component variants were not edited together (the 0.6.29 device.lua bug)."""
     edited = set(p['changed'])
@@ -221,6 +230,10 @@ def main(argv):
                 line += '  NEW (not in BASELINE.txt)'
             elif h == sha(zpath.read_bytes()):
                 line += '  matches BASELINE.txt'
+            elif same_content(ROOT / 'update' / zpath.name, zpath, h):
+                # Other platforms' zlib can compress the same bytes differently; the installer only
+                # reads the content, so identical entries (names, order, times, data) count as a match.
+                line += '  same content as the released ZIP (compressed differently on this machine)'
             else:
                 bad += 1
                 line += '  DIFFERS from BASELINE.txt under the same file name'
