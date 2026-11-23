@@ -2,7 +2,7 @@
  "schema": 1,
  "updateSchema": 1,
  "id": "pack-hud-fpv",
- "version": "0.3.2",
+ "version": "0.3.3",
  "packSet": "migtablet-0.6.19",
  "baseMin": "0.6.19",
  "baseMax": "0.6.19",

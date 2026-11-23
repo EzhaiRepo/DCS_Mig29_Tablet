@@ -38,7 +38,7 @@ local function alignment()
 end
 mode:set(0)
 origin:set(math.rad(offset))
-record("start 0.3.2 flight_test "..alignment())
+record("start 0.3.3 flight_test "..alignment())
 function SetCommand(command, value)
     if value ~= 1 then return end
     if command == 3980 then
@@ -90,7 +90,37 @@ local function sampleTrace(now,x,y,z,heading,pitch,bank,parked,pathAngle)
     reference = {path=pathAngle,ladder=ladder,nearest=nearest,time=now,x=x,y=y,z=z,yaw=-heading,pitch=pitch,bank=bank,parked=parked,
         mode=mode:get(),rawR=rawR,rawU=rawU,hudR=rawR+lateral,hudU=rawU+offset,trimR=lateral,trimU=offset}
 end
+-- Compare the commanded marker with a position derivative centered on its timestamp.
+-- Use adjacent simulation ticks, including their actual (possibly unequal) durations.
+local pending, nextSample = nil, 0
+local function logCentered(sample, now, x, y, z)
+    local after = now - sample.time
+    local before = sample.dt
+    local function velocity(previousDelta, nextDelta)
+        return (after * previousDelta / before + before * nextDelta / after) / (before + after)
+    end
+    local north = velocity(sample.dx, x - sample.x)
+    local east = velocity(sample.dz, z - sample.z)
+    local height = velocity(sample.dy, y - sample.y)
+    local along = north*sample.ch + east*sample.sh
+    local across = east*sample.ch - north*sample.sh
+    local forward = along*sample.cp + height*sample.sp
+    if forward <= 0 then return end
+    local upright = height*sample.cp - along*sample.sp
+    local right = across*sample.cb - upright*sample.sb
+    local up = upright*sample.cb + across*sample.sb
+    local actualR = math.deg(math.atan2(right, forward))
+    local actualU = math.deg(math.atan2(up, forward))
+    record(string.format("centered t=%.3f pitch=%.3f bank=%.3f track=%.3f climb=%.3f "..
+        "path_RU=%.3f,%.3f raw_RU=%.3f,%.3f hud_RU=%.3f,%.3f raw_error_RU=%.3f,%.3f hud_error_RU=%.3f,%.3f",
+        sample.time, sample.pitch, sample.bank, (math.deg(math.atan2(east,north))+360)%360,
+        math.deg(math.atan2(height, math.sqrt(north*north+east*east))), actualR,actualU,
+        sample.rawR,sample.rawU,sample.hudR,sample.hudU,sample.rawR-actualR,sample.rawU-actualU,
+        sample.hudR-actualR,sample.hudU-actualU))
+end
 function update()
+    local previousSample = pending
+    pending = nil
     local now = get_model_time()
     local x, y, z = sensors.getSelfCoordinates()
     if not (finite(now) and finite(x) and finite(y) and finite(z)) then
@@ -126,6 +156,7 @@ function update()
     local ch, sh = math.cos(-heading), math.sin(-heading)
     local cp, sp = math.cos(pitch), math.sin(pitch)
     local cb, sb = math.cos(bank), math.sin(bank)
+    if previousSample and speed >= 0.05 then logCentered(previousSample,now,x,y,z) end
     if speed < 0.05 then
         local function loaded(read)
             local value = read and read()
@@ -147,12 +178,18 @@ function update()
     -- Angular displacement from the flight reference line, in radians.
     horizontal:set(math.atan2(right, forward))
     vertical:set(math.atan2(up, forward))
+    if speed >= 0.05 and (now >= nextSample or now < nextSample - 0.5) then
+        local rawR, rawU = math.deg(horizontal:get()), math.deg(vertical:get())
+        pending = {time=now,x=x,y=y,z=z,dt=dt,dx=dx,dy=dy,dz=dz,ch=ch,sh=sh,cp=cp,sp=sp,cb=cb,sb=sb,
+            pitch=math.deg(pitch),bank=math.deg(bank),rawR=rawR,rawU=rawU,hudR=rawR+lateral,hudU=rawU+offset}
+        nextSample = now + 0.5
+    end
     visible:set(1)
     sampleTrace(now,x,y,z,heading,pitch,bank,speed < 0.05,math.deg(math.atan2(dy,math.sqrt(dx*dx+dz*dz))))
 end
 
 function release()
-    record("end 0.3.2 flight_test "..alignment())
+    record("end 0.3.3 flight_test "..alignment())
     reference = nil
     visible:set(0)
 end
