@@ -1,0 +1,8 @@
+	local result = symmetric(LOADOUT_TABLE, station, opposite_station)
+    if station == 3 or station == 5 then
+        local own = station == 3 and "{MIG29M_GBU12_DUAL_L}" or "{MIG29M_GBU12_DUAL_R}"
+        local opposite = station == 3 and "{MIG29M_GBU12_DUAL_R}" or "{MIG29M_GBU12_DUAL_L}"
+        result[#result+1] = {CLSID=own,arg_value=0.6,DrawArgs={{18,0.06}},
+            required={{station=opposite_station,loadout={opposite}}}}
+    end
+    return result

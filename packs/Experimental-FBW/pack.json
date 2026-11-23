@@ -1,0 +1,357 @@
+{
+ "schema": 1,
+ "updateSchema": 1,
+ "id": "pack-experimental-fbw",
+ "version": "0.2.5",
+ "dcsVersion": "2.9.31.29434",
+ "packSet": "migtablet-0.6.19",
+ "minInstaller": "0.6.24",
+ "baseMin": "0.6.19",
+ "baseMax": "0.6.19",
+ "components": [
+  {
+   "id": "experimental-fbw",
+   "name": "Experimental FBW (MiG-29, in DCS)",
+   "requires": [
+    "core"
+   ],
+   "description": "Cockpit-only Assist and Direct modes."
+  }
+ ],
+ "files": [
+  {
+   "root": "dcs",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Input/MiG-29-Fulcrum/joystick/default.lua",
+   "kind": "patch",
+   "components": [
+    "core"
+   ],
+   "baseHash": "6d71b917535aec23ba638938516e469fe942029774d15d1147cb63be0b347468",
+   "hash": "5cfe24e23eea4f6aa8d233e03691b4a74311744c6e212412a49ec43ba95d4043",
+   "ops": [
+    {
+     "blob": "blobs/5cfe24e23eea4f6aa8d233e03691b4a74311744c6e212412a49ec43ba95d4043"
+    }
+   ],
+   "legacyHashes": [
+    "5cfe24e23eea4f6aa8d233e03691b4a74311744c6e212412a49ec43ba95d4043"
+   ],
+   "legacyReverse": [
+    {
+     "blob": "blobs/6d71b917535aec23ba638938516e469fe942029774d15d1147cb63be0b347468"
+    }
+   ],
+   "variants": [
+    {
+     "components": [
+      "core",
+      "rwr",
+      "experimental-fbw"
+     ],
+     "hash": "4a87403effd8e069b4656eb46b9140c384ef105ccaf4603168ddb1cd46d33270",
+     "ops": [
+      {
+       "blob": "patches/dcs/Mods/aircraft/MiG-29-Fulcrum/Input/MiG-29-Fulcrum/joystick/default.lua.op0@core+rwr+experimental-fbw.txt"
+      },
+      {
+       "blob": "patches/dcs/Mods/aircraft/MiG-29-Fulcrum/Input/MiG-29-Fulcrum/joystick/default.lua.op1@core+rwr+experimental-fbw.txt"
+      },
+      {
+       "blob": "patches/dcs/Mods/aircraft/MiG-29-Fulcrum/Input/MiG-29-Fulcrum/joystick/default.lua.op2@core+rwr+experimental-fbw.txt"
+      }
+     ]
+    },
+    {
+     "components": [
+      "core",
+      "experimental-fbw"
+     ],
+     "hash": "262392ce6330cc617137f305b28edf3951114c583f23b67f2cea10ac5b01ed2f",
+     "ops": [
+      {
+       "blob": "patches/dcs/Mods/aircraft/MiG-29-Fulcrum/Input/MiG-29-Fulcrum/joystick/default.lua.op0@core+experimental-fbw.txt"
+      },
+      {
+       "blob": "patches/dcs/Mods/aircraft/MiG-29-Fulcrum/Input/MiG-29-Fulcrum/joystick/default.lua.op1@core+rwr+experimental-fbw.txt"
+      },
+      {
+       "blob": "patches/dcs/Mods/aircraft/MiG-29-Fulcrum/Input/MiG-29-Fulcrum/joystick/default.lua.op2@core+rwr+experimental-fbw.txt"
+      }
+     ]
+    },
+    {
+     "components": [
+      "core",
+      "rwr"
+     ],
+     "hash": "03923c5900234601eb1e1ddcc85f7d5bfa6fe17e7cc5c1a7449dfd8463809eb6",
+     "ops": [
+      {
+       "blob": "blobs/03923c5900234601eb1e1ddcc85f7d5bfa6fe17e7cc5c1a7449dfd8463809eb6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "root": "dcs",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Input/MiG-29-Fulcrum/keyboard/default.lua",
+   "kind": "patch",
+   "components": [
+    "core"
+   ],
+   "baseHash": "34f04012aa0a27689b0aec3ed6c666d53892e7620e39fff151314573defc682e",
+   "hash": "1a4c6f1ceac4f87fb31ce11e72a2125232d63b346edc4fc84711483b260f39be",
+   "ops": [
+    {
+     "blob": "blobs/1a4c6f1ceac4f87fb31ce11e72a2125232d63b346edc4fc84711483b260f39be"
+    }
+   ],
+   "legacyHashes": [
+    "1a4c6f1ceac4f87fb31ce11e72a2125232d63b346edc4fc84711483b260f39be"
+   ],
+   "legacyReverse": [
+    {
+     "blob": "blobs/34f04012aa0a27689b0aec3ed6c666d53892e7620e39fff151314573defc682e"
+    }
+   ],
+   "variants": [
+    {
+     "components": [
+      "core",
+      "rwr",
+      "experimental-fbw"
+     ],
+     "hash": "205f46c60f8e40c97f54c0a4126501b9c19c0c9ff9d2e071862fa2ff5216909e",
+     "ops": [
+      {
+       "blob": "patches/dcs/Mods/aircraft/MiG-29-Fulcrum/Input/MiG-29-Fulcrum/keyboard/default.lua.op0@core+rwr+experimental-fbw.txt"
+      },
+      {
+       "blob": "patches/dcs/Mods/aircraft/MiG-29-Fulcrum/Input/MiG-29-Fulcrum/keyboard/default.lua.op1@core+rwr+experimental-fbw.txt"
+      },
+      {
+       "blob": "patches/dcs/Mods/aircraft/MiG-29-Fulcrum/Input/MiG-29-Fulcrum/joystick/default.lua.op2@core+rwr+experimental-fbw.txt"
+      }
+     ]
+    },
+    {
+     "components": [
+      "core",
+      "experimental-fbw"
+     ],
+     "hash": "ff1ac828417f0dfa0fe6ca35e65ac810bfeba959e1874eed81d834016c10feb8",
+     "ops": [
+      {
+       "blob": "patches/dcs/Mods/aircraft/MiG-29-Fulcrum/Input/MiG-29-Fulcrum/keyboard/default.lua.op0@core+experimental-fbw.txt"
+      },
+      {
+       "blob": "patches/dcs/Mods/aircraft/MiG-29-Fulcrum/Input/MiG-29-Fulcrum/keyboard/default.lua.op1@core+rwr+experimental-fbw.txt"
+      },
+      {
+       "blob": "patches/dcs/Mods/aircraft/MiG-29-Fulcrum/Input/MiG-29-Fulcrum/joystick/default.lua.op2@core+rwr+experimental-fbw.txt"
+      }
+     ]
+    },
+    {
+     "components": [
+      "core",
+      "rwr"
+     ],
+     "hash": "61706721dc84fa68e7ae3e7e8777bc5903ec19a9017543f62d2fa99c405c4645",
+     "ops": [
+      {
+       "blob": "blobs/61706721dc84fa68e7ae3e7e8777bc5903ec19a9017543f62d2fa99c405c4645"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "root": "dcs",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/devices.lua",
+   "kind": "patch",
+   "components": [
+    "core"
+   ],
+   "baseHash": "7fa03224b4ab56d89825046f7dc936a0a3fa1bb6b309884a2c09f18147eca22e",
+   "hash": "c67d1a71ee77e0e5c7722a2710a710119ff97bac3b54b5dec3ff01f453d17c56",
+   "ops": [
+    {
+     "blob": "blobs/c67d1a71ee77e0e5c7722a2710a710119ff97bac3b54b5dec3ff01f453d17c56"
+    }
+   ],
+   "legacyHashes": [
+    "c67d1a71ee77e0e5c7722a2710a710119ff97bac3b54b5dec3ff01f453d17c56"
+   ],
+   "legacyReverse": [
+    {
+     "blob": "blobs/7fa03224b4ab56d89825046f7dc936a0a3fa1bb6b309884a2c09f18147eca22e"
+    }
+   ],
+   "variants": [
+    {
+     "components": [
+      "core",
+      "rwr",
+      "experimental-fbw"
+     ],
+     "hash": "f4503ce5cd1d98615cd7621b0907c0e09b92de003232db7d2dc62cf90d624279",
+     "ops": [
+      {
+       "blob": "blobs/011a60946c5f7fd68fab0e0288ee9eff2387be18466f44906783a70a38e89492"
+      },
+      {
+       "blob": "patches/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/devices.lua.op1@core+rwr+experimental-fbw.txt"
+      }
+     ]
+    },
+    {
+     "components": [
+      "core",
+      "experimental-fbw"
+     ],
+     "hash": "3a7f5f629b46feb5277d5cea8feb87b1ea9b192c8e74646cc141f1fd39153a63",
+     "ops": [
+      {
+       "blob": "blobs/c67d1a71ee77e0e5c7722a2710a710119ff97bac3b54b5dec3ff01f453d17c56"
+      },
+      {
+       "blob": "patches/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/devices.lua.op1@core+rwr+experimental-fbw.txt"
+      }
+     ]
+    },
+    {
+     "components": [
+      "core",
+      "rwr"
+     ],
+     "hash": "011a60946c5f7fd68fab0e0288ee9eff2387be18466f44906783a70a38e89492",
+     "ops": [
+      {
+       "blob": "blobs/011a60946c5f7fd68fab0e0288ee9eff2387be18466f44906783a70a38e89492"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "root": "dcs",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/device_init.lua",
+   "kind": "patch",
+   "components": [
+    "core"
+   ],
+   "baseHash": "1db866b8948a166f23f5b3cf842c3310c871eaef22991d1830cd273f1c9418bd",
+   "hash": "e27df13d50a321881a2106a01a4fa05dbb889a8b1cab6a757de0908a1947c09e",
+   "ops": [
+    {
+     "blob": "blobs/e27df13d50a321881a2106a01a4fa05dbb889a8b1cab6a757de0908a1947c09e"
+    }
+   ],
+   "legacyHashes": [
+    "e27df13d50a321881a2106a01a4fa05dbb889a8b1cab6a757de0908a1947c09e"
+   ],
+   "legacyReverse": [
+    {
+     "blob": "blobs/1db866b8948a166f23f5b3cf842c3310c871eaef22991d1830cd273f1c9418bd"
+    }
+   ],
+   "variants": [
+    {
+     "components": [
+      "core",
+      "rwr",
+      "experimental-fbw"
+     ],
+     "hash": "0a97564f8103d9a086b921a651f38cd1d2857a62a91d68250e541b6260acb286",
+     "ops": [
+      {
+       "blob": "blobs/cbb369707693f13117db688b7fe02c91f74e8330a9194ca3cae3058dff597805"
+      },
+      {
+       "blob": "patches/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/device_init.lua.op1@core+rwr+experimental-fbw.txt"
+      }
+     ]
+    },
+    {
+     "components": [
+      "core",
+      "experimental-fbw"
+     ],
+     "hash": "8e6a480be8ea8f9b0faf04e96494ed8ad5a53a0ce19b5edf77c3ba8d963c2ed1",
+     "ops": [
+      {
+       "blob": "blobs/e27df13d50a321881a2106a01a4fa05dbb889a8b1cab6a757de0908a1947c09e"
+      },
+      {
+       "blob": "patches/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/device_init.lua.op1@core+rwr+experimental-fbw.txt"
+      }
+     ]
+    },
+    {
+     "components": [
+      "core",
+      "rwr"
+     ],
+     "hash": "cbb369707693f13117db688b7fe02c91f74e8330a9194ca3cae3058dff597805",
+     "ops": [
+      {
+       "blob": "blobs/cbb369707693f13117db688b7fe02c91f74e8330a9194ca3cae3058dff597805"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "root": "dcs",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/FlightAssist.lua",
+   "kind": "file",
+   "components": [
+    "experimental-fbw"
+   ],
+   "hash": "af998c7761e10140dae56e00938db2dfe16b8f8e6a8cf708fa2673d88609235b",
+   "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/FlightAssist.lua"
+  },
+  {
+   "root": "sg",
+   "path": "Mods/tech/MiGTablet-Audio/Sounds/Effects/MiGTablet/FBW/On.wav",
+   "kind": "file",
+   "components": [
+    "experimental-fbw"
+   ],
+   "hash": "6ace8c9466a4d850972fc3c9a7bb6486f0692c16888ffdaa9d0bf1c0f8bbedb8",
+   "blob": "asset:6ace8c9466a4d850972fc3c9a7bb6486f0692c16888ffdaa9d0bf1c0f8bbedb8"
+  },
+  {
+   "root": "sg",
+   "path": "Mods/tech/MiGTablet-Audio/Sounds/sdef/MiGTablet/FBW/On.sdef",
+   "kind": "file",
+   "components": [
+    "experimental-fbw"
+   ],
+   "hash": "c576e43d0df28428a90562e5f557ad8b1931fbb8e45c433dd1f2e19e207515b3",
+   "blob": "src/sg/Mods/tech/MiGTablet-Audio/Sounds/sdef/MiGTablet/FBW/On.sdef"
+  },
+  {
+   "root": "sg",
+   "path": "Mods/tech/MiGTablet-Audio/Sounds/Effects/MiGTablet/FBW/Off.wav",
+   "kind": "file",
+   "components": [
+    "experimental-fbw"
+   ],
+   "hash": "1e74625bdfda8a79bd14ca23ad82b5f4ed1d0dafa89122362ed31639eeba6f56",
+   "blob": "asset:1e74625bdfda8a79bd14ca23ad82b5f4ed1d0dafa89122362ed31639eeba6f56"
+  },
+  {
+   "root": "sg",
+   "path": "Mods/tech/MiGTablet-Audio/Sounds/sdef/MiGTablet/FBW/Off.sdef",
+   "kind": "file",
+   "components": [
+    "experimental-fbw"
+   ],
+   "hash": "3ed8275b267a2446cb8036e5526328bcf95d7e26c0299aeaac6427e9f71e8b32",
+   "blob": "src/sg/Mods/tech/MiGTablet-Audio/Sounds/sdef/MiGTablet/FBW/Off.sdef"
+  }
+ ]
+}

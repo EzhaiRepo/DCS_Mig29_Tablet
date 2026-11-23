@@ -1,0 +1,2 @@
+-- Replace only the native TAC subset; original page routing and duplication remain.
+dofile(LockOn_Options.script_path..'MiG29Rwr/RwrHddPage.lua')

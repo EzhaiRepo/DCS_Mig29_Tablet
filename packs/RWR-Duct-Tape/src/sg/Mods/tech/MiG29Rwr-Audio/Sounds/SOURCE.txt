@@ -1,0 +1,3 @@
+RWR New / Lock / Launch audio from the user's local F-15EX reference resources,
+as carried by the local F4 modernization reference. Copied into a separate
+MiG29Rwr sound namespace for this local installation. The F4 project is unchanged.

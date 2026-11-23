@@ -1,0 +1,1 @@
+MiGTablet 0.6.20 release candidate. DCS 2.9.31.29434. Use the matching Setup; apply with DCS closed. Stickers, sticker generator and experimental camera are excluded. Prepared privately with OpenAI Codex; not published.

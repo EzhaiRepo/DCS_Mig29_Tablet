@@ -1,0 +1,119 @@
+local count = 0
+local function counter()
+	count = count + 1
+	return count
+end
+
+-------DEVICE ID-------
+devices = {}
+
+-- Interfaces to FM systems
+devices["FM_PROXY"]					= counter()
+devices["SNSR_SYS_INTERFACE"]		= counter()
+devices["ELEC_INTERFACE"]			= counter()
+devices["CONTROL_INTERFACE"]		= counter()
+devices["FUEL_INTERFACE"]			= counter()
+devices["POWER_PLANT_INTERFACE"]	= counter()
+devices["OXYGEN_INTERFACE"]			= counter()
+devices["HEARING_SENS"]				= counter()
+devices["AIR_INTERFACE"]			= counter()
+devices["HYDRO_INTERFACE"]			= counter()
+devices["AFCS_INTERFACE"]			= counter()
+devices["EXTLIGHTS_SYSTEM"]			= counter()
+devices["INTLIGHTS_SYSTEM"]			= counter()
+devices["EKRAN"]					= counter()
+devices["INPUT_PANEL"]				= counter()
+
+-- Instruments
+devices["CLOCK"]					= counter()
+devices["BAROMETRIC_ALTIMETER"]		= counter()
+devices["VVI_TURN_SLIP"]			= counter()
+devices["IAS"]						= counter()
+devices["TAS"]						= counter()
+devices["AOA_G_METER"]				= counter()
+devices["HSI"]						= counter()
+devices["ADI"]						= counter()
+devices["COMBINED_PRESSURE"]		= counter()
+devices["BRAKE_PRESSURE"]			= counter()
+devices["FUEL_INDICATOR"]			= counter()
+devices["RPM_INDICATOR"]			= counter()
+devices["EXHAUST_GAS_LEFT"]			= counter()
+devices["EXHAUST_GAS_RIGHT"]		= counter()
+devices["RAMP_POS_INDICATOR"]		= counter()
+devices["VOLTMETER"]				= counter()
+devices["STANDBY_COMPASS"]			= counter()
+devices["RADALT"]					= counter()
+devices["INS"]						= counter()
+
+-- Cockpit Systems and Crew
+devices["HOTAS"]					= counter()
+devices["CPT_MECH"]					= counter()
+devices["HEAD_WRAPPER"]				= counter()
+
+-- Devices Communication Systems
+devices["MUX"]						= counter()
+
+-- Computers
+devices["NAV"]						= counter()
+devices["CP"]						= counter()
+devices["WP"]						= counter()
+devices["DP"]						= counter()
+
+-- Sensors and Sights
+devices["HMS"]						= counter()		-- HMS interface
+devices["QOLS"]						= counter()
+devices["RADAR"]					= counter()
+
+-- Armament
+devices["WEAPONS"]					= counter()
+
+-- ASE
+devices["L006LM"]					= counter()	--SPO-15LM
+
+-- Displays
+devices["HMD"]						= counter()
+devices["HUD"]						= counter()
+devices["HDD"]						= counter()
+
+-- Radio Comm, RNav, Datalink
+-- Comm
+devices["VHF_UHF_R862"]				= counter()
+devices["VHF_R855UM"]				= counter()
+-- RNav
+devices["MRP"]						= counter()
+devices["ARK"]						= counter()
+devices["RSBN"]						= counter()
+-- Datalink
+-- Commutation
+devices["VIWAS"]					= counter()
+devices["INTERCOM"]					= counter()		-- must be last in radio group
+
+-- Gameplay
+devices["MACROS"]					= counter()
+devices["KNEEBOARD"]				= counter()
+devices["CREW_ANIMATION"]			= counter()
+devices["VISOR"]					= counter()
+
+-- IFF
+devices["TRANSPONDER"]				= counter()
+devices["INTERROGATOR"]				= counter()
+devices["SO69"]						= counter()
+
+devices["ZMS"]						= counter()
+
+devices["KRU"]						= counter()
+
+
+-- MIGTABLET_RUNTIME
+devices["TABLET"] = counter()
+
+-- MIGTABLET CONSOLIDATED DEVICES
+devices.TABLET_POWER = counter()
+devices.TABLET_RWR = counter()
+devices.TABLET_WEAPONS = counter()
+devices.TABLET_MAP = counter()
+
+-- MIGTABLET OPTIONAL MODERN RWR
+devices.MODERN_RWR_POWER=counter()
+devices.MODERN_RWR_RECEIVER=counter()
+devices.MODERN_RWR_CONTROL=counter()

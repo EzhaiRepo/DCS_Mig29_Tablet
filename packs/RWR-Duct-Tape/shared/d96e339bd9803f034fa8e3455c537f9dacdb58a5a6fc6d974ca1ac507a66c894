@@ -1,0 +1,779 @@
+mount_vfs_model_path(LockOn_Options.script_path.."../Shape")
+-- MIGTABLET_MODEL textures
+mount_vfs_texture_path(LockOn_Options.script_path.."../Textures/MiGTablet")
+mount_vfs_texture_archives(LockOn_Options.script_path.."../Textures")
+
+
+dofile(LockOn_Options.script_path.."devices.lua")
+dofile(LockOn_Options.script_path.."materials.lua")
+dofile(LockOn_Options.script_path.."Tools.lua")
+
+
+MainPanel = {
+	"MiG29A::ccMiG29A_MainPanel",
+	LockOn_Options.script_path.."mainpanel_init.lua",
+	{
+		{"INT_LIGHTS",			devices.INTLIGHTS_SYSTEM},
+		{"CLOCK",				devices.CLOCK},
+		{"BARO_ALT",			devices.BAROMETRIC_ALTIMETER},
+		{"VVI",					devices.VVI_TURN_SLIP},
+		{"IAS",					devices.IAS},
+		{"TAS",					devices.TAS},
+		{"AOA_G",				devices.AOA_G_METER},
+		{"HSI",					devices.HSI},
+		{"ADI",					devices.ADI},
+		{"COMB_PRES",			devices.COMBINED_PRESSURE},
+		{"BRAKE_PRES",			devices.BRAKE_PRESSURE},
+		{"FUEL_IND",			devices.FUEL_INDICATOR},
+		{"RPM_IND",				devices.RPM_INDICATOR},
+		{"EXGAS_LEFT",			devices.EXHAUST_GAS_LEFT},
+		{"EXGAS_RIGHT",			devices.EXHAUST_GAS_RIGHT},
+		{"RAMP_IND",			devices.RAMP_POS_INDICATOR},
+		{"VOLTMETER",			devices.VOLTMETER},
+		{"RAD_ALT",				devices.RADALT},
+		{"COMB_OXY",			devices.OXYGEN_INTERFACE},
+		{"WEAPONS",				devices.WEAPONS},
+		{"NAV",					devices.NAV},
+		{"L006",				devices.L006LM},
+		{"FM_PROXY",			devices.FM_PROXY},
+		{"HMS",					devices.HMS},
+		{"VISOR",				devices.VISOR},
+		{"AIR_INTERFACE",		devices.AIR_INTERFACE},
+		{"CPT_MECH",			devices.CPT_MECH},
+		{"VHF_UHF_R862",		devices.VHF_UHF_R862},
+		{"EKRAN",				devices.EKRAN},
+		{"HDD",					devices.HDD},
+		{"ZMS",					devices.ZMS},
+		{"CP",					devices.CP},
+		{"KRU",					devices.KRU},
+
+	},
+}
+
+creators = {}
+
+-- Interfaces to FM systems
+creators[devices.FM_PROXY] = {
+	"MiG29A::avFMProxy_MiG29A",
+	LockOn_Options.script_path.."Systems/FMProxy.lua",
+	{}
+}
+
+creators[devices.SNSR_SYS_INTERFACE] = {
+	"MiG29A::avSensorsSystemInterface_MiG29A",
+	LockOn_Options.script_path.."Systems/SensorsSystem.lua",
+	{}
+}
+
+creators[devices.ELEC_INTERFACE] = {
+	"MiG29A::avElectricInterface_MiG29A",
+	"",
+	{}
+}
+
+creators[devices.CONTROL_INTERFACE] = {
+	"MiG29A::avControlInterface_MiG29A",
+	LockOn_Options.script_path.."Systems/ControlSystem.lua",
+	{
+		{"FM_PROXY", devices.FM_PROXY},
+		{"ELEC", devices.ELEC_INTERFACE},
+	}
+}
+
+creators[devices.FUEL_INTERFACE] = {
+	"MiG29A::avFuelInterface_MiG29A",
+	LockOn_Options.script_path.."Systems/FuelSystem.lua",
+	{
+		{"FM_PROXY", devices.FM_PROXY},
+		{"ELEC", devices.ELEC_INTERFACE},
+	}
+}
+
+creators[devices.POWER_PLANT_INTERFACE] = {
+	"MiG29A::avPowerPlantInterface_MiG29A",
+	LockOn_Options.script_path.."Systems/PowerPlant.lua",
+	{
+		{"FM_PROXY", devices.FM_PROXY},
+		{"ELEC", devices.ELEC_INTERFACE},
+		{"CPT_MECH", devices.CPT_MECH},
+	}
+}
+
+creators[devices.OXYGEN_INTERFACE] = {
+	"MiG29A::avOxygenInterface_MiG29A",
+	LockOn_Options.script_path.."Systems/OxygenSystem.lua",
+	{
+		--{"FM_PROXY", devices.FM_PROXY},
+		{"ELEC", devices.ELEC_INTERFACE},
+		--{"HEAD_WRAPPER", devices.HEAD_WRAPPER}
+		{"HEARING_SENS", devices.HEARING_SENS}
+	}
+}
+
+creators[devices.HEARING_SENS] = {
+	"avBasicHearingSensitivityInterface",
+	"",
+	{{"OXYGEN",	devices.OXYGEN_INTERFACE}}
+}
+
+creators[devices.AIR_INTERFACE] = {
+	"MiG29A::avAirInterface_MiG29A",
+	LockOn_Options.script_path.."Systems/AirSystem.lua",
+	{
+		{"CPT_MECH", devices.CPT_MECH},
+		--{"FM_PROXY", devices.FM_PROXY},
+		--{"MUX", devices.MUX}
+	}
+}
+
+creators[devices.HYDRO_INTERFACE] = {
+	"MiG29A::avHydroInterface_MiG29A",
+	LockOn_Options.script_path.."Systems/HydraulicSystem.lua",
+	{
+		{"FM_PROXY", devices.FM_PROXY},
+		{"ELEC", devices.ELEC_INTERFACE},
+	}
+}
+
+creators[devices.AFCS_INTERFACE] = {
+	"MiG29A::avAFCS_Interface_MiG29A",
+	"",
+	{
+		{"ELEC", devices.ELEC_INTERFACE}
+	}
+}
+
+creators[devices.EXTLIGHTS_SYSTEM] = {
+	"MiG29A::avExtLightsSystem_MiG29A",
+	LockOn_Options.script_path.."Systems/ExtLights.lua",
+	{
+		{"ELEC", devices.ELEC_INTERFACE}
+	}
+}
+
+creators[devices.INTLIGHTS_SYSTEM] = {
+	"MiG29A::avIntLightsSystem_MiG29A",
+	LockOn_Options.script_path.."Systems/IntLights.lua",
+	{
+		{"ELEC", devices.ELEC_INTERFACE}
+	}
+}
+
+creators[devices.EKRAN] = {
+	"MiG29A::avEkran_MiG29A",
+	LockOn_Options.script_path.."EKRAN/Device/EKRAN.lua",
+	{
+		{"ELEC", devices.ELEC_INTERFACE}
+	}
+}
+
+creators[devices.INPUT_PANEL] = {
+	"MiG29A::avInputPanel_MiG29A",
+	"",
+	{
+		{"ELEC", devices.ELEC_INTERFACE},
+		{"FM_PROXY", devices.FM_PROXY},
+	}
+}
+
+
+-- Instruments
+creators[devices.CLOCK] = {
+	"MiG29A::avClock_MiG29A",
+	"",
+	{
+	}
+}
+
+creators[devices.BAROMETRIC_ALTIMETER] = {
+	"MiG29A::avBarometricAltimeter_MiG29A",
+	LockOn_Options.script_path.."Instruments/BarometricAltimeter.lua",
+	{
+	{"ELEC", devices.ELEC_INTERFACE},
+	{"FM_Proxy", devices.FM_PROXY}
+	}
+}
+
+creators[devices.VVI_TURN_SLIP] = {
+	"MiG29A::avVVI_MiG29A",
+	LockOn_Options.script_path.."Instruments/VVI_TURN_SLIP.lua",
+	{
+		{"ELEC", devices.ELEC_INTERFACE},
+		{"FM_Proxy", devices.FM_PROXY}
+	}
+}
+
+creators[devices.IAS] = {
+	"MiG29A::avIAS_MiG29A",
+	LockOn_Options.script_path.."Instruments/IAS.lua",
+	{
+	{"FM_Proxy", devices.FM_PROXY},
+	{"FM_Proxy_", devices.FM_PROXY}
+	}
+}
+
+creators[devices.TAS] = {
+	"MiG29A::avTAS_MiG29A",
+	LockOn_Options.script_path.."Instruments/TAS.lua",
+	{
+		{"ELEC", devices.ELEC_INTERFACE},
+		{"FM_Proxy", devices.FM_PROXY}
+	}
+}
+
+creators[devices.AOA_G_METER] = {
+	"MiG29A::avAOA_Gmeter_MiG29A",
+	LockOn_Options.script_path.."Instruments/AOA_Gmeter.lua",
+	{
+		{"ELEC", devices.ELEC_INTERFACE},
+		{"FM_Proxy", devices.FM_PROXY}
+	}
+}
+
+creators[devices.HSI] = {
+	"MiG29A::avHSI_MiG29A",
+	LockOn_Options.script_path.."Instruments/HSI.lua",
+	{
+		{"ELEC", devices.ELEC_INTERFACE}
+	}
+}
+
+creators[devices.ADI] = {
+	"MiG29A::avADI_MiG29A",
+	LockOn_Options.script_path.."Instruments/ADI.lua",
+	{
+		{"ELEC", devices.ELEC_INTERFACE},
+		{"INS", devices.INS}
+	}
+}
+
+creators[devices.COMBINED_PRESSURE] = {
+	"MiG29A::avCombinedPressureIndicator_MiG29A",
+	LockOn_Options.script_path.."Instruments/CombinedPressure.lua",
+	{
+		{"ELEC", devices.ELEC_INTERFACE},
+		{"FM_Proxy", devices.FM_PROXY}
+	}
+}
+
+creators[devices.BRAKE_PRESSURE] = {
+	"MiG29A::avBrakePressureIndicator_MiG29A",
+	LockOn_Options.script_path.."Instruments/BrakePressure.lua",
+	{
+		{"FM_Proxy", devices.FM_PROXY}
+	}
+}
+
+creators[devices.FUEL_INDICATOR] = {
+	"MiG29A::avFuelIndicator_MiG29A",
+	LockOn_Options.script_path.."Instruments/FuelIndicator.lua",
+	{
+		{"ELEC", devices.ELEC_INTERFACE},
+		{"FM_Proxy", devices.FM_PROXY}
+	}
+}
+
+creators[devices.RPM_INDICATOR] = {
+	"MiG29A::avEngRPM_MiG29A",
+	LockOn_Options.script_path.."Instruments/RpmIndicator.lua",
+	{
+		{"FM_Proxy", devices.FM_PROXY}
+	}
+}
+
+creators[devices.EXHAUST_GAS_LEFT] = {
+	"MiG29A::avExhaustGasTempLeft_MiG29A",
+	LockOn_Options.script_path.."Instruments/ExhaustGasTempInd.lua",
+	{
+		{"FM_Proxy", devices.FM_PROXY}
+	}
+}
+
+creators[devices.EXHAUST_GAS_RIGHT] = {
+	"MiG29A::avExhaustGasTempRight_MiG29A",
+	LockOn_Options.script_path.."Instruments/ExhaustGasTempInd.lua",
+	{
+		{"FM_Proxy", devices.FM_PROXY}
+	}
+}
+
+creators[devices.RAMP_POS_INDICATOR] = {
+	"MiG29A::avRampIndicator_MiG29A",
+	LockOn_Options.script_path.."Instruments/RampIndicator.lua",
+	{
+		{"ELEC", devices.ELEC_INTERFACE},
+		{"FM_Proxy", devices.FM_PROXY}
+	}
+}
+
+creators[devices.VOLTMETER] = {
+	"MiG29A::avVoltmeter_MiG29A",
+	LockOn_Options.script_path.."Instruments/Voltmeter.lua",
+	{
+		{"ELEC", devices.ELEC_INTERFACE}
+	}
+}
+
+creators[devices.STANDBY_COMPASS] = {
+	"avMechCompass",
+	LockOn_Options.script_path .. "Instruments/StandbyCompass.lua",
+	{}
+}
+
+creators[devices.RADALT] = {
+	"MiG29A::avRadarAltimeter_RV15_MiG29A",
+	LockOn_Options.script_path.."Instruments/RADALT.lua",
+	{
+		{"ELEC", devices.ELEC_INTERFACE}
+	}
+}
+
+creators[devices.INS] = {
+	"MiG29A::avC061K",
+	LockOn_Options.script_path.."Instruments/C061K.lua",
+	{
+		{"ELEC", devices.ELEC_INTERFACE}
+	}
+}
+
+-- Cockpit Systems and Crew
+creators[devices.HOTAS] = {
+	"MiG29A::avHOTAS_MiG29A",
+	LockOn_Options.script_path.."Systems/HOTAS.lua",
+	{
+		{"ELEC", devices.ELEC_INTERFACE},
+		{"CONTROL", devices.CONTROL_INTERFACE},
+		{"INTERCOM", devices.INTERCOM},
+		{"CP", devices.CP},
+	}
+}
+
+creators[devices.CPT_MECH] = {
+	"MiG29A::avCockpitMechanics_MiG29A",
+	LockOn_Options.script_path.."Systems/CockpitMechanics.lua",
+	{
+		{"ELEC", devices.ELEC_INTERFACE},
+	}
+}
+
+-- Devices Communication Systems
+creators[devices.MUX] = {
+	"MiG29A::avMuxManager_MiG29A",
+	""
+}
+
+-- Computers
+creators[devices.DP] = {
+	"MiG29A::avDP_MiG29A",
+	"",
+	{
+		{"ELEC", devices.ELEC_INTERFACE},
+		{"MuxManager", devices.MUX},
+		{"HDD", devices.HDD},
+		{"HUD", devices.HUD},
+		{"FM_PROXY", devices.FM_PROXY},
+		{"RADAR", devices.RADAR},
+	}
+}
+creators[devices.CP] = {
+	"MiG29A::avCP_MiG29A",
+	LockOn_Options.script_path.."Systems/CP.lua",
+	{
+		{"ELEC", devices.ELEC_INTERFACE},
+		{"MuxManager", devices.MUX},
+		{"FM_PROXY", devices.FM_PROXY},
+		{"HOTAS", devices.HOTAS},
+		{"RADAR", devices.RADAR},
+		{"HUD", devices.HUD},
+		{"HDD", devices.HDD}
+	}
+}
+
+creators[devices.NAV] = {
+	"MiG29A::avNAV_MiG29A",
+	"",
+	{
+		{"ELEC", devices.ELEC_INTERFACE},
+		{"MuxManager", devices.MUX},
+		{"FM_Proxy", devices.FM_PROXY},
+		{"INS", devices.INS},
+		{"RSBN", devices.RSBN},
+		{"HSI", devices.HSI},
+		{"ADI", devices.ADI},
+		{"ARK", devices.ARK},
+		{"ZMS",	devices.ZMS},
+	}
+}
+
+creators[devices.WP] = {
+	"MiG29A::avWP_MiG29A",
+	"",
+	{
+		{"ELEC", devices.ELEC_INTERFACE},
+		{"MuxManager", devices.MUX},
+		{"FM_PROXY", devices.FM_PROXY},
+		{"WEAPONS", devices.WEAPONS},
+	}
+}
+
+-- Sensors and Sights
+creators[devices.QOLS] = {
+	"MiG29A::avQOLS_MiG29A",
+	LockOn_Options.script_path.."Sights/QOLS.lua",
+	{
+		{"ELEC", devices.ELEC_INTERFACE},
+		{"MuxManager", devices.MUX},
+		{"FM_PROXY", devices.FM_PROXY},
+	}
+}
+
+creators[devices.HMS] = {
+	"MiG29A::avHMS_Interface_MiG29A",
+	LockOn_Options.script_path.."Sights/HMS_Interface.lua",
+	{
+		{"ELEC", devices.ELEC_INTERFACE},
+		{"MuxManager", devices.MUX},
+		{"FM_PROXY", devices.FM_PROXY},
+		{"CREW_ANIMATION", devices.CREW_ANIMATION},
+	}
+}
+
+creators[devices.RADAR] = {
+	"MiG29A::avFCR_MiG29A",
+	LockOn_Options.script_path.."Sights/Radar.lua",
+	{
+		{"ELEC", devices.ELEC_INTERFACE},
+		{"MUX", devices.MUX},
+		{"HOTAS", devices.HOTAS},
+		{"INTERROGATOR", devices.INTERROGATOR}
+	}
+}
+
+-- Armament
+creators[devices.WEAPONS] = {
+	"MiG29A::avWeaponsMounts_MiG29A",
+	LockOn_Options.script_path.."Weapons/WeaponsMounts.lua",
+	{
+		{"ELEC", devices.ELEC_INTERFACE},
+		{"FM_PROXY", devices.FM_PROXY},
+		--{"MuxManager", devices.MUX},
+	}
+}
+
+
+-- ASE
+creators[devices.L006LM] = {
+	"MiG29A::avL006LM_MiG29A",
+	LockOn_Options.script_path.."ASE/L006LM/L006LM.lua",
+	{
+		{"ELEC", devices.ELEC_INTERFACE},
+	}
+}
+
+-- Displays
+creators[devices.HUD] = {
+	"MiG29A::avHUD_MiG29A",
+	LockOn_Options.script_path.."Displays/HUD/device/HUD.lua",
+	{
+		{"ELEC", devices.ELEC_INTERFACE},
+		{"DP", devices.DP},
+	}
+}
+
+creators[devices.HDD] = {
+	"MiG29A::avHDD_MiG29A",
+	LockOn_Options.script_path.."Displays/HDD/device/HDD.lua",
+	{
+		{"ELEC", devices.ELEC_INTERFACE},
+		{"DP", devices.DP},
+	}
+}
+
+
+-- Radio Comm, RNav, Datalink
+-- Comm
+creators[devices.VHF_UHF_R862] = {
+	"MiG29A::avVHF_UHF_R862_MiG29A",
+	LockOn_Options.script_path.."Systems/Radio/VHF_UHF_R862.lua",
+		{
+			{"ELEC", devices.ELEC_INTERFACE},
+			{"NAV", devices.NAV}
+		}
+}
+
+creators[devices.VHF_R855UM] = {
+	"MiG29A::avVHF_R855UM_MiG29A",
+	LockOn_Options.script_path.."Systems/Radio/VHF_R855UM.lua",
+	{
+		{"ELEC", devices.ELEC_INTERFACE}
+	}
+}
+
+-- RNav
+creators[devices.MRP] = {
+	"MiG29A::avMRP_56P_MiG29A",
+	LockOn_Options.script_path.."Systems/Radio/MRP.lua",
+	{
+		{"ELEC", devices.ELEC_INTERFACE}
+	}
+}
+
+creators[devices.ARK] = {
+	"MiG29A::avARK_19_MiG29A",
+	LockOn_Options.script_path.."Systems/Radio/ARK.lua",
+	{
+		{"ELEC", devices.ELEC_INTERFACE}
+	}
+}
+
+creators[devices.RSBN] = {
+	"MiG29A::avRSBN_A_323_MiG29A",
+	LockOn_Options.script_path.."Systems/Radio/RSBN.lua",
+	{
+		{"ELEC", devices.ELEC_INTERFACE}
+	}
+}
+
+
+-- Datalink
+
+-- Commutation
+creators[devices.VIWAS] = {
+	"MiG29A::avVIWAS_P591B_MiG29A",
+	LockOn_Options.script_path.."Systems/Radio/VIWAS.lua",
+	{
+		{"ELEC", devices.ELEC_INTERFACE},
+		{"FM_PROXY", devices.FM_PROXY}
+	}
+}
+
+creators[devices.INTERCOM] = {
+	"MiG29A::avSPU_9_MiG29A",
+	LockOn_Options.script_path.."Systems/Radio/Intercom.lua",
+	{
+		{"ELEC", devices.ELEC_INTERFACE},
+		{"R862", devices.VHF_UHF_R862},
+		{"R855UM", devices.VHF_R855UM},
+		{"VIWAS", devices.VIWAS},
+		{"MRP", devices.MRP},
+		{"L006LM", devices.L006LM},
+	}
+}
+
+
+
+-- Gameplay
+creators[devices.MACROS] = {
+	"MiG29A::avAutostartDevice_MiG29A",
+	LockOn_Options.common_script_path.."Macro_handler.lua",
+	{
+		{"ELEC", devices.ELEC_INTERFACE},
+		{"POWER_PLANT", devices.POWER_PLANT_INTERFACE},
+		{"CONTROL", devices.CONTROL_INTERFACE},
+		{"FM_PROXY", devices.FM_PROXY},
+		{"HOTAS", devices.HOTAS},
+		{"BARO_ALT", devices.BAROMETRIC_ALTIMETER},
+	}
+}
+
+creators[devices.CREW_ANIMATION] = {
+	"MiG29A::avCrewAnimation_MiG29A",
+	"",
+	{}
+}
+
+creators[devices.VISOR] = {
+	"MiG29A::avVisor_MiG29A",
+	"",
+	{
+		{"CREW_ANIMATION", devices.CREW_ANIMATION},
+	}
+}
+
+
+-- IFF
+creators[devices.TRANSPONDER] = {
+	"MiG29A::avIFF_Transponder_MiG29A",
+	LockOn_Options.script_path.."Systems/IFF_Transponder.lua",
+	{
+		{"ELEC", devices.ELEC_INTERFACE},
+	}
+}
+
+creators[devices.INTERROGATOR] = {
+	"MiG29A::avIFF_Interrogator_MiG29A",
+	"",
+	{
+		{"ELEC", devices.ELEC_INTERFACE}
+	}
+}
+
+creators[devices.SO69] = {
+	"MiG29A::avTransponder_MiG29A",
+	LockOn_Options.script_path.."Systems/Transponder.lua",
+	{
+		{"ELEC", devices.ELEC_INTERFACE},
+	}
+}
+
+
+creators[devices.ZMS] = {
+	"MiG29A::avZMS_MiG29A",
+	"",
+	{
+		{"ELEC", devices.ELEC_INTERFACE},
+	}
+}
+
+creators[devices.KRU]	= {	
+	"MiG29A::avKRU_MiG29A",
+	"",
+	{
+		{"ELEC", devices.ELEC_INTERFACE},
+		{"MuxManager", devices.MUX},
+		{"NAV", devices.NAV}
+	}
+}
+
+
+
+-- Indicators
+indicators = {}
+
+indicators[#indicators + 1] = {
+	"MiG29A::ccMiG29A_ControlsIndicator",
+	LockOn_Options.script_path.."ControlsIndicator/ControlsIndicator.lua",
+	devices.CONTROL_INTERFACE
+}
+
+indicators[#indicators + 1] = {
+	"MiG29A::ccHUD_MiG29A",
+	LockOn_Options.script_path.."Displays/HUD/indicator/HUD_init.lua",
+	devices.HUD,
+	{
+		{"HUD-CENTER", "HUD-DOWN", "HUD-RIGHT"},
+	}
+}
+writeParameter("HUD_INDICATOR_INDEX", #indicators - 1)
+
+indicators[#indicators + 1] = {
+	"MiG29A::ccHUD_Bake_MiG29A",
+	LockOn_Options.script_path.."Displays/HUD/indicator/BAKE/HUD_init.lua",
+	devices.HUD,
+	{
+		{"HUD-CENTER", "HUD-DOWN", "HUD-RIGHT"},
+	}
+}
+
+indicators[#indicators + 1] = {
+	"MiG29A::ccHDD_MiG29A",
+	LockOn_Options.script_path.."Displays/HDD/indicator/HDD_init.lua",
+	devices.HDD,
+	{
+	}
+}
+writeParameter("HDD_INDICATOR_INDEX", #indicators - 1)
+
+indicators[#indicators + 1] = {
+	"MiG29A::ccHDD_Bake_MiG29A",
+	LockOn_Options.script_path.."Displays/HDD/indicator/BAKE/HDD_init.lua",
+	devices.HDD,
+	{
+		{"HDD-CENTER", "HDD-DOWN", "HDD-RIGHT"},
+	}
+}
+
+indicators[#indicators + 1] = {
+	"MiG29A::ccEkran_MiG29A",
+	LockOn_Options.script_path.."EKRAN/Indicator/Ekran_init.lua",
+	devices.EKRAN,
+	{
+		{"SCR-CENTER", "SCR-DOWN", "SCR-RIGHT"},
+		{sx_l = 0.0}
+	}
+}
+
+indicators[#indicators + 1] = {
+	"MiG29A::ccHMD_MiG29A",
+	LockOn_Options.script_path.."Displays/HMD/indicator/HMD_init.lua",
+	devices.HMS,
+}
+writeParameter("HMD_INDICATOR_INDEX", #indicators - 1)
+
+indicators[#indicators + 1] = {
+	"MiG29A::ccHMD_Bake_MiG29A",
+	LockOn_Options.script_path.."Displays/HMD/indicator/BAKE/HMD_Bake_init.lua",
+	devices.HMS,
+}
+
+indicators[#indicators + 1] = {
+	"MiG29A::ccQOLS_CAM_MiG29A",
+	LockOn_Options.script_path.."Cameras/QOLS_CAM_init.lua",
+	devices.QOLS,
+	{
+		{"HUD-CENTER", "HUD-DOWN", "HUD-RIGHT"},
+		{sx_l = -0.0025},
+		1
+	}
+}
+writeParameter("QOLS_CAM_INDICATOR_INDEX", #indicators - 1)
+
+indicators[#indicators + 1] = {
+	"MiG29A::ccARK_MiG29A",
+	LockOn_Options.script_path.."ARK/ARK_init.lua",
+	devices.ARK,
+	{
+		{"ARK-PANEL-CENTER", "ARK-PANEL-BOTTOM", "ARK-PANEL-RIGHT"},
+		{sx_l = -0.0003, ry_l = 1.0}
+	}
+}
+
+kneeboard_implementation 		= "MiG29A::ccKneeboardExtension_MiG29A"
+disable_kneeboard_render_target = false
+---------------------------------------------
+dofile(LockOn_Options.common_script_path.."KNEEBOARD/declare_kneeboard_device.lua")
+
+creators[devices.KNEEBOARD] = {
+	"MiG29A::avKneeboard_MiG29A",
+	LockOn_Options.script_path.."MiGTablet/MapDevice.lua",
+	{
+		{"L006LM", devices.L006LM},
+		{"NAV", devices.NAV},
+		{"R862", devices.VHF_UHF_R862},
+		{"KRU", devices.KRU}
+	}
+}
+---------------------------------------------
+dofile(LockOn_Options.common_script_path.."PADLOCK/PADLOCK_declare.lua")
+---------------------------------------------
+
+
+
+
+-- MIGTABLET_RUNTIME
+creators[devices.TABLET] = {"avLuaDevice", LockOn_Options.script_path.."MiGTablet/device.lua"}
+indicators[#indicators + 1] = {"ccIndicator", LockOn_Options.script_path.."MiGTablet/indicator_init.lua",
+    devices.TABLET, {{"MIGTAB-CENTER", "MIGTAB-DOWN", "MIGTAB-RIGHT"}}}
+
+-- MIGTABLET CONSOLIDATED DEVICES
+-- Tablet reads original L006LM cache; no competing receiver.
+creators[devices.TABLET_WEAPONS] = {"avSimpleWeaponSystem", LockOn_Options.script_path.."MiGTablet/weapon_backend.lua"}
+
+
+-- Reuse the aircraft-owned indicator; no duplicate GUI update target.
+for _,v in ipairs(indicators) do if v[3]==devices.KNEEBOARD then v[2]=LockOn_Options.script_path.."MiGTablet/MapIndicator.lua" end end
+
+-- Native supply for the generic RWR; original MiG electric interface retained.
+-- Original aircraft power remains authoritative.
+
+-- MIG29_STANDALONE_RWR: retain all native indicator classes, indices and connectors.
+mount_vfs_texture_path(LockOn_Options.script_path..'../Textures/MiG29Rwr')
+creators[devices.L006LM][2]=LockOn_Options.script_path..'MiG29Rwr/LegacyRwrDisabled.lua'
+creators[devices.MODERN_RWR_POWER]={'avSimpleElectricSystem',LockOn_Options.script_path..'MiG29Rwr/RwrSupply.lua'}
+creators[devices.MODERN_RWR_RECEIVER]={'avSimpleRWR',LockOn_Options.script_path..'MiG29Rwr/receiver.lua'}
+creators[devices.MODERN_RWR_CONTROL]={'avLuaDevice',LockOn_Options.script_path..'MiG29Rwr/RwrHddDevice.lua'}
+
+-- Optional MiGTablet fixed-pose sensor test. Stock mirrors remain separate.
+indicators[#indicators + 1] = {
+    "ccGunCamera", LockOn_Options.script_path.."MiGTablet/FixedCameraSource.lua", {{}}
+}

@@ -1,0 +1,412 @@
+dofile(LockOn_Options.script_path.."clickable_defs.lua")
+dofile(LockOn_Options.script_path.."command_defs.lua")
+dofile(LockOn_Options.script_path.."devices.lua")
+dofile(LockOn_Options.script_path.."sounds.lua")
+
+local gettext = require("i_18n")
+_ = gettext.translate
+
+elements = {}
+
+-- HUD
+elements["pnt_247"]	= default_rheostat(_("29Fulcrum:Clk:HUD Brightness Control Knob"),					devices.HUD, hud_commands.BRT_KNOB,		536)
+elements["pnt_248"]	= default_3_position_tumb(_("29Fulcrum:Clk:HUD Selector Knob, DAY/NIGHT/RETICLE"),	devices.HUD, hud_commands.MODE_KNOB,	535, NOT_CYCLED, IS_INVERSED, 1, nil, 7)
+elements["pnt_248"].sound = {{SOUND_SW03}}
+elements["pnt_249"]	= default_button(_("29Fulcrum:Clk:Test Button - Push to test"),						devices.HUD, hud_commands.TEST,			534)
+elements["pnt_278"]	= default_2_position_tumb(_("29Fulcrum:Clk:Filter Operating Handle, Erect/Remove"),	devices.HUD, hud_commands.FILTER,		50, nil, nil, anim_speed_default / 5.0)
+elements["pnt_278"].turn_box = {180,0,0}
+elements["pnt_278"].sound = {{SOUND_SW27_PULL, SOUND_SW27_PUSH}}
+
+-- HDD
+elements["pnt_124"]	= default_rheostat(_("29Fulcrum:Clk:CRT Brightness Control Knob"),							devices.HDD, hdd_commands.BRT_KNOB,		530)
+elements["pnt_869"]	= default_2_position_small_tumb(_("29Fulcrum:Clk:HDD SOURCE Switch, TACTICAL/DUBLICATION"),		devices.HDD, hdd_commands.SOURCE_KNOB,	869)
+--elements["pnt_126"]	= default_2_position_small_tumb(_("29Fulcrum:Clk:HDD MODE Switch, MARK/TRACE"),				devices.HDD, hdd_commands.MODE_KNOB,	126)
+
+--PSR - 31 (special mode control)
+elements["pnt_174"]	= default_rheostat					(_("29Fulcrum:Clk:SPAN Knob"),													devices.INPUT_PANEL, ip_commands.WCP_Base_Knob,				520)
+elements["pnt_176"]	= multiposition_switch				(_("29Fulcrum:Clk:WCS Modes Selector Knob, TOSS/NAV/RADAR/IR/CC/HELM/OPT/BS"),	devices.INPUT_PANEL, ip_commands.WCP_Mode_Knob,				523, 8, 0.1, 0)
+elements["pnt_179"]	= default_3_position_small_tumb		(_("29Fulcrum:Clk:Zone Switch, LEFT/CENTER/RIGHT"),								devices.INPUT_PANEL, ip_commands.WCP_Zone_Sw,				525)
+elements["pnt_179"].turn_box = {0,90,0}
+elements["pnt_175"]	= default_rheostat					(_("29Fulcrum:Clk:IR GAIN/HELM BRIGHT Control Knob"),							devices.INPUT_PANEL, ip_commands.WCP_TP_Gain_Knob,			524)
+elements["pnt_180"]	= default_2_position_tumb			(_("29Fulcrum:Clk:MASTER ARM Switch, ARM/SAVE"),								devices.INPUT_PANEL, ip_commands.WCP_MasterARM_Sw,			526)
+elements["pnt_180"].sound = {{SOUND_SW01}}
+elements["pnt_177"]	= default_2_position_small_tumb			(_("29Fulcrum:Clk:Burst Mode Switch, ALL / SINGLE/0.5 ALL"),					devices.WP, weapons_commands.Burst_Mode_Knob,				521)
+elements["pnt_178"]	= default_2_position_small_tumb			(_("29Fulcrum:Clk:Preparation Switch, MANUAL/AUTO"),							devices.INPUT_PANEL, ip_commands.WCP_Preparation_Sw,		527)
+--PU - S31
+elements["pnt_204"]	= default_2_position_tumb			(_("29Fulcrum:Clk:AIR/GROUND Switch, AIR/GROUND"),								devices.INPUT_PANEL, ip_commands.AirGround_Sw,				286)
+elements["pnt_204"].turn_box = {0,180,0}
+elements["pnt_208"]	= default_2_position_small_tumb			(_("29Fulcrum:Clk:GUID Switch, ON/OFF"),										devices.INPUT_PANEL, ip_commands.Guidance_Sw,				289)
+elements["pnt_205"]	= default_2_position_tumb			(_("29Fulcrum:Clk:COOP Switch, DRAG/N DRAG"),									devices.INPUT_PANEL, ip_commands.InteractionAndBrake_Sw,	287)
+
+-- RH
+elements["pnt_266"]	= default_1_position_tumb(_("29Fulcrum:Clk:CABIN TEMP Switch, AUTO"),				devices.AIR_INTERFACE, air_commands.CabinTemp_AUTO,	555, 0.15)
+elements["pnt_264"]	= default_1_position_tumb(_("29Fulcrum:Clk:CABIN TEMP Switch, HOT"),				devices.AIR_INTERFACE, air_commands.CabinTemp_HOT,	555, 0.45)
+elements["pnt_265"]	= default_1_position_tumb(_("29Fulcrum:Clk:CABIN TEMP Switch, COLD"),				devices.AIR_INTERFACE, air_commands.CabinTemp_COLD,	555, 0.75)
+elements["pnt_281"]	= default_1_position_tumb(_("29Fulcrum:Clk:CABIN TEMP Switch, Center position"),	devices.AIR_INTERFACE, air_commands.CabinTemp_OFF,	555, 0.00)
+
+elements["pnt_026"]	= default_2_position_tumb(_("29Fulcrum:Clk:Air Lever, OPEN/PILOT"),			devices.AIR_INTERFACE, air_commands.AirLever,	254, {-2,2}, {{-1,1}, {-1,1}}, 12)
+elements["pnt_026"].sound = {{SOUND_SW16_PUSH, SOUND_SW16_PULL}}
+elements["pnt_252"]	= default_2_position_tumb(_("29Fulcrum:Clk:Cabin Air Lever, OPEN/CLOSED"),	devices.AIR_INTERFACE, air_commands.CabinAirLever,	246, {-2,2}, {{-1,1}, {-1,1}}, 12)
+elements["pnt_252"].sound = {{SOUND_SW16_PUSH, SOUND_SW16_PULL}}
+
+elements["pnt_864"]	= default_button(_("29Fulcrum:Clk:Canopy Emergency Jettison Handle - Pull to jettison"),	devices.CPT_MECH, cpt_mech_commands.CanopyEmerjencyJettisonHandle,	76, 1, {0,1}, 2)
+
+
+-- LH
+elements["Canopy_ON-OFF_handler"]	= default_3_position_tumb(_("29Fulcrum:Clk:Canopy Control Handle, OPEN/TAXI/CLOSE"),	devices.AIR_INTERFACE, air_commands.CanopyHandle, 810, NOT_CYCLED, NOT_INVERSED, -0.5, {{0,1},{0,1}}, anim_speed_default / 8.0)
+elements["Canopy_ON-OFF_handler"].sound = {{SOUND_NOSOUND}}
+elements["Canopy_ON-OFF_handler"].turn_box = {0,90,0}
+elements["pnt_238"]					= default_2_position_tumb(_("29Fulcrum:Clk:Cabin Emergency Decompression Lever, PRESSURE/DECOMPRESSION"),	devices.AIR_INTERFACE, air_commands.CabinEmergDecompress,	247, nil, nil, 5)
+elements["pnt_238"].turn_box = {0,90,0}
+elements["pnt_238"].sound = {{SOUND_SW28_OFF,SOUND_SW28_ON}}
+elements["pnt_853"]					= default_2_position_tumb(_("29Fulcrum:Clk:Suit Vent Control Knob, OPEN/CLOSE"),		devices.AIR_INTERFACE, air_commands.SuitVent_OnOff,		108, {-0.67,0.67}, {{0,0.67}, {0,0.67}}, 5)
+elements["pnt_853"].turn_box = {0,90,0}
+elements["pnt_853"].sound = {{SOUND_SW28_OFF,SOUND_SW28_ON}}
+elements["pnt_237"]					= default_axis_limited(_("29Fulcrum:Clk:Suit Vent Control Knob, COLD/HOT"),				devices.AIR_INTERFACE, air_commands.SuitVent_HotCold,	109, 0.2, NOT_UPDATABLE, NOT_RELATIVE, {0,0.6})
+elements["pnt_237"].turn_box = {180,0,0}
+
+elements["pnt_181"]					= default_button(_("29Fulcrum:Clk:Emergency Missile Jettison Button - Push to jettison"),					devices.WP, weapons_commands.MSLs_EmrgLaunch,				95)
+elements["pnt_181"].sound			= {{SOUND_SW10_OFF, SOUND_SW10_ON}}
+elements["pnt_206"]					= default_2_position_tumb(_("29Fulcrum:Clk:Bombs Jettison Switch, ARMED/NOT ARMED"),						devices.WP, weapons_commands.BOMB_EmrgJettison_ARM,			290)
+elements["pnt_210"]					= default_button(_("29Fulcrum:Clk:Bombs and NURS Emergency Jettison Button - Push to jettison"),			devices.WP, weapons_commands.Payloads_EmrgJettison,			292)
+elements["pnt_209"]					= default_2_position_cover(_("29Fulcrum:Clk:Bombs and NURS Emergency Jettison Button Cover, OPEN/CLOSE"),	devices.WP, weapons_commands.Payloads_EmrgJettison_Cover,	291)
+elements["pnt_282"]					= default_2_position_tumb(_("29Fulcrum:Clk:External Stores Switch, INBD/OUTBD"),							devices.WP,	weapons_commands.Payloads_InnersFirst,			29)
+elements["pnt_282"].turn_box = {0,90,0}
+
+-- Oxygen Control
+elements["pnt_852"]	= default_2_position_tumb(_("29Fulcrum:Clk:Oxygen Flow Valve"),									devices.AIR_INTERFACE, air_commands.O2SupplyValve,	106, nil, nil, 5)
+elements["pnt_852"].sound = {{SOUND_SW29_OFF,SOUND_SW29_ON}}
+elements["pnt_231"]	= default_2_position_tumb(_("29Fulcrum:Clk:Oxygen MIX-100% Switch, MIX/100%"),					devices.AIR_INTERFACE, air_commands.O2MixSwitch,	115, nil, nil, 12)
+elements["pnt_231"].turn_box = {90,0,0}
+elements["pnt_231"].sound	= {{SOUND_SW14_OPEN, SOUND_SW14_CLOSE}}
+elements["pnt_234"]	= default_2_position_tumb(_("29Fulcrum:Clk:Oxygen Emergency ON-OFF Switch, ON/OFF"),			devices.AIR_INTERFACE, air_commands.O2EmergSwitch,	117, nil, nil, 12)
+elements["pnt_234"].turn_box = {90,0,0}
+elements["pnt_234"].sound	= {{SOUND_SW14_OPEN, SOUND_SW14_CLOSE}}
+elements["pnt_236"]	= default_2_position_tumb(_("29Fulcrum:Clk:HELM VENT ON-OFF Switch, ON/OFF"),					devices.AIR_INTERFACE, air_commands.O2HemletSwitch,	119, nil, nil, 12)
+elements["pnt_236"].turn_box = {90,0,0}
+elements["pnt_236"].sound	= {{SOUND_SW14_OPEN, SOUND_SW14_CLOSE}}
+
+--CTR
+elements["pnt_159"]	= default_axis_limited(_("29Fulcrum:Clk:Cabin Temperature Control Knob"),						devices.AIR_INTERFACE, air_commands.CabinTemp_ControlKnob, 114, -0.05, NOT_UPDATABLE, NOT_RELATIVE, {0,0.5})
+elements["pnt_159"].turn_box = {180,0,0}
+
+elements["pnt_158"]	= default_2_position_tumb(_("29Fulcrum:Clk:Pitot Selector Lever, MAIN/STBY"),					devices.SNSR_SYS_INTERFACE, sensors_commands.PitotSelectorLever, 131, nil, nil, anim_speed_default / 4.0)
+elements["pnt_158"].turn_box = {0,90,0}
+elements["pnt_158"].sound = {{SOUND_SW28_OFF,SOUND_SW28_ON}}
+
+elements["pnt_093"]	= default_2_position_tumb(_("29Fulcrum:Clk:Pitot Heat Switch, ON/OFF"),							devices.SNSR_SYS_INTERFACE, sensors_commands.PitotHeatSw, 558)
+
+
+elements["pnt_141"]			= default_button(_("29Fulcrum:Clk:FLAREs Emergency Jettison Button - Push to jettison"),	devices.WP,	weapons_commands.FLAREs_EmrgJettison,	143)
+elements["pnt_141"].sound	= {{SOUND_SW10_OFF, SOUND_SW10_ON}}
+elements["pnt_142"]			= default_3_position_tumb(_("29Fulcrum:Clk:FLAREs Program Switch, GROUND/FHS/RHS"),		devices.WP,	weapons_commands.FLAREs_SetMode,		140)
+
+elements["pnt_871"]	= default_button(_("29Fulcrum:Clk:Ejection Handle - Press to eject (3 times)"),		devices.CPT_MECH, cpt_mech_commands.SeatEjectionHandleRight,		68)
+elements["pnt_871"].updatable = true
+elements["pnt_872"]	= default_button(_("29Fulcrum:Clk:Ejection Handle - Press to eject (3 times)"),		devices.CPT_MECH, cpt_mech_commands.SeatEjectionHandleLeft,		68)
+elements["pnt_872"].updatable = true
+elements["pnt_867"]	= default_2_position_tumb(_("29Fulcrum:Clk:Ejection Handle - ARM/SAFE"),			devices.CPT_MECH, cpt_mech_commands.SeatEjectionArmSafe,	67, nil, nil, anim_speed_default / 5.0)
+
+-- ExternalLightSystem
+elements["pnt_182"]	= default_3_position_tumb(_("29Fulcrum:Clk:LAND LIGHT / TAXI Switch, LAND LIGHT/TAXI/OFF"),	devices.EXTLIGHTS_SYSTEM,	extlights_commands.LdgTaxiLights,	178)
+elements["pnt_260"]	= default_1_position_tumb(_("29Fulcrum:Clk:NAV LTS Switch, FLASH"),							devices.EXTLIGHTS_SYSTEM,	extlights_commands.NavLightsVert,	574,  1, {0,1})
+elements["pnt_261"]	= default_1_position_tumb(_("29Fulcrum:Clk:NAV LTS Switch, OFF"),							devices.EXTLIGHTS_SYSTEM,	extlights_commands.NavLightsVert,	574, -1, {-1,0})
+elements["pnt_262"]	= default_1_position_tumb(_("29Fulcrum:Clk:NAV LTS Switch, 100%"),							devices.EXTLIGHTS_SYSTEM,	extlights_commands.NavLightsHor,	548, -1, {-1,0})
+elements["pnt_263"]	= default_1_position_tumb(_("29Fulcrum:Clk:NAV LTS Switch, 10%"),							devices.EXTLIGHTS_SYSTEM,	extlights_commands.NavLightsHor,	548,  1, {0,1})
+
+-- InternalLightSystem
+elements["pnt_250"]	= default_button(_("29Fulcrum:Clk:Lamp Test Button - Press To Test Lamps"),		devices.INTLIGHTS_SYSTEM,	intlights_commands.LampTest,		546)
+--elements["pnt_168"]	= default_button(_("29Fulcrum:Clk:Master Caution - Press to extinguish"),		devices.INTLIGHTS_SYSTEM,	intlights_commands.MasterCaution,	97)
+elements["pnt_168"]	= default_button_axis(_("29Fulcrum:Clk:Master Caution, (LMB) Press to extinguish /(MW) Rotate For Brightness Adjustment"),	devices.INTLIGHTS_SYSTEM, intlights_commands.MasterCaution, intlights_commands.MasterCautionRotate, 97, 453)
+elements["pnt_168"].sound = {{SOUND_SW13_OFF, SOUND_SW13_ON}}
+elements["pnt_251"]	= default_rheostat(_("29Fulcrum:Clk:FLOODLIGHT Control Knob"),					devices.INTLIGHTS_SYSTEM,	intlights_commands.Floodlight,		549)
+elements["pnt_090"]	= default_rheostat(_("29Fulcrum:Clk:LTS ILLUM BRIGHT Control Knob"),			devices.INTLIGHTS_SYSTEM,	intlights_commands.LightsIllum,		545)
+elements["pnt_086"]	= default_rheostat(_("29Fulcrum:Clk:MAP ILLUM Control Knob"),					devices.INTLIGHTS_SYSTEM,	intlights_commands.Map,				541)
+elements["pnt_089"]	= multiposition_switch_limited(_("29Fulcrum:Clk:INSTRUMENT Control Knob"),		devices.INTLIGHTS_SYSTEM,	intlights_commands.Instrument,		543, 10, 0.1, 0.0)
+elements["pnt_089"].sound = {{SOUND_SW03}}
+elements["pnt_088"]	= multiposition_switch_limited(_("29Fulcrum:Clk:CONSOLE Control Knob"),			devices.INTLIGHTS_SYSTEM,	intlights_commands.Console,			542, 10, 0.1, 0.0)
+elements["pnt_088"].sound = {{SOUND_SW03}}
+elements["pnt_087"]	= default_button_axis(_("29Fulcrum:Clk:PANEL Control Knob, (LMB) Pull For Automatic Control /(MW) Rotate For Manual Control"),	devices.INTLIGHTS_SYSTEM, intlights_commands.PanelPull, intlights_commands.PanelRotate, 110, 540)
+elements["pnt_087"].sound = {{SOUND_SW22_PULL, SOUND_SW22_PUSH}}
+
+-- Ekran
+elements["pnt_129"]	= default_button(_("29Fulcrum:Clk:AEKRAN CALL Button"),	devices.EKRAN,	ekran_commands.Call,	184)
+
+-- Instruments
+
+-- Radar Altimeter
+elements["pnt_137"]	= default_axis_limited(_("29Fulcrum:Clk:RAD ALT Minimum Height Set Knob"),	devices.RADALT, radalt_commands.SetDangerousAltitude,	137, 0.1, NOT_UPDATABLE, IS_RELATIVE, {0,1}, NOT_CYCLED)
+elements["pnt_138"]	= default_button(_("29Fulcrum:Clk:RAD ALT Test Button - Push to test"),		devices.RADALT, radalt_commands.TestPushbutton,			138)
+
+-- Clock
+elements["pnt_147"]	= {
+	class					= {class_type.BTN, class_type.BTN, class_type.LEV},
+	hint					= _("29Fulcrum:Clk:Mech Clock Left Winding and Setting Knob"),
+	device					= devices.CLOCK,
+	action					= {clock_commands.left_lev_down, clock_commands.left_lev_up, clock_commands.left_lev_rotate},
+	stop_action				= {clock_commands.left_lev_down, clock_commands.left_lev_up, 0},
+	is_repeatable			= {},
+	arg						= {278, 278, 277},
+	arg_value				= {1.0, -1.0, 1.0},
+	arg_lim					= {{0, 1}, {-1, 0}, {0, 1}},
+	relative				= {false,false,true},
+	gain					= {1.0, 1.0, 0.05},
+	use_release_message		= {true, true, false},
+	use_OBB					= true,
+	sound					= {{SOUND_SW24_OFF,SOUND_SW24_ON},{SOUND_SW24_PULL,SOUND_SW24_OFF}, {SOUND_SW24_TURN}},
+	side					= {{BOX_SIDE_Y_bottom},{BOX_SIDE_Y_top},{BOX_SIDE_X_top, BOX_SIDE_X_bottom, BOX_SIDE_Z_top, BOX_SIDE_Z_bottom}},
+}
+
+elements["pnt_146"]	= {
+	class					= {class_type.BTN, class_type.LEV},
+	hint					= _("29Fulcrum:Clk:Mech Clock Right Setting Knob"),
+	device					= devices.CLOCK,
+	action					= {clock_commands.right_lev_down, clock_commands.right_lev_rotate},
+	stop_action				= {clock_commands.right_lev_down, 0},
+	is_repeatable			= {},
+	arg						= {280, 279},
+	arg_value				= {1.0, 0.05},
+	arg_lim					= {{0, 1}, {-0.15, 0.15}},
+	gain					= {1.0, 1.2},
+	use_release_message		= {true, false},
+	use_OBB					= true,
+	sound					= {{SOUND_SW25_OFF,SOUND_SW25_ON},{SOUND_SW25_TURN}},
+	side					= {{BOX_SIDE_Y_bottom},{BOX_SIDE_X_top, BOX_SIDE_X_bottom, BOX_SIDE_Z_top, BOX_SIDE_Z_bottom}},
+}
+
+-- Barometric Altimeter
+elements["pnt_157"]	= default_axis(_("29Fulcrum:Clk:Barometric Setting Knob"),				devices.BAROMETRIC_ALTIMETER,	baroalt_commands.PressureSet,			272,	1,	0.02)
+-- Combined AOA / G Meter
+elements["pnt_169"]	= default_button(_("29Fulcrum:Clk:Reset Button For G-Ingex Tab - Push to reset"),	devices.AOA_G_METER,			aoagmeter_commands.ResetButton,			528)
+-- Attitude Director Indicator
+elements["pnt_148"]	= default_rheostat(_("29Fulcrum:Clk:ADI Aircraft Symbol Setting Knob"),		devices.ADI,					adi_commands.AircraftSymbolSettingKnob,	264)
+elements["pnt_279"]	= default_button(_("29Fulcrum:Clk:ADI Gyro Cage Button - Push to cage"),	devices.ADI,					adi_commands.GyroCageButton,			265)
+-- Horizontal Situation Indicator
+elements["pnt_154"]	= default_axis(_("29Fulcrum:Clk:HSI Course Selector Knob"),				devices.HSI,					hsi_commands.CourseSetKnob,				270,	1,	0.01,	NOT_UPDATABLE, NOT_RELATIVE, IS_CYCLED)
+elements["pnt_269"]	= default_button(_("29Fulcrum:Clk:HSI Test Button - Push to test"),		devices.HSI,					hsi_commands.TestButton,				269)
+-- Vertical Velocity Indicator
+elements["pnt_143"]	= default_rheostat(_("29Fulcrum:Clk:VVI Adjustment Knob"),				devices.VVI_TURN_SLIP,			vvi_commands.SetKnob,					268)
+-- Fuel Indicator
+elements["pnt_130"]	= default_2_position_tumb(_("29Fulcrum:Clk:T/P Switch, T/P"),							devices.FUEL_INDICATOR,			fuelind_commands.TPswitch,				440)
+elements["pnt_130"].sound = {{SOUND_SW26}}
+elements["pnt_130"].turn_box = {0,90,0}
+elements["pnt_865"]	= default_2_position_tumb(_("29Fulcrum:Clk:Distance Computer Mode Switch, TEK/OPT"),	devices.FUEL_INDICATOR,			fuelind_commands.TEK_OPTswitch,			446)
+elements["pnt_865"].sound = {{SOUND_SW26}}
+
+
+-- Power Lever
+--elements["pnt_842"]	= default_button(_("29Fulcrum:Clk:LOCK ON Button"),	devices.ELEC_INTERFACE, electric_commands.Capture,	842)
+
+-- Electrical Power Panel
+elements["pnt_079"]	= default_2_position_tumb(_("29Fulcrum:Clk:BAT/GROUND Supply Switch, ON/OFF"),	devices.ELEC_INTERFACE, electric_commands.Bat_Ground_SupplyKnob,	510)
+elements["pnt_080"]	= default_2_position_tumb(_("29Fulcrum:Clk:DC Generator Switch, ON/OFF"),		devices.ELEC_INTERFACE, electric_commands.DC_GenKnob,				511)
+elements["pnt_081"]	= default_2_position_tumb(_("29Fulcrum:Clk:AC Generator Switch, ON/OFF"),		devices.ELEC_INTERFACE, electric_commands.AC_GenKnob,				512)
+elements["pnt_082"]	= default_2_position_tumb(_("29Fulcrum:Clk:DC/AC Converter Switch, ON/OFF"),	devices.ELEC_INTERFACE, electric_commands.PTO_Knob,					513)
+elements["pnt_083"]	= default_2_position_tumb(_("29Fulcrum:Clk:Engine System Switch, ON/OFF"),		devices.ELEC_INTERFACE, electric_commands.EngSysKnob,				514)
+elements["pnt_084"]	= default_2_position_tumb(_("29Fulcrum:Clk:Fuel Pump Switch, ON/OFF"),			devices.ELEC_INTERFACE, electric_commands.FuelPumpKnob,				515)
+elements["pnt_085"]	= default_2_position_tumb(_("29Fulcrum:Clk:Anti Surge Switch, ON/OFF"),			devices.ELEC_INTERFACE, electric_commands.AntiSurgeKnob,			516)
+
+elements["pnt_517"]	= default_button(_("29Fulcrum:Clk:All Electric Power Switches ON - Press to turn ON"),		devices.ELEC_INTERFACE,	electric_commands.ElectricSwitchesOn,			517, nil, nil, anim_speed_default)
+elements["pnt_517"].sound = {{SOUND_SW23_ON, SOUND_SW23_OFF}}
+
+--System Power Panel
+elements["pnt_056"]	= default_2_position_small_tumb(_("29Fulcrum:Clk:Radio Supply Switch, ON/OFF"),				devices.ELEC_INTERFACE, electric_commands.RadioKnob,		504)
+elements["pnt_055"]	= default_2_position_small_tumb(_("29Fulcrum:Clk:Aircraft Systems Supply Switch, ON/OFF"),	devices.ELEC_INTERFACE, electric_commands.ACFT_SysKnob,		503)
+elements["pnt_054"]	= default_2_position_small_tumb(_("29Fulcrum:Clk:GYRO Main Supply Switch, ON/OFF"),			devices.ELEC_INTERFACE, electric_commands.GyroMainKnob,		502)
+elements["pnt_052"]	= default_2_position_small_tumb(_("29Fulcrum:Clk:GYRO Stby Supply Switch, ON/OFF"),			devices.ELEC_INTERFACE, electric_commands.GyroStbyKnob,		501)
+elements["pnt_053"]	= default_2_position_small_tumb(_("29Fulcrum:Clk:Navigation Supply Switch, ON/OFF"),		devices.ELEC_INTERFACE, electric_commands.NavigationKnob,	500)
+elements["pnt_061"]	= default_2_position_small_tumb(_("29Fulcrum:Clk:AFCS Supply Switch, ON/OFF"),				devices.ELEC_INTERFACE, electric_commands.AFCS_Knob,		509) --Automatic Flight Control System
+elements["pnt_060"]	= default_2_position_small_tumb(_("29Fulcrum:Clk:TRANSPONDER Supply Switch, ON/OFF"),		devices.ELEC_INTERFACE, electric_commands.TransponderKnob,	508)
+elements["pnt_059"]	= default_2_position_small_tumb(_("29Fulcrum:Clk:RECORD Supply Switch, ON/OFF"),			devices.ELEC_INTERFACE, electric_commands.RecorderKnob,		507)
+elements["pnt_058"]	= default_2_position_small_tumb(_("29Fulcrum:Clk:Weapon Supply Switch, ON/OFF"),			devices.ELEC_INTERFACE, electric_commands.WeaponKnob,		506)
+elements["pnt_057"]	= default_2_position_small_tumb(_("29Fulcrum:Clk:ACS Supply Switch, ON/OFF"),				devices.ELEC_INTERFACE, electric_commands.ACS_Knob,			505) --Armament Control System
+
+elements["pnt_518"]	= default_button(_("29Fulcrum:Clk:All System Power Switches ON - Press to turn ON"),						devices.ELEC_INTERFACE,	electric_commands.SystemSwitchesOn,		518, nil, nil, anim_speed_default)
+elements["pnt_518"].sound = {{SOUND_SW23_ON, SOUND_SW23_OFF}}
+
+
+-- SPO-15
+elements["pnt_128"]	= springloaded_3_pos_tumb(_("29Fulcrum:Clk:SPO-15 BIT Switch, LMB - MANUAL/RMB - AUTO"),	devices.MODERN_RWR_CONTROL, ase_commands.L006LM_4_Test_manual, ase_commands.L006LM_4_Test_auto, 185)
+elements["pnt_128"].sound = {{SOUND_SW26}, {SOUND_SW26}}
+elements["pnt_128"].turn_box = {0,90,0}
+elements["pnt_127"]	= default_rheostat(_("29Fulcrum:Clk:SPO-15 Lamp Brightness Knob"),							devices.MODERN_RWR_CONTROL, ase_commands.L006LM_4_Night,					186)
+elements["pnt_023"]	= default_2_position_small_tumb(_("29Fulcrum:Clk:SPO-15 Power Switch, ON/OFF"),				devices.MODERN_RWR_CONTROL,	ase_commands.L006LM_6_Power,					189)
+elements["pnt_022"]	= default_2_position_small_tumb(_("29Fulcrum:Clk:SPO-15 Allow Search Switch, ON/OFF"),		devices.MODERN_RWR_CONTROL,	ase_commands.L006LM_6_Search,					188)
+elements["pnt_021"]	= default_rheostat(_("29Fulcrum:Clk:SPO-15 Warning Tone Volume Knob"),						devices.MODERN_RWR_CONTROL,	ase_commands.L006LM_6_Volume,					187)
+
+-- Radio Comm
+elements["pnt_033"]	= default_2_position_tumb(_("29Fulcrum:Clk:VHF/UHF Modulation Switch, AM/FM"),				devices.VHF_UHF_R862, radio_commands.CMD_R_862_AM_FM,			132)
+elements["pnt_223"]	= default_2_position_small_tumb(_("29Fulcrum:Clk:VHF/UHF Guard Receiver Select Switch, ON/OFF"),	devices.VHF_UHF_R862, radio_commands.CMD_R_862_EMERG_RCV,		248)
+elements["pnt_224"]	= default_2_position_small_tumb(_("29Fulcrum:Clk:VHF/UHF ADF Switch, ON/OFF"),					devices.VHF_UHF_R862, radio_commands.CMD_R_862_ARC,				249)
+elements["pnt_225"]	= default_2_position_small_tumb(_("29Fulcrum:Clk:VHF/UHF Squelch Switch, ON/OFF"),				devices.VHF_UHF_R862, radio_commands.CMD_R_862_SQUELCH,			250)
+elements["pnt_225"].turn_box = {0,180,0}
+elements["pnt_226"]	= default_axis_limited(_("29Fulcrum:Clk:VHF/UHF Volume Control Knob"),						devices.VHF_UHF_R862, radio_commands.CMD_R_862_VOLUME,			251, 0.05, NOT_UPDATABLE, NOT_RELATIVE, {0,1}, NOT_CYCLED)
+elements["pnt_280"]	= multiposition_switch_limited(_("29Fulcrum:Clk:VHF/UHF Channel Selector Knob"),			devices.VHF_UHF_R862, radio_commands.CMD_R_862_CHANNEL_SEL,		252, 20, 0.05, 0.0, anim_speed_default / 30.0)
+elements["pnt_280"].turn_box = {90,0,0}
+
+-- VIWAS
+elements["pnt_029"]	= default_button(_("29Fulcrum:Clk:Repeat Voice Warn Button - Push to repeat the last warning"),	devices.VIWAS, viwas_commands.Repeat,	141)
+elements["pnt_028"]	= default_button(_("29Fulcrum:Clk:Check Voice Warn Button - Push to initiate a self-test"),		devices.VIWAS, viwas_commands.Check,	142)
+
+-- SPU
+elements["pnt_203"]	= default_rheostat(_("29Fulcrum:Clk:IR Volume Control Knob"),								devices.INTERCOM, intercom_commands.LockVolume,	98)
+
+-- ARK
+elements["pnt_034"]	= multiposition_switch_limited(_("29Fulcrum:Clk:ADF Channel Select Knob, 1/2/3/4/P"),		devices.ARK, ark_commands.ChannelSelector,		144, 5, 0.1, 0.1, anim_speed_default)
+elements["pnt_034"].sound = {{SOUND_SW03}}
+elements["pnt_035"]	= default_2_position_tumb(_("29Fulcrum:Clk:ADF Voice/CW Switch, VOICE/CW"),					devices.ARK, ark_commands.SignalSw,				145)
+elements["pnt_035"].sound = {{SOUND_SW26}}
+elements["pnt_036"]	= default_2_position_tumb(_("29Fulcrum:Clk:ADF Compass/Antenna Select Switch, COMP/ANT"),	devices.ARK, ark_commands.ModeSw,				146)
+elements["pnt_036"].sound = {{SOUND_SW26}}
+elements["pnt_037"]	= default_axis_limited(_("29Fulcrum:Clk:ADF Volume Control Knob"),							devices.ARK, ark_commands.VolumeKnob,			147, 0.05, NOT_UPDATABLE, NOT_RELATIVE, {0,1}, NOT_CYCLED)
+elements["pnt_038"]	= default_button(_("29Fulcrum:Clk:ADF Loop Pushbutton"),									devices.ARK, ark_commands.LoopBtn,				179)
+elements["pnt_139"]	= default_2_position_tumb(_("29Fulcrum:Clk:ADF Inner/Outer Switch, INNER/OUTER"),			devices.ARK, ark_commands.BeaconSw,				139)
+elements["pnt_139"].turn_box = {0,90,0}
+
+-- Navigation
+elements["pnt_066"]	= default_2_position_small_tumb(_("29Fulcrum:Clk:PREPARE/OPERATE Switch, OPER/PREPARE"),		devices.ELEC_INTERFACE, electric_commands.GyroModeKnob,	498)
+
+-- Navigation Control Panel
+elements["pnt_011"]	= default_2_position_small_tumb(_("29Fulcrum:Clk:GYRO Switch, MAIN/STBY"),					devices.NAV,	nav_commands.Switch_Gyro,				410)
+elements["pnt_011"].turn_box = {0,90,0}
+elements["pnt_012"]	= default_2_position_small_tumb(_("29Fulcrum:Clk:CHANNELS Switch, AUTO/MAN"),					devices.NAV,	nav_commands.Switch_Channels,			411)
+elements["pnt_012"].turn_box = {0,90,0}
+elements["pnt_010"]	= default_2_position_small_tumb(_("29Fulcrum:Clk:WP-A/D Switch, WP / A/D"),					devices.NAV,	nav_commands.Switch_WP_AD,				412)
+elements["pnt_010"].turn_box = {0,180,0}
+elements["pnt_013"]	= default_2_position_small_tumb(_("29Fulcrum:Clk:REL BEARING Switch, RSBN/ADF"),				devices.NAV,	nav_commands.Switch_RelBearing,			413)
+elements["pnt_013"].turn_box = {0,180,0}
+elements["pnt_014"]	= default_2_position_small_tumb(_("29Fulcrum:Clk:COURSE Switch, 180-359/0-179"),				devices.NAV,	nav_commands.Switch_Course,				414)
+elements["pnt_015"]	= default_2_position_small_tumb(_("29Fulcrum:Clk:CIRCLE Switch, LEFT/RIGHT"),					devices.NAV,	nav_commands.Switch_Circle,				415)
+elements["pnt_015"].turn_box = {0,90,0}
+elements["pnt_016"]	= default_2_position_small_tumb(_("29Fulcrum:Clk:LANDING Switch, ON/AUTO"),					devices.NAV,	nav_commands.Switch_Landing,			416)
+elements["pnt_016"].turn_box = {0,180,0}
+elements["pnt_017"]	= default_button(_("29Fulcrum:Clk:IDENT Button - (is not in use)"),						devices.NAV,	nav_commands.Button_Ident,				417)
+elements["pnt_001"]	= nav_button(_("29Fulcrum:Clk:WP-A/D Button, 1"),										devices.NAV,	nav_commands.Button_WP_AD_1,			424)
+elements["pnt_002"]	= nav_button(_("29Fulcrum:Clk:WP-A/D Button, 2"),										devices.NAV,	nav_commands.Button_WP_AD_2,			425)
+elements["pnt_003"]	= nav_button(_("29Fulcrum:Clk:WP-A/D Button, 3"),										devices.NAV,	nav_commands.Button_WP_AD_3,			426)
+elements["pnt_004"]	= nav_button(_("29Fulcrum:Clk:BEACON Button, 1"),										devices.NAV,	nav_commands.Button_Beacon_1,			427)
+elements["pnt_005"]	= nav_button(_("29Fulcrum:Clk:BEACON Button, 2"),										devices.NAV,	nav_commands.Button_Beacon_2,			428)
+elements["pnt_006"]	= nav_button(_("29Fulcrum:Clk:BEACON Button, 3"),										devices.NAV,	nav_commands.Button_Beacon_3,			429)
+elements["pnt_007"]	= nav_button(_("29Fulcrum:Clk:RESET Button - Push to deselect BEACON"),					devices.NAV,	nav_commands.Button_Reset,				430)
+elements["pnt_008"]	= nav_button(_("29Fulcrum:Clk:COURSE CMPTR ZERO Button - Push to reset NAV computer"),	devices.NAV,	nav_commands.Button_CourseCmptrZero,	431)
+elements["pnt_009"]	= nav_button(_("29Fulcrum:Clk:RETURN Button - Push to activate RETURN"),				devices.NAV,	nav_commands.Button_Return,				432)
+--elements["pnt_018"]	= multiposition_switch(_("29Fulcrum:Clk:RSBN Beacon Type Selector Knob"),				devices.NAV,	nav_commands.Selector_RSBN_BeaconType,	135,	8,		0.1,	0.0)
+elements["pnt_019"]	= multiposition_switch(_("29Fulcrum:Clk:RSBN Channel Selector Knob"),					devices.NAV,	nav_commands.Selector_RSBN_Channel,		133,	176,	0.005,	0.005)
+elements["pnt_019"].sound = {{SOUND_SW11}}
+elements["pnt_020"]	= multiposition_switch(_("29Fulcrum:Clk:ILS Selector Knob"),							devices.NAV,	nav_commands.Selector_ILS_Channel,		134,	40,		0.01,	0.01)
+elements["pnt_020"].sound = {{SOUND_SW11}}
+
+elements["pnt_155"]	= default_button(_("29Fulcrum:Clk:MAG HDG SLAVE Button"),								devices.NAV,	nav_commands.Button_MagHdgSlave,		274)
+elements["pnt_156"]	= default_2_position_tumb(_("29Fulcrum:Clk:SET COURSE Switch, AUTO/MAN"),				devices.NAV,	nav_commands.Switch_SetCourse,			273)
+
+-- AFCS
+elements["pnt_190"]	= AFCS_button(_("29Fulcrum:Clk:DAMPER Pushbutton"),										devices.AFCS_INTERFACE,		afcs_commands.Button_Damper,			82)
+elements["pnt_193"]	= AFCS_button(_("29Fulcrum:Clk:AUTO RECOVER Pushbutton"),								devices.AFCS_INTERFACE,		afcs_commands.Button_AutoRecover,		84)
+elements["pnt_193"].sound = {{SOUND_NOSOUND, SOUND_NOSOUND}}
+elements["pnt_195"]	= AFCS_button(_("29Fulcrum:Clk:ALT HOLD Pushbutton"),									devices.AFCS_INTERFACE,		afcs_commands.Button_AltHold,			86)
+elements["pnt_196"]	= AFCS_button(_("29Fulcrum:Clk:ATT HOLD Pushbutton"),									devices.AFCS_INTERFACE,		afcs_commands.Button_AttHold,			88)
+elements["pnt_198"]	= AFCS_button(_("29Fulcrum:Clk:APPROACH Pushbutton"),									devices.AFCS_INTERFACE,		afcs_commands.Button_Approach,			90)
+elements["pnt_200"]	= AFCS_button(_("29Fulcrum:Clk:MISSED APPROACH Pushbutton"),							devices.AFCS_INTERFACE,		afcs_commands.Button_MissedApproach,	92)
+
+-- FCR
+elements["pnt_187"]	= multiposition_switch(_("29Fulcrum:Clk:Target Elevation Select Knob, -6/-4/-2/-1/0/1/2/4/6/8/10"),	devices.INPUT_PANEL, ip_commands.RCP_dH_Knob, 294, 11, 0.1, -0.4, anim_speed_default / 10)
+elements["pnt_188"]	= multiposition_switch(_("29Fulcrum:Clk:Radar Mode Select Knob, AUTO/CLOSE CMBT/HEAD ON/PURSUIT"),	devices.INPUT_PANEL, ip_commands.RCP_Mode_Knob, 295, 4, 0.1, 0.0, anim_speed_default / 10)
+elements["pnt_186"]	= default_3_position_small_tumb(_("29Fulcrum:Clk:Radar Illumination Switch, ILLUM/DUMMY/OFF"),			devices.INPUT_PANEL, ip_commands.RCP_Illumination_Sw, 296)
+elements["pnt_185"]	= default_2_position_tumb(_("29Fulcrum:Clk:Radar Compensation Switch, COMP/OFF"),					devices.INPUT_PANEL, ip_commands.RCP_Compensation_Sw, 297)
+elements["pnt_184"]	= default_2_position_small_tumb(_("29Fulcrum:Clk:Radar TWF Switch, FHS/RHS"),								devices.INPUT_PANEL, ip_commands.RCP_TWF_Sw, 298)
+elements["pnt_183"]	= default_3_position_small_tumb(_("29Fulcrum:Clk:Radar ECCM Switch, AJ/OFF/CAJ"),							devices.INPUT_PANEL, ip_commands.RCP_ECCM_Sw, 299)
+
+-- HYDRO
+elements["pnt_189"]	= default_2_position_tumb(_("29Fulcrum:Clk:Landing Gear Handle, RETRACTED/EXTENDED"),				devices.HYDRO_INTERFACE, hydraulic_commands.LandingGearHandle, 80)
+elements["pnt_189"].animation_speed = {3, 3}
+elements["pnt_189"].sound = {{SOUND_SW16_PUSH, SOUND_SW16_PULL}}
+elements["pnt_219"]	= default_button(_("29Fulcrum:Clk:Flaps Up Pushbutton - Push to retract flaps"),								devices.HYDRO_INTERFACE, hydraulic_commands.FlapsRetractedBtn, 222)
+elements["pnt_219"].sound = {{SOUND_SW21_PUSH_ON, SOUND_SW21_PUSH_OFF}}
+elements["pnt_220"]	= default_button(_("29Fulcrum:Clk:Flaps Down (TAKEOFF) Pushbutton - Push to extend flaps to takeoff position"),	devices.HYDRO_INTERFACE, hydraulic_commands.FlapsMiddleBtn, 223)
+elements["pnt_220"].sound = {{SOUND_SW21_PUSH_ON, SOUND_SW21_PUSH_OFF}}
+elements["pnt_221"]	= default_button(_("29Fulcrum:Clk:Flaps Down (LANDING) Pushbutton - Push to extend flaps to landing position"),	devices.HYDRO_INTERFACE, hydraulic_commands.FlapsExtendedBtn, 224)
+elements["pnt_221"].sound = {{SOUND_SW21_PUSH_ON, SOUND_SW21_PUSH_OFF}}
+elements["pnt_222"]	= default_button(_("29Fulcrum:Clk:Flaps Off Button - Push to reset flaps pushbuttons"),							devices.HYDRO_INTERFACE, hydraulic_commands.FlapsResetBtn, 219)
+elements["pnt_222"].sound = {{SOUND_SW10_ON, SOUND_SW10_OFF}}
+
+
+-- Control System
+elements["pnt_202"] = springloaded_3_pos_tumb(_("29Fulcrum:Clk:Rudder Trim Switch, LEFT/OFF/RIGHT"),			devices.CONTROL_INTERFACE, control_system_commands.TrimPedalsTumbLeft, control_system_commands.TrimPedalsTumbRight, 99)
+elements["pnt_202"].turn_box = {0,90,0}
+
+
+-- Engines Start
+elements["pnt_064"]	= unique_switch_tumb(_("29Fulcrum:Clk:APU Switch, START NORM"),								devices.POWER_PLANT_INTERFACE, pplant_commands.StartType_Sw, 282, -0.75, 0, 0)
+elements["pnt_277"]	= unique_switch_tumb(_("29Fulcrum:Clk:APU Switch, START NORM"),								devices.POWER_PLANT_INTERFACE, pplant_commands.StartType_Sw, 282, -0.75, 0, 0)
+elements["pnt_270"]	= unique_switch_tumb(_("29Fulcrum:Clk:APU Switch, APU COLD CRANK"),							devices.POWER_PLANT_INTERFACE, pplant_commands.StartType1_Sw, 282, 0.45, 0.45, 0)
+elements["pnt_271"]	= unique_switch_tumb(_("29Fulcrum:Clk:APU Switch, ENG COLD CRANK"),							devices.POWER_PLANT_INTERFACE, pplant_commands.StartType2_Sw, 282, 0.75, 0.75, 0)
+elements["pnt_272"]	= unique_switch_tumb(_("29Fulcrum:Clk:APU Switch, APU MODE"),								devices.POWER_PLANT_INTERFACE, pplant_commands.StartType3_Sw, 282, 0.15, 0.15, 0)
+elements["pnt_065"]	= default_2_position_cover(_("29Fulcrum:Clk:APU Switch Cover, OPEN/CLOSE"),					devices.POWER_PLANT_INTERFACE, pplant_commands.StartType_Cvr, 75)
+elements["pnt_065"].turn_box = {0,-90,0}
+elements["pnt_063"]	= default_3_position_tumb(_("29Fulcrum:Clk:Start-Up Mode Switch, LH / START BOTH / RH"),	devices.POWER_PLANT_INTERFACE, pplant_commands.StartEng_Sw, 281)
+elements["pnt_078"]	= default_button(_("29Fulcrum:Clk:Ground Startup Button - Push to start"),					devices.POWER_PLANT_INTERFACE, pplant_commands.StartGr_Btn, 65)
+
+-- Mirrors
+--elements["MIRRORS"]		= default_2_position_tumb(_("29Fulcrum:Clk:Mirrors, OPEN/CLOSE"),	devices.CPT_MECH, cpt_mech_commands.MirrorCenter, 0)
+--elements["MIRROR_1"]	= default_2_position_tumb(_("29Fulcrum:Clk:Mirrors, OPEN/CLOSE"),	devices.CPT_MECH, cpt_mech_commands.MirrorLeft, 0)
+--elements["MIRROR_2"]	= default_2_position_tumb(_("29Fulcrum:Clk:Mirrors, OPEN/CLOSE"),	devices.CPT_MECH, cpt_mech_commands.MirrorRight, 0)
+
+elements["MIRROR_1"]	= default_mirror_2axis(_("29Fulcrum:Clk:Left Mirror Position Adjusting"),	devices.CPT_MECH, cpt_mech_commands.LeftMirrorRotHor,	cpt_mech_commands.LeftMirrorRotVer,		690, 691)
+elements["MIRRORS"]		= default_mirror_2axis(_("29Fulcrum:Clk:Center Mirror Position Adjusting"),	devices.CPT_MECH, cpt_mech_commands.CenterMirrorRotHor,	cpt_mech_commands.CenterMirrorRotVer,	692, 693)
+elements["MIRROR_2"]	= default_mirror_2axis(_("29Fulcrum:Clk:Right Mirror Position Adjusting"),	devices.CPT_MECH, cpt_mech_commands.RightMirrorRotHor,	cpt_mech_commands.RightMirrorRotVer,	694, 695)
+
+elements["L_Mirror_OnOff"]	= default_2_position_tumb(_("29Fulcrum:Clk:Left Mirror, ON/OFF"),		devices.CPT_MECH, cpt_mech_commands.MirrorLeft, 697)
+elements["L_Mirror_OnOff"].animation_speed = {3, 3}
+elements["M_Mirror_OnOff"]	= default_2_position_tumb(_("29Fulcrum:Clk:Center Mirror, ON/OFF"),		devices.CPT_MECH, cpt_mech_commands.MirrorCenter, 698)
+elements["M_Mirror_OnOff"].animation_speed = {3, 3}
+elements["R_Mirror_OnOff"]	= default_2_position_tumb(_("29Fulcrum:Clk:Right Mirror, ON/OFF"),		devices.CPT_MECH, cpt_mech_commands.MirrorRight, 699)
+elements["R_Mirror_OnOff"].animation_speed = {3, 3}
+
+elements["L_Mirror_Left"]	= default_mirror_touch(_("29Fulcrum:Clk:Left Mirror Position Adjusting - (LMB) Push/(RMB) Pull"),	devices.CPT_MECH, cpt_mech_commands.LeftMirrorClickLeft,	0)
+elements["L_Mirror_Right"]	= default_mirror_touch(_("29Fulcrum:Clk:Left Mirror Position Adjusting - (LMB) Push/(RMB) Pull"),	devices.CPT_MECH, cpt_mech_commands.LeftMirrorClickRight,	0)
+elements["L_Mirror_Up"]		= default_mirror_touch(_("29Fulcrum:Clk:Left Mirror Position Adjusting - (LMB) Push/(RMB) Pull"),	devices.CPT_MECH, cpt_mech_commands.LeftMirrorClickUp,		0)
+elements["L_Mirror_Down"]	= default_mirror_touch(_("29Fulcrum:Clk:Left Mirror Position Adjusting - (LMB) Push/(RMB) Pull"),	devices.CPT_MECH, cpt_mech_commands.LeftMirrorClickDown,	0)
+
+--elements["M_Mirror_Left"]	= default_mirror_touch(_("29Fulcrum:Clk:Center Mirror Position Adjusting - (LMB) Push/(RMB) Pull"),	devices.CPT_MECH, cpt_mech_commands.CenterMirrorClickLeft,	0)
+--elements["M_Mirror_Right"]	= default_mirror_touch(_("29Fulcrum:Clk:Center Mirror Position Adjusting - (LMB) Push/(RMB) Pull"),	devices.CPT_MECH, cpt_mech_commands.CenterMirrorClickRight,	0)
+elements["M_Mirror_Up"]		= default_mirror_touch(_("29Fulcrum:Clk:Center Mirror Position Adjusting - (LMB) Push/(RMB) Pull"),	devices.CPT_MECH, cpt_mech_commands.CenterMirrorClickUp,		0)
+elements["M_Mirror_Down"]	= default_mirror_touch(_("29Fulcrum:Clk:Center Mirror Position Adjusting - (LMB) Push/(RMB) Pull"),	devices.CPT_MECH, cpt_mech_commands.CenterMirrorClickDown,	0)
+
+elements["R_Mirror_Left"]	= default_mirror_touch(_("29Fulcrum:Clk:Right Mirror Position Adjusting - (LMB) Push/(RMB) Pull"),	devices.CPT_MECH, cpt_mech_commands.RightMirrorClickLeft,	0)
+elements["R_Mirror_Right"]	= default_mirror_touch(_("29Fulcrum:Clk:Right Mirror Position Adjusting - (LMB) Push/(RMB) Pull"),	devices.CPT_MECH, cpt_mech_commands.RightMirrorClickRight,	0)
+elements["R_Mirror_Up"]		= default_mirror_touch(_("29Fulcrum:Clk:Right Mirror Position Adjusting - (LMB) Push/(RMB) Pull"),	devices.CPT_MECH, cpt_mech_commands.RightMirrorClickUp,		0)
+elements["R_Mirror_Down"]	= default_mirror_touch(_("29Fulcrum:Clk:Right Mirror Position Adjusting - (LMB) Push/(RMB) Pull"),	devices.CPT_MECH, cpt_mech_commands.RightMirrorClickDown,	0)
+
+--
+elements["pnt_854"]		= default_2_position_tumb(_("29Fulcrum:Clk:Stick Visibility, Hide/Show"),			devices.CPT_MECH, cpt_mech_commands.StickHide, 2)
+
+-- IFF
+elements["pnt_039"]	= default_2_position_tumb(_("29Fulcrum:Clk:DISTR Switch, ON/OFF"),				devices.TRANSPONDER, iff_transponder_commands.DisasterSw, 126)
+elements["pnt_040"]	= default_2_position_tumb(_("29Fulcrum:Clk:1/2 Switch, 1/2"),					devices.TRANSPONDER, iff_transponder_commands.ReplyCode, 127)
+elements["pnt_849"]	= default_2_position_cover(_("29Fulcrum:Clk:ZEROIZE Button Cover, OPEN/CLOSE"),	devices.TRANSPONDER, iff_transponder_commands.ZeroiseBtnCover,	129)
+elements["pnt_850"]	= default_button(_("29Fulcrum:Clk:ZEROIZE Button - Push to zeroize"),			devices.TRANSPONDER, iff_transponder_commands.ZeroiseBtn, 130)
+
+elements["pnt_031"]	= default_button(_("29Fulcrum:Clk:SIGN Button"),										devices.SO69, transponder_commands.SignBtn, 149)
+elements["pnt_074"]	= default_button(_("29Fulcrum:Clk:Transponder BIT Button - Push to initiate BIT"),		devices.SO69, transponder_commands.BitBtn, 494)
+elements["pnt_030"]	= multiposition_switch(_("29Fulcrum:Clk:Transponder Mode Select Knob, RSP/UVD/P35"),	devices.SO69, transponder_commands.ModeSw, 148, 3, 0.1, 0.0, anim_speed_default / 10)
+
+elements["pnt_041"]	= multiposition_switch(_("29Fulcrum:Clk:Interrogator Mode Select Knob, I/II/III-1/III-2"),	devices.INTERROGATOR, interrogator_commands.ModeSw, 128, 4, 0.1, 0.0, anim_speed_default / 10)
+elements["pnt_042"]	= multiposition_switch(_("29Fulcrum:Clk:Encryption Key Select Knob, AUTO/KD+-15/KP"),		devices.INTERROGATOR, interrogator_commands.EncryptionKeySw, 382, 3, 0.1, 0.0, anim_speed_default / 10)
+elements["pnt_043"]	= default_2_position_tumb(_("29Fulcrum:Clk:Code Select Switch, MAIN/RESERVED"),				devices.INTERROGATOR, interrogator_commands.CodeSelectSw, 407)
+
+elements["pnt_207"]	= default_2_position_small_tumb(_("29Fulcrum:Clk:LOCK Switch, FOE/FRIEND"),						devices.INPUT_PANEL, ip_commands.LockOnOnlyFoeSw, 288)
+elements["pnt_207"].turn_box = {0,180,0}
+
+elements["pnt_858"]	= default_2_position_tumb(_("29Fulcrum:Clk:Nose Wheel Brake Handle, ON/OFF"),				devices.INPUT_PANEL, ip_commands.NOSE_WHEEL_BRAKE_HANDLE, 23)
+elements["pnt_858"].animation_speed = {3, 3}
+elements["pnt_858"].turn_box = {0,90,0}
+
+elements["pnt_855"]	= default_button(_("29Fulcrum:Clk:DragChute - Press to launch"),				devices.INPUT_PANEL, ip_commands.DRAG_CHUTE_LAUNCH_BTN, 28)
+elements["pnt_227"]	= default_button(_("29Fulcrum:Clk:DragChute - Press to drop"),					devices.INPUT_PANEL, ip_commands.DRAG_CHUTE_DROP_BTN, 243)
+
+-- KRU/DATALINK
+elements["pnt_046"]	= multiposition_switch(_("29Fulcrum:Clk:KRU Channel Select Knob"),				devices.KRU, kru_datalink_commands.Channel,	447, 20, 0.01, 0.0, anim_speed_default / 10)
+elements["pnt_051"]	= default_button(_("29Fulcrum:Clk:KRU VK Button"),								devices.KRU, kru_datalink_commands.VK,		450)
+
+-- MIGTABLET_RUNTIME
+dofile(LockOn_Options.script_path.."MiGTablet/clickable.lua")

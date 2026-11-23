@@ -1,0 +1,5 @@
+table.insert(res.keyCommands, {
+    down = 3990, up = 3990, cockpit_device_id = devices.MIGTABLET_FBW,
+    value_down = 1, value_up = 0,
+    name = _("MiG Tablet FBW - Toggle Assist"), category = _("MiG Tablet FBW")
+})

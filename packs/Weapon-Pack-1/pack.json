@@ -1,0 +1,664 @@
+{
+ "schema": 1,
+ "version": "0.6.20.1",
+ "dcsVersion": "2.9.31.29434",
+ "packSet": "migtablet-0.6.19",
+ "updateSchema": 1,
+ "id": "pack-weapons",
+ "minInstaller": "0.6.20",
+ "baseMin": "0.6.19",
+ "baseMax": "0.6.19",
+ "components": [
+  {
+   "id": "weapons",
+   "name": "Modern weapons — JDAM / LGB / HARM",
+   "description": "Common weapon runtime and existing JDAM, laser-guided bombs and AGM-88C. Required by optional packs.",
+   "requires": [
+    "core"
+   ]
+  },
+  {
+   "id": "slam",
+   "name": "SLAM cruise missile",
+   "description": "SLAM integration, flight-tested by the user.",
+   "requires": [
+    "core",
+    "weapons"
+   ]
+  }
+ ],
+ "files": [
+  {
+   "root": "sg",
+   "path": "Scripts/MiGTablet/MiGTabletIAM.dll",
+   "components": [
+    "weapons"
+   ],
+   "kind": "file",
+   "hash": "4d88b33da46c321f2a4e4dee6d3ee2d636ca07cc922a13dc97f23dca1b7e146d",
+   "legacyHashes": [
+    "4d88b33da46c321f2a4e4dee6d3ee2d636ca07cc922a13dc97f23dca1b7e146d"
+   ],
+   "blob": "asset:4d88b33da46c321f2a4e4dee6d3ee2d636ca07cc922a13dc97f23dca1b7e146d"
+  },
+  {
+   "root": "sg",
+   "path": "Scripts/MiGTablet/MiGTabletHARM.dll",
+   "components": [
+    "weapons"
+   ],
+   "kind": "file",
+   "hash": "e5811950053daae1da912071bc13c3af40dc39ad42eba7e87259b85f8e1f0410",
+   "legacyHashes": [
+    "e5811950053daae1da912071bc13c3af40dc39ad42eba7e87259b85f8e1f0410"
+   ],
+   "blob": "asset:e5811950053daae1da912071bc13c3af40dc39ad42eba7e87259b85f8e1f0410"
+  },
+  {
+   "root": "sg",
+   "path": "Scripts/MiGTablet/IAMConfig.lua",
+   "components": [
+    "weapons"
+   ],
+   "kind": "file",
+   "hash": "b1cb265c10b2cc39b4d24e35047e48ac0480f8153beb8874962ccd7a25d00bac",
+   "legacyHashes": [
+    "b1cb265c10b2cc39b4d24e35047e48ac0480f8153beb8874962ccd7a25d00bac"
+   ],
+   "blob": "src/sg/Scripts/MiGTablet/IAMConfig.lua"
+  },
+  {
+   "root": "sg",
+   "path": "Scripts/MiGTablet/HARMConfig.lua",
+   "components": [
+    "weapons"
+   ],
+   "kind": "file",
+   "hash": "9b7b16dbe9b76bf72fd5253f71ef38784f843540218bb56eb5547e3bcae5eef9",
+   "legacyHashes": [
+    "9b7b16dbe9b76bf72fd5253f71ef38784f843540218bb56eb5547e3bcae5eef9"
+   ],
+   "blob": "src/sg/Scripts/MiGTablet/HARMConfig.lua"
+  },
+  {
+   "root": "dcs",
+   "path": "CoreMods/aircraft/MiG-29-Fulcrum/MiGTablet-Cruise/slam.lua",
+   "kind": "file",
+   "components": [
+    "slam"
+   ],
+   "hash": "9b3698b075145a305ffaf58033c75c2955a5b6d850fda77e4570bd522583af23",
+   "legacyHashes": [
+    "9b3698b075145a305ffaf58033c75c2955a5b6d850fda77e4570bd522583af23"
+   ],
+   "blob": "src/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiGTablet-Cruise/slam.lua"
+  },
+  {
+   "root": "sg",
+   "path": "Scripts/MiGTablet/MiGTabletCruise.dll",
+   "kind": "file",
+   "components": [
+    "weapons"
+   ],
+   "hash": "b7b4eb10931e6d51544495a42a8ebdce13d20ca4e1e26a3c524f5c88244f3343",
+   "legacyHashes": [
+    "b7b4eb10931e6d51544495a42a8ebdce13d20ca4e1e26a3c524f5c88244f3343"
+   ],
+   "blob": "asset:b7b4eb10931e6d51544495a42a8ebdce13d20ca4e1e26a3c524f5c88244f3343"
+  },
+  {
+   "root": "dcs",
+   "path": "CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua",
+   "components": [
+    "weapons"
+   ],
+   "kind": "patch",
+   "hash": "20ae42e3eef158fe065aefbfdff54524e974e5c707fb99f1a8ae804e3600e989",
+   "legacyHashes": [
+    "20ae42e3eef158fe065aefbfdff54524e974e5c707fb99f1a8ae804e3600e989"
+   ],
+   "baseHash": "8f0af7e2ba4ac94c6fefa6ae1806016100cb8cfef709042b797e1a982668e2d0",
+   "ops": [
+    {
+     "offset": 0,
+     "length": 17154
+    },
+    {
+     "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op1.txt"
+    },
+    {
+     "offset": 17154,
+     "length": 305
+    },
+    {
+     "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op3.txt"
+    },
+    {
+     "offset": 17520,
+     "length": 49676
+    },
+    {
+     "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op5.txt"
+    }
+   ],
+   "legacyReverse": [
+    {
+     "offset": 0,
+     "length": 17154
+    },
+    {
+     "offset": 18606,
+     "length": 305
+    },
+    {
+     "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.reverse2.txt"
+    },
+    {
+     "offset": 19380,
+     "length": 49676
+    },
+    {
+     "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.reverse4.txt"
+    }
+   ],
+   "variants": [
+    {
+     "components": [
+      "weapons",
+      "jdam-er",
+      "scalp",
+      "slam",
+      "umbk"
+     ],
+     "hash": "20ae42e3eef158fe065aefbfdff54524e974e5c707fb99f1a8ae804e3600e989",
+     "ops": [
+      {
+       "offset": 0,
+       "length": 17154
+      },
+      {
+       "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op1.txt"
+      },
+      {
+       "offset": 17154,
+       "length": 305
+      },
+      {
+       "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op3.txt"
+      },
+      {
+       "offset": 17520,
+       "length": 49676
+      },
+      {
+       "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op5.txt"
+      }
+     ]
+    },
+    {
+     "components": [
+      "weapons",
+      "jdam-er",
+      "scalp",
+      "slam"
+     ],
+     "hash": "b68640d8130151a36701958d80996a7da5dc7b056cbf0db5a38b2eb515b7d654",
+     "ops": [
+      {
+       "offset": 0,
+       "length": 17154
+      },
+      {
+       "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op1@weapons+jdam-er+scalp+slam.txt"
+      },
+      {
+       "offset": 17154,
+       "length": 305
+      },
+      {
+       "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op3.txt"
+      },
+      {
+       "offset": 17520,
+       "length": 49676
+      },
+      {
+       "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op5.txt"
+      }
+     ]
+    },
+    {
+     "components": [
+      "weapons",
+      "jdam-er",
+      "scalp",
+      "umbk"
+     ],
+     "hash": "c21991b56e577f3923fd71ac2b750fc592254cac8ad685c1a973aa622398f061",
+     "ops": [
+      {
+       "offset": 0,
+       "length": 17154
+      },
+      {
+       "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op1@weapons+jdam-er+scalp+umbk.txt"
+      },
+      {
+       "offset": 17154,
+       "length": 305
+      },
+      {
+       "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op3.txt"
+      },
+      {
+       "offset": 17520,
+       "length": 49676
+      },
+      {
+       "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op5@weapons+jdam-er+scalp+umbk.txt"
+      }
+     ]
+    },
+    {
+     "components": [
+      "weapons",
+      "jdam-er",
+      "slam",
+      "umbk"
+     ],
+     "hash": "2c2eb25f1cf6253f52237a4cee504777ee1f73c469fd74a5768bd7429e6808f7",
+     "ops": [
+      {
+       "offset": 0,
+       "length": 17154
+      },
+      {
+       "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op1@weapons+jdam-er+slam+umbk.txt"
+      },
+      {
+       "offset": 17154,
+       "length": 305
+      },
+      {
+       "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op3.txt"
+      },
+      {
+       "offset": 17520,
+       "length": 49676
+      },
+      {
+       "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op5.txt"
+      }
+     ]
+    },
+    {
+     "components": [
+      "weapons",
+      "scalp",
+      "slam",
+      "umbk"
+     ],
+     "hash": "b8ce7d757700a050381c17f187f60a54bf1a59641647e33ee7445db09a81ddb4",
+     "ops": [
+      {
+       "offset": 0,
+       "length": 17154
+      },
+      {
+       "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op1@weapons+scalp+slam+umbk.txt"
+      },
+      {
+       "offset": 17154,
+       "length": 305
+      },
+      {
+       "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op3.txt"
+      },
+      {
+       "offset": 17520,
+       "length": 49676
+      },
+      {
+       "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op5.txt"
+      }
+     ]
+    },
+    {
+     "components": [
+      "weapons",
+      "jdam-er",
+      "scalp"
+     ],
+     "hash": "66b16db89665c22f8fd57f7cdcb2e845ecc80279033bd4c6837c72ac2ef8a893",
+     "ops": [
+      {
+       "offset": 0,
+       "length": 17154
+      },
+      {
+       "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op1@weapons+jdam-er+scalp.txt"
+      },
+      {
+       "offset": 17154,
+       "length": 305
+      },
+      {
+       "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op3.txt"
+      },
+      {
+       "offset": 17520,
+       "length": 49676
+      },
+      {
+       "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op5@weapons+jdam-er+scalp+umbk.txt"
+      }
+     ]
+    },
+    {
+     "components": [
+      "weapons",
+      "jdam-er",
+      "slam"
+     ],
+     "hash": "8a310c06f0cb25b128bbc5fbd208abc7f3d3a165194cf112bca3b1556db0f026",
+     "ops": [
+      {
+       "offset": 0,
+       "length": 17154
+      },
+      {
+       "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op1@weapons+jdam-er+slam.txt"
+      },
+      {
+       "offset": 17154,
+       "length": 305
+      },
+      {
+       "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op3.txt"
+      },
+      {
+       "offset": 17520,
+       "length": 49676
+      },
+      {
+       "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op5.txt"
+      }
+     ]
+    },
+    {
+     "components": [
+      "weapons",
+      "scalp",
+      "slam"
+     ],
+     "hash": "f2b5fe458ea4083dad16ea8670032557d692e8cb1a8abff2a3c3e84c3b8988a8",
+     "ops": [
+      {
+       "offset": 0,
+       "length": 17154
+      },
+      {
+       "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op1@weapons+scalp+slam.txt"
+      },
+      {
+       "offset": 17154,
+       "length": 305
+      },
+      {
+       "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op3.txt"
+      },
+      {
+       "offset": 17520,
+       "length": 49676
+      },
+      {
+       "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op5.txt"
+      }
+     ]
+    },
+    {
+     "components": [
+      "weapons",
+      "jdam-er",
+      "umbk"
+     ],
+     "hash": "dfe148abb7a298ff3e6b94f9cff9d9f0e0ed7a0e14b650b0fc8e86a6001ae7c7",
+     "ops": [
+      {
+       "offset": 0,
+       "length": 17154
+      },
+      {
+       "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op1@weapons+jdam-er+umbk.txt"
+      },
+      {
+       "offset": 17154,
+       "length": 305
+      },
+      {
+       "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op3.txt"
+      },
+      {
+       "offset": 17520,
+       "length": 49676
+      },
+      {
+       "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op5@weapons+jdam-er+scalp+umbk.txt"
+      }
+     ]
+    },
+    {
+     "components": [
+      "weapons",
+      "scalp",
+      "umbk"
+     ],
+     "hash": "eac4c5fa171286d6b625f11ba4e422c1976b91fb521580a5e8f6040bda79cbf6",
+     "ops": [
+      {
+       "offset": 0,
+       "length": 17154
+      },
+      {
+       "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op1@weapons+scalp+umbk.txt"
+      },
+      {
+       "offset": 17154,
+       "length": 305
+      },
+      {
+       "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op3.txt"
+      },
+      {
+       "offset": 17520,
+       "length": 49676
+      },
+      {
+       "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op5@weapons+jdam-er+scalp+umbk.txt"
+      }
+     ]
+    },
+    {
+     "components": [
+      "weapons",
+      "slam",
+      "umbk"
+     ],
+     "hash": "9e639c235218735b1c9fe71f48ffe378ebe6cd5d930f52f4eb57759d303e057f",
+     "ops": [
+      {
+       "offset": 0,
+       "length": 17154
+      },
+      {
+       "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op1@weapons+slam+umbk.txt"
+      },
+      {
+       "offset": 17154,
+       "length": 305
+      },
+      {
+       "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op3.txt"
+      },
+      {
+       "offset": 17520,
+       "length": 49676
+      },
+      {
+       "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op5.txt"
+      }
+     ]
+    },
+    {
+     "components": [
+      "weapons",
+      "jdam-er"
+     ],
+     "hash": "c2dcbe127c3731136eed5a2ad7ff475d09507e352ebbbd39da4327ce0a8e3f59",
+     "ops": [
+      {
+       "offset": 0,
+       "length": 17154
+      },
+      {
+       "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op1@weapons+jdam-er.txt"
+      },
+      {
+       "offset": 17154,
+       "length": 305
+      },
+      {
+       "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op3.txt"
+      },
+      {
+       "offset": 17520,
+       "length": 49676
+      },
+      {
+       "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op5@weapons+jdam-er+scalp+umbk.txt"
+      }
+     ]
+    },
+    {
+     "components": [
+      "weapons",
+      "scalp"
+     ],
+     "hash": "ffe6b83d982cc1a0010bb89ba875ea1d5b8caf167472c093fd5a29379a9bccc5",
+     "ops": [
+      {
+       "offset": 0,
+       "length": 17154
+      },
+      {
+       "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op1@weapons+scalp.txt"
+      },
+      {
+       "offset": 17154,
+       "length": 305
+      },
+      {
+       "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op3.txt"
+      },
+      {
+       "offset": 17520,
+       "length": 49676
+      },
+      {
+       "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op5@weapons+jdam-er+scalp+umbk.txt"
+      }
+     ]
+    },
+    {
+     "components": [
+      "weapons",
+      "slam"
+     ],
+     "hash": "7c58f1bacd26205970e64b853eab9e3c464bc37accb4fa0ea7e9e2d4ea94f7c9",
+     "ops": [
+      {
+       "offset": 0,
+       "length": 17154
+      },
+      {
+       "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op1@weapons+slam.txt"
+      },
+      {
+       "offset": 17154,
+       "length": 305
+      },
+      {
+       "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op3.txt"
+      },
+      {
+       "offset": 17520,
+       "length": 49676
+      },
+      {
+       "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op5.txt"
+      }
+     ]
+    },
+    {
+     "components": [
+      "weapons",
+      "umbk"
+     ],
+     "hash": "83e6cebf50df14b0436eb9513a8d95cbbed6854bc86009cd97ba12c175c822c8",
+     "ops": [
+      {
+       "offset": 0,
+       "length": 17154
+      },
+      {
+       "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op1@weapons+umbk.txt"
+      },
+      {
+       "offset": 17154,
+       "length": 305
+      },
+      {
+       "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op3.txt"
+      },
+      {
+       "offset": 17520,
+       "length": 49676
+      },
+      {
+       "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op5@weapons+jdam-er+scalp+umbk.txt"
+      }
+     ]
+    },
+    {
+     "components": [
+      "weapons"
+     ],
+     "hash": "80ec1efcc36407e4ac66789e9e8b788ce4e7eb702fa3e2fc38be50b404662ece",
+     "ops": [
+      {
+       "offset": 0,
+       "length": 17154
+      },
+      {
+       "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op1@weapons.txt"
+      },
+      {
+       "offset": 17154,
+       "length": 305
+      },
+      {
+       "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op3.txt"
+      },
+      {
+       "offset": 17520,
+       "length": 49676
+      },
+      {
+       "blob": "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op5@weapons+jdam-er+scalp+umbk.txt"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

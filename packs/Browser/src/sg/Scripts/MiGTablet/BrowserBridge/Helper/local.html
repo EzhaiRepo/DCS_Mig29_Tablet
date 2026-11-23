@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>
+*{box-sizing:border-box}body{margin:0;background:#10222e;color:#eef7f8;font:24px 'Segoe UI',sans-serif}header{height:150px;padding:28px 56px;background:#173a49}h1{margin:0 0 9px;font-size:38px}p{margin:0;color:#b9d7df}main{padding:30px 56px}button,input{font:26px 'Segoe UI';border-radius:12px;border:1px solid #5c879a;padding:14px 22px}button{width:380px;height:80px;background:#51c4cf;color:#092832;cursor:pointer}input{display:block;width:650px;height:66px;margin-top:28px;background:#eff7f9;color:#142c38}.ticker{display:inline-block;margin-left:34px;color:#ffd187}section{margin:40px 0;padding:26px;border:1px solid #3b5d6d;border-radius:16px}.bar{width:48px;height:12px;background:#ffd187;animation:move 3s linear infinite alternate;margin-top:22px}@keyframes move{to{transform:translateX(760px)}}footer{height:400px;color:#b9d7df;padding-top:80px}
+</style></head><body><header><h1>MiGTablet Browser</h1><p>A live page on your cockpit screen</p></header><main>
+<button onclick="document.querySelector('#count').textContent=++window.clicks">Tap counter: <b id="count">0</b></button><span class="ticker" id="clock"></span>
+<input id="typing" placeholder="Tap here, then open the tablet keyboard">
+<div class="bar"></div><section>Tap the counter. Type a few words. Scroll down to find the next card.</section>
+<section id="scrollcheck">Scrolling works when this card moves into view.</section><footer>End of the local browser test.</footer>
+</main><script>window.clicks=0;setInterval(()=>document.querySelector('#clock').textContent=new Date().toLocaleTimeString(),500)</script></body></html>

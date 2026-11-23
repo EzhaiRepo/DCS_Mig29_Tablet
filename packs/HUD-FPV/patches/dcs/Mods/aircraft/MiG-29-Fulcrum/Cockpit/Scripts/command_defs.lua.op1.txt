@@ -1,0 +1,39 @@
+
+-- DCS executes the aircraft default profile in its own input environment.
+-- Standard dofile executes this command list in the global environment.
+local function registerProfile(env)
+    local previous = env.external_profile
+    env.external_profile = function(path,...)
+        env.external_profile = previous
+        local profile = previous(path,...)
+        if profile and profile.keyCommands and
+            (path == "Config/Input/Aircrafts/common_keyboard_binding.lua" or
+             path == "Config/Input/Aircrafts/common_joystick_binding.lua") then
+            local id = 0
+            for _, value in pairs(devices) do
+                if type(value) == "number" then id = math.max(id,value) end
+            end
+            id = id + 1
+            if id == 101 then id = 102 end
+            for i,label in ipairs({"Toggle true-angle HUD","Raise HUD alignment","Lower HUD alignment","Move HUD alignment left","Move HUD alignment right"}) do
+                table.insert(profile.keyCommands,{down=3979+i,cockpit_device_id=id,value_down=1,
+                    name=env._(label),category=env._("MiG Tablet HUD")})
+            end
+        end
+        return profile
+    end
+end
+if devices and devices.HUD and type(getfenv) == "function" then
+    for depth = 1,10 do
+        local ok, env = pcall(getfenv,depth)
+        if not ok then break end
+        if type(env) == "table" and type(rawget(env,"external_profile")) == "function" then
+            local filename = tostring(rawget(env,"filename") or ""):lower():gsub("\\","/")
+            if filename:match("/mig%-29%-fulcrum/keyboard/default%.lua$") or
+               filename:match("/mig%-29%-fulcrum/joystick/default%.lua$") then
+                registerProfile(env)
+                break
+            end
+        end
+    end
+end

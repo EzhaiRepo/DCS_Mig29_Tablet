@@ -1,0 +1,2 @@
+
+creators[devices.MIGTABLET_FBW] = {"avLuaDevice", LockOn_Options.script_path .. "MiGTablet/FlightAssist.lua"}

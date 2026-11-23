@@ -7,3 +7,6 @@
 *.dll binary
 *.dds binary
 *.edm binary
+
+# Pack sources must stay byte-exact (their SHA-256 is in the installer records): never convert line endings
+packs/** -text
