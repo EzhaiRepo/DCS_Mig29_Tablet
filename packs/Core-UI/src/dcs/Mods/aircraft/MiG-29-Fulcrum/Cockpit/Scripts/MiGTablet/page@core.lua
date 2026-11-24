@@ -880,8 +880,11 @@ do
  text(camera,.5,.08,'CENTER MIRROR','uiWhite',.004)
  drawCamera(camera,.05,.20,.90)
  text(camera,.5,.70,'Blank image? Enable Toggle Mirrors in DCS.','uiWhite',.0028)
- rect(camera,.34,.78,.66,.90,'uiPanel')
- text(camera,.5,.84,'FLIP IMAGE','uiWhite',.003)
+ local controls=dofile(LockOn_Options.script_path..'MiGTablet/MirrorControls.lua')
+ for _,button in ipairs(controls.buttons) do
+  rect(camera,button.x0,controls.top,button.x1,controls.bottom,'uiPanel')
+  text(camera,(button.x0+button.x1)/2,.84,button.label,'uiWhite',.003)
+ end
 end
 
 -- MiGTablet shell overlay: lock screen and optional home screen (Tablet lock screen component).

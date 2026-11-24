@@ -14,7 +14,6 @@ Files someone is editing right now. Don't edit a locked file; ask the holder und
 
 | File | Held by | Since | For |
 |---|---|---|---|
-| Core UI pack, device and page | codex | 2026-11-23 | Mirror controls |
 
 ## Now
 
@@ -48,6 +47,8 @@ receiver has acted on it.
   HUD FPV is Codex's pack, so whoever builds it coordinates with Codex first.
 
 ## Done (last ~10)
+
+- Codex: Camera four-way center mirror adjustments, Core UI 0.6.37. Lua and installer checks passed; cockpit direction check pending.
 
 - Codex: Core UI 0.6.36 connects home Camera to the center mirror. Installer and shell tests passed. Live mirror image awaits cockpit verification.
 

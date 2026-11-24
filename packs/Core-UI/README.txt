@@ -1,3 +1,7 @@
+MiGTablet Core UI 0.6.37
+
+Home > Camera: tap LEFT, RIGHT, UP or DOWN to adjust the cockpit center mirror in steps. Both the physical mirror and the tablet use this orientation.
+
 MiGTablet Core UI 0.6.36
 
 Tap Camera on the home screen. Flip Image reverses the preview. Tap the home bar to return. The preview uses the DCS center mirror. If blank, enable cockpit mirrors using Toggle Mirrors (default M).

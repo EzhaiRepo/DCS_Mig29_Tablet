@@ -7,7 +7,7 @@
  "baseMin": "0.6.19",
  "baseMax": "0.6.19",
  "id": "pack-core-ui",
- "version": "0.6.36",
+ "version": "0.6.37",
  "components": [
   {
    "id": "core",
@@ -208,6 +208,15 @@
     "core"
    ],
    "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/SnapshotData.lua"
+  },
+  {
+   "root": "dcs",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/MirrorControls.lua",
+   "kind": "file",
+   "components": [
+    "core"
+   ],
+   "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/MirrorControls.lua"
   }
  ]
 }

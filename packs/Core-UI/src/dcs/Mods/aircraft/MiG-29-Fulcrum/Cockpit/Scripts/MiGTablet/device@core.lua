@@ -17,6 +17,7 @@ local function markerEvent(action, selected, received)
    action,tostring(selected or '-'),tostring(received or '-')))
  end
 end
+local MirrorControls=dofile(base..'MirrorControls.lua')
 local MapCamera=dofile(base..'MapCamera.lua')
 local MapGesture=dofile(base..'MapGesture.lua')
 local pointerReader
@@ -768,8 +769,13 @@ function SetCommand(command,value)
                     end
                 end
                 if ui.homeCamera then
-                    if not held and x>=.34 and x<=.66 and y>=.78 and y<=.90 then
-                        ui.mirrorOriginal=not ui.mirrorOriginal
+                    local button=MirrorControls.hit(x,y)
+                    if button and not held then
+                        if button.command then
+                            MirrorControls.adjust(button)
+                        else
+                            ui.mirrorOriginal=not ui.mirrorOriginal
+                        end
                     end
                     held={x=x,y=y,fired=true,time=get_model_time()}
                     return

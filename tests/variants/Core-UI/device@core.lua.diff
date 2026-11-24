@@ -1,6 +1,12 @@
 --- device.lua
 +++ device@core.lua
-@@ -111,4 +111,24 @@
+@@ -18,4 +18,5 @@
+  end
+ end
++local MirrorControls=dofile(base..'MirrorControls.lua')
+ local MapCamera=dofile(base..'MapCamera.lua')
+ local MapGesture=dofile(base..'MapGesture.lua')
+@@ -111,4 +112,24 @@
  local offsets={0,0}
  local visible,power,bright,settings=true,true,.50,false
 +-- MiGTablet shell (lock/home screens). Optional modules: a missing or failing
@@ -25,7 +31,7 @@
 +MiGTabletShellCall=shellCall
  local hideKeyDown=false
  local nextVisibilityLog=0
-@@ -121,4 +141,7 @@
+@@ -121,4 +142,7 @@
  local gestureTime=0
  local volume=.5
 +adTarget.displayShell=shell
@@ -33,7 +39,7 @@
 +if shell then shell.preferences=adTarget.shellPreferences end
  put('VOLUMETEXT','50 %')
  local scale=40
-@@ -604,9 +627,11 @@
+@@ -604,9 +628,11 @@
   if x<.56 and y>=UI.map.y and y<=UI.map.y+UI.map.h then
    scale=adTarget:sync(snapshot,mode,scale,tonumber(get_param_handle('MIGTAB_PRIORITY'):get())or 0)
 -  local airportIcon, iconDist = nil, .030^2
@@ -50,7 +56,7 @@
 +    local px,py=UI.mapPosition(tonumber(get_param_handle('MIGTAB_APT_X'..i):get())or 0,tonumber(get_param_handle('MIGTAB_APT_Y'..i):get())or 0)
      local dx,dy=x-px,y-py
      local d=(dx*1.405681)^2+dy^2
-@@ -636,10 +661,13 @@
+@@ -636,10 +662,13 @@
    if best then adTarget.selected=nil;route:select(best);ui.tools=false;status='WAYPOINT SELECTED';airportSelection=nil;adTarget.lastTap=nil;writeCommand();return end
    if airportIcon then
 +   -- 0.6.29.1: the marker also opens airport information from any tab (it used to only show a notice).
@@ -66,13 +72,13 @@
 +   status='AIRPORT INFORMATION'
     adTarget.lastTap=nil;writeCommand();return
    end
-@@ -684,4 +712,5 @@
+@@ -684,4 +713,5 @@
          else adTarget.displayHold:release()end
      end
 +    if shellCall('blocks',command,value) then return end
      if command==3002 then
          -- A held/repeated binding must toggle once, never blink the model.
-@@ -725,4 +754,25 @@
+@@ -725,4 +755,30 @@
              if idx>=0 and idx<L.cols*L.rows then
                  local x,y=(idx%L.cols+.5)/L.cols,(math.floor(idx/L.cols)+.5)/L.rows
 +                do
@@ -90,15 +96,20 @@
 +                    end
 +                end
 +                if ui.homeCamera then
-+                    if not held and x>=.34 and x<=.66 and y>=.78 and y<=.90 then
-+                        ui.mirrorOriginal=not ui.mirrorOriginal
++                    local button=MirrorControls.hit(x,y)
++                    if button and not held then
++                        if button.command then
++                            MirrorControls.adjust(button)
++                        else
++                            ui.mirrorOriginal=not ui.mirrorOriginal
++                        end
 +                    end
 +                    held={x=x,y=y,fired=true,time=get_model_time()}
 +                    return
 +                end
                  -- Repeated down messages must not restart the three-second timer.
                  if held then
-@@ -834,4 +884,12 @@
+@@ -834,4 +890,12 @@
          put('BRIGHT',.5);put('DIM',1-(.5^1.8613531161467862));put('BRIGHTTEXT','50 %');put('BRIGHT_AXIS',.5)
      end
 +    if adTarget.shellPreferences.volumeRequest~=nil then
@@ -111,7 +122,7 @@
 +    MiGTabletShellCall('update',visible,power,type(get_absolute_model_time)=='function' and get_absolute_model_time() or get_model_time(),get_model_time(),{overlay=ui.homeCamera,keypad=not ui.homeCamera and (modal~=nil or threatUI.open or ui.keyClosing~=nil)})
      if adTarget.displayShell and adTarget.displayShell.mode=='black'then
          if not adTarget.suspended then adTarget.suspend();adTarget.suspended=true end
-@@ -976,4 +1034,6 @@
+@@ -976,4 +1040,6 @@
      put('CLOCK',ftime(type(get_absolute_model_time)=='function' and get_absolute_model_time() or now))
      if not (settings and visible and power) then ui.mirrorOpen=false end
 +    if not visible or not power or not adTarget.displayShell or adTarget.displayShell.mode~='app' then ui.homeCamera=false end
