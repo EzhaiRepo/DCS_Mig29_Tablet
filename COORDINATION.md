@@ -14,7 +14,7 @@ Files someone is editing right now. Don't edit a locked file; ask the holder und
 
 | File | Held by | Since | For |
 |---|---|---|---|
-| (none) | | | |
+| Core-UI pack.json, device and page (both variants) | codex | 2026-11-23 | Integrate three Core UI fixes on supplied stable ZIP |
 
 ## Now
 
