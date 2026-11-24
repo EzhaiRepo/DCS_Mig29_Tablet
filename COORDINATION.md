@@ -14,6 +14,7 @@ Files someone is editing right now. Don't edit a locked file; ask the holder und
 
 | File | Held by | Since | For |
 |---|---|---|---|
+| Core UI device variants and pack manifest | Codex | 2026-11-23 | #28 empty station selection |
 
 ## Now
 
