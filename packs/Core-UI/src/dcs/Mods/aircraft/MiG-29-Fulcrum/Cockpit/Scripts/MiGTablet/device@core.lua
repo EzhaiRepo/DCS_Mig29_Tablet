@@ -123,7 +123,7 @@ end
 do
     local ok,mod=pcall(dofile,base..'Shell/Shell.lua')
     if ok and type(mod)=='table' and mod.new then
-        local made,s=pcall(mod.new,put,base,{features={camera=false}})
+        local made,s=pcall(mod.new,put,base,{features={camera=true}})
         if made then shell=s elseif log and log.write then log.write('MIGTABLET',log.INFO,'SHELL disabled: '..tostring(s)) end
     elseif log and log.write then log.write('MIGTABLET',log.INFO,'SHELL not loaded: '..tostring(mod)) end
 end
@@ -754,12 +754,25 @@ function SetCommand(command,value)
             if idx>=0 and idx<L.cols*L.rows then
                 local x,y=(idx%L.cols+.5)/L.cols,(math.floor(idx/L.cols)+.5)/L.rows
                 do
-                    local used,intent=shellCall('capture',x,y,{overlay=false,keypad=modal~=nil or threatUI.open or ui.keyClosing~=nil})
+                    local used,intent=shellCall('capture',x,y,{overlay=ui.homeCamera,keypad=not ui.homeCamera and (modal~=nil or threatUI.open or ui.keyClosing~=nil)})
                     if used then
                         held=nil;adTarget.velocity=nil
+                        if intent=='camera' and visible and power then
+                            ui.homeCamera=true
+                            settings=false
+                        elseif intent=='closeCamera' then
+                            ui.homeCamera=false
+                        end
                         if intent=='settings' and power then settings=true;ui.tools=false end
                         return
                     end
+                end
+                if ui.homeCamera then
+                    if not held and x>=.34 and x<=.66 and y>=.78 and y<=.90 then
+                        ui.mirrorOriginal=not ui.mirrorOriginal
+                    end
+                    held={x=x,y=y,fired=true,time=get_model_time()}
+                    return
                 end
                 -- Repeated down messages must not restart the three-second timer.
                 if held then
@@ -877,7 +890,7 @@ function update()
         bright=math.max(.05,math.min(1,adTarget.shellPreferences.brightnessRequest));adTarget.shellPreferences.brightnessRequest=nil
     end
     adTarget.shellPreferences.volume=volume;adTarget.shellPreferences.brightness=bright
-    MiGTabletShellCall('update',visible,power,type(get_absolute_model_time)=='function' and get_absolute_model_time() or get_model_time(),get_model_time(),{overlay=false,keypad=modal~=nil or threatUI.open or ui.keyClosing~=nil})
+    MiGTabletShellCall('update',visible,power,type(get_absolute_model_time)=='function' and get_absolute_model_time() or get_model_time(),get_model_time(),{overlay=ui.homeCamera,keypad=not ui.homeCamera and (modal~=nil or threatUI.open or ui.keyClosing~=nil)})
     if adTarget.displayShell and adTarget.displayShell.mode=='black'then
         if not adTarget.suspended then adTarget.suspend();adTarget.suspended=true end
         put('ON',visible and power and 1 or 0);return
@@ -1020,6 +1033,8 @@ function update()
     local correction=(math.deg(bearing-heading)+180)%360-180
     put('CLOCK',ftime(type(get_absolute_model_time)=='function' and get_absolute_model_time() or now))
     if not (settings and visible and power) then ui.mirrorOpen=false end
+    if not visible or not power or not adTarget.displayShell or adTarget.displayShell.mode~='app' then ui.homeCamera=false end
+    put('HOME_CAMERA',ui.homeCamera and 1 or 0)
     put('TEST_CAM',ui.mirrorOpen and 1 or 0);put('TEST_CAM_ORIG',ui.mirrorOriginal and 1 or 0)
     put('BRIGHT',bright);put('DIM',1-(bright^1.8613531161467862));put('ON',visible and power and 1 or 0);put('SETUP',settings and 1 or 0)
     put('HIDE',visible and 0 or 1)
