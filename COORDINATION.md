@@ -16,8 +16,6 @@ Files someone is editing right now. Don't edit a locked file; ask the holder und
 |---|---|---|---|
 | (none) | | | |
 
-| HUD-FPV pack.json | codex | 2026-11-23 | FPV night stroke |
-
 ## Now
 
 | Who | Working on | Branch / PR |
@@ -44,6 +42,8 @@ receiver has acted on it.
   HUD FPV is Codex's pack, so whoever builds it coordinates with Codex first.
 
 ## Done (last ~10)
+
+- Codex: HUD FPV 0.3.4 native stroke rendering test for missing night marker. Cockpit screenshot pending.
 
 - 2026-11-23 codex: #17 centered HUD trace ported onto current main, regression test now runs in CI. Local, pending PR.
 - 2026-11-23 claude: readable mod sources in `packs/` with mod-separation rules (#14),

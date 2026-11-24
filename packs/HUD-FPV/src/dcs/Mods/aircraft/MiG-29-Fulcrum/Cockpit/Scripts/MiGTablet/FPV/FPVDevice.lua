@@ -38,7 +38,7 @@ local function alignment()
 end
 mode:set(0)
 origin:set(math.rad(offset))
-record("start 0.3.3 flight_test "..alignment())
+record("start 0.3.4 flight_test "..alignment())
 function SetCommand(command, value)
     if value ~= 1 then return end
     if command == 3980 then
@@ -189,7 +189,7 @@ function update()
 end
 
 function release()
-    record("end 0.3.3 flight_test "..alignment())
+    record("end 0.3.4 flight_test "..alignment())
     reference = nil
     visible:set(0)
 end
