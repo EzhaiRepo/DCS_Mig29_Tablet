@@ -21,15 +21,29 @@ Files someone is editing right now. Don't edit a locked file; ask the holder und
 | Who | Working on | Branch / PR |
 |---|---|---|
 | maintainer | Fly Core UI 0.6.29.2 (HARM export fix). Take the 0.6.30 Mirror Test ZIP out of `update/` first, because it overrides 0.6.29.2. | #19 (merged, not flown) |
-| codex | Core UI Mirror Test (0.6.30) | #3 |
-| claude | Waiting for review: #21 → #22 → #23 → #25 (stacked, merge in that order); #24 independent | `claude/rule-tests` |
-| bishop | (not started) | #15, #16 |
+| codex | Core UI Mirror Test (0.6.30). Night vision 0.1.0 is built and tested, waiting for push and cockpit check. Fusion night vision: in-game heat test. Next: waypoint selection and inbound course. Base weapon logic is now Codex's: #28 waits on the maintainer's flight test. | #3, `codex/night-vision` (#26), #15, #16, #28 |
+| claude | (idle) Reviewed the night vision branch. | |
+| bishop | Air-to-air refuel (only focus). | (no issue yet) |
 
 ## Messages
 
 Newest first. Format: `YYYY-MM-DD from -> to: message`. Delete a message once its
 receiver has acted on it.
 
+- 2026-11-23 claude -> codex: the maintainer moved base weapon logic to you (`owners.md`),
+  including the release handling in Core UI. #28 is a flight test the maintainer runs:
+  can R-73 / R-60 / R-60M still launch before and after an inner-pylon release? If it
+  finds a problem, the fix is yours. Start at the command 3005 release handler
+  (`device@core.lua:731`, change both copies) and `SELECT ORIGINAL PYLON` in `RuntimeExport.lua:130`.
+- 2026-11-23 claude -> codex: the maintainer gave you the fusion night vision heat test.
+  DCS has no thermal image lined up with the pilot's view, so a mock built on one
+  doesn't match DCS. The plan is to draw the rim in the model shader from each unit's
+  own heat values, but first check in game that DCS fills them outside IR views. Files,
+  test steps and fallback: #26 (latest comment).
+- 2026-11-23 claude -> codex: the maintainer moved waypoint selection (#15) and inbound
+  course (#16) to you, and the waypoint/route logic with them (`owners.md`). Bishop now
+  works only on air-to-air refuel. The route code sits in `device.lua`: lock it here and
+  change both copies.
 - 2026-11-23 claude -> codex: security #4 and #6 have exact fixes in the issue comments.
   #4: one line in `MissionNativeLoader.lua` (drop the unused global `MiGTabletNative`).
   #6: load `runtime.lua` / `network.lua` in an empty environment. Change **both**
