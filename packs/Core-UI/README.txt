@@ -1,3 +1,7 @@
+MiGTablet Core UI 0.6.37.1 (issue 28 test)
+
+On the Weapon page, tap a station marked EMPTY to clear its stale selection. Loaded selections are green. The DCS log records the tablet and native station numbers when the inventory shows that the selected station is empty.
+
 MiGTablet Core UI 0.6.37
 
 Home > Camera: tap LEFT, RIGHT, UP or DOWN to adjust the cockpit center mirror in steps. Both the physical mirror and the tablet use this orientation.

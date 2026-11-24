@@ -6,6 +6,7 @@ local link16=dofile(base..'Link16Picture.lua').new()
 local Link16Raw=dofile(base..'Link16Raw.lua')
 local AirDefense=dofile(base..'AirDefense.lua')
 local adTarget=dofile(base..'ADTargeting.lua').new()
+adTarget.stationDisplay=dofile(base..'StationDisplay.lua')
 adTarget.navigation=dofile(base..'NavigationLines.lua')
 adTarget.cruiseAPI=dofile(base..'CruiseProfile.lua')
 adTarget.cruise=adTarget.cruiseAPI.new()
@@ -433,9 +434,10 @@ local function legacyClick(x,y,long)
     elseif page=='WPN' then
         if hit(28/2048,174/1430,502/2048,319/1430) or hit(518/2048,174/1430,992/2048,319/1430) then
             local station=u<.5 and 3 or 5
-            if (snapshot.stores or {})[station] and devices.TABLET_WEAPONS then
+            if devices.TABLET_WEAPONS then
                 local selected=tonumber(get_param_handle('MIGTAB_PRIORITY'):get())or 0
-                dispatch_action(devices.TABLET_WEAPONS,3401,selected==station and 0 or station)
+                local choice=adTarget.stationDisplay.tap(station,selected,snapshot.stores)
+                if choice~=nil then dispatch_action(devices.TABLET_WEAPONS,3401,choice) end
             end
             return
         end
@@ -1108,14 +1110,14 @@ function update()
     put('WPCOURSE',math.floor(math.deg(bearing)+.5)%360)
     put('WPAVAILABLE',wp and 1 or 0)
     put('WPN',snapshot.weapon or 'NO ADDED WEAPON')
-    for _,side in ipairs({{'STOREL',3},{'STORER',5}}) do
-        local store=(snapshot.stores or {})[side[2]]
-        local name=store and shortWeapon(store.name) or 'N/A'
-        put(side[1],name)
-        put(side[1]=='STOREL' and 'COUNTL' or 'COUNTR',store and string.format('QTY %d',store.count or 0) or ' ')
-    end
     put('HARM',snapshot.harm and 1 or 0)
     local selectedStation=tonumber(get_param_handle('MIGTAB_PRIORITY'):get())or 0
+    local emptyStation=adTarget.stationDisplay.update(snapshot,selectedStation,shortWeapon,put)
+    local mismatch=emptyStation and (emptyStation..' native='..tostring(snapshot.currentStation or 'unknown'))
+    if mismatch~=adTarget.emptyStationReport then
+        adTarget.emptyStationReport=mismatch
+        if mismatch and log and log.write then log.write('MIGTABLET',log.INFO,'TABLET EMPTY selection='..mismatch) end
+    end
     local selectedStore=(snapshot.stores or {})[selectedStation]
     local cruiseNames={SLAM='AGM-84E SLAM',SCALP='SCALP'}
     local function cruiseName(store)
@@ -1155,8 +1157,6 @@ function update()
     adTarget.navigation.publish(put,L.clipLeg,mapDelta,x,z,mapOriginX,mapOriginZ,wp,target)
     local point=groundTarget()
     local priority=tonumber(get_param_handle('MIGTAB_PRIORITY'):get()) or 0
-    put('LEFT_SELECTED',priority==3 and 1 or 0)
-    put('RIGHT_SELECTED',priority==5 and 1 or 0)
     local releaseState=tostring(get_param_handle('MIGTAB_RELEASE_STATUS'):get() or ''):gsub('^%s+','')
     local hints={master_safe='MASTER ARM SAFE',weapon_power_off='WEAPON POWER OFF',
         target_not_ready='SET TARGET',no_station='SELECT STATION',station_deselected='SELECT STATION',empty_station='STATION EMPTY',
