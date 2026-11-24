@@ -1,0 +1,65 @@
+{
+ "zipName": "MiGTablet-Night-Vision-{version}.zip",
+ "manifestJson": {
+  "indent": 1,
+  "ensure_ascii": true,
+  "newline": "\n",
+  "final_newline": false
+ },
+ "order": [
+  "manifest.json",
+  "README.txt",
+  "blobs/2eced8ccc1b792685ca9777c7b3e8487eff89b1fd479f975ca077021baa1bd38",
+  "blobs/6a7f8546062177fc1010e154f897e8770928c598fc2069496a6a6e2b6e4199b5",
+  "blobs/64bc747ed7eec7ac04d4780b91fe6571184facfe2883cafdba0877a495788f2f"
+ ],
+ "dateTime": {
+  "manifest.json": [
+   2026,
+   11,
+   23,
+   0,
+   0,
+   0
+  ],
+  "README.txt": [
+   2026,
+   11,
+   23,
+   0,
+   0,
+   0
+  ],
+  "blobs/2eced8ccc1b792685ca9777c7b3e8487eff89b1fd479f975ca077021baa1bd38": [
+   2026,
+   11,
+   23,
+   0,
+   0,
+   0
+  ],
+  "blobs/6a7f8546062177fc1010e154f897e8770928c598fc2069496a6a6e2b6e4199b5": [
+   2026,
+   11,
+   23,
+   0,
+   0,
+   0
+  ],
+  "blobs/64bc747ed7eec7ac04d4780b91fe6571184facfe2883cafdba0877a495788f2f": [
+   2026,
+   11,
+   23,
+   0,
+   0,
+   0
+  ]
+ },
+ "lock": {
+  "src/Register.lua": "2eced8ccc1b792685ca9777c7b3e8487eff89b1fd479f975ca077021baa1bd38",
+  "src/Keyboard.lua": "6a7f8546062177fc1010e154f897e8770928c598fc2069496a6a6e2b6e4199b5",
+  "patches/fonts-append.txt": "64bc747ed7eec7ac04d4780b91fe6571184facfe2883cafdba0877a495788f2f",
+  "README.txt": "f133a80ad33e446966c48dcb0954e69fd5a40413cc55b653884771e20619873c",
+  "pack.json": "4532c6e5c80e72f8d8b9c6ede280120e48390e29b54e7bb0c85541119659e178"
+ }
+}

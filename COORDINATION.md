@@ -1,4 +1,4 @@
-﻿# Coordination board
+# Coordination board
 
 The shared "who is doing what right now" page for the maintainer, Bishop, Codex and
 Claude. Everyone reads it before starting and updates it on their branch when starting
@@ -14,7 +14,7 @@ Files someone is editing right now. Don't edit a locked file; ask the holder und
 
 | File | Held by | Since | For |
 |---|---|---|---|
-| packs/Night-Vision/pack.json | codex | 2026-11-23 | Native NVG test pack |
+| (none) | | | |
 
 ## Now
 
@@ -49,6 +49,8 @@ receiver has acted on it.
 
 ## Done (last ~10)
 
+- 2026-11-23 codex: Native night vision test pack 0.1.0, branch `codex/night-vision`. Installer round trips passed with Core and Core + HUD FPV. Maintainer cockpit check pending: Right Shift + N on and off at night.
+
 - 2026-11-23 claude: Lua tests in the checks (170 checks) + release audit (#21), variant
   check for `device.lua` copies (#22), one-command release staging (#23), DCS-update
   checker (#24), automated tests of the separation rules (#25).
@@ -56,4 +58,3 @@ receiver has acted on it.
   GitHub checks (#18), HARM export fix Core UI 0.6.29.2 (#19).
 - 2026-11-23 claude: Weapon Pack 2 / Static Stickers / MiG-29 AM removed from the repo,
   the Releases and history.
-

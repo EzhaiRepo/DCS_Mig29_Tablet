@@ -1,0 +1,62 @@
+{
+ "schema": 1,
+ "updateSchema": 1,
+ "id": "pack-night-vision",
+ "version": "0.1.0",
+ "packSet": "migtablet-0.6.19",
+ "baseMin": "0.6.19",
+ "baseMax": "0.6.19",
+ "minInstaller": "0.6.24",
+ "dcsVersion": "2.9.31.29434",
+ "components": [
+  {
+   "id": "night-vision",
+   "name": "MiG-29A Night Vision",
+   "description": "Native cockpit goggles (keyboard toggle).",
+   "requires": [
+    "core"
+   ]
+  }
+ ],
+ "files": [
+  {
+   "root": "dcs",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/fonts.lua",
+   "components": [
+    "night-vision"
+   ],
+   "kind": "patch",
+   "baseHash": "8754bac0ab6e3194ced4022e0eae2d3bb6e31418521c76c6d0497069fe355101",
+   "hash": "7efce90a03180727f02d66c0faa3acece5466ff3759c6e8ab5fa1e33c6056733",
+   "ops": [
+    {
+     "offset": 0,
+     "length": 8882
+    },
+    {
+     "blob": "patches/fonts-append.txt"
+    }
+   ]
+  },
+  {
+   "root": "dcs",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/NightVision/Register.lua",
+   "components": [
+    "night-vision"
+   ],
+   "kind": "file",
+   "hash": "2eced8ccc1b792685ca9777c7b3e8487eff89b1fd479f975ca077021baa1bd38",
+   "blob": "src/Register.lua"
+  },
+  {
+   "root": "dcs",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Input/MiG-29-Fulcrum/keyboard/Keyboard.lua",
+   "components": [
+    "night-vision"
+   ],
+   "kind": "file",
+   "hash": "6a7f8546062177fc1010e154f897e8770928c598fc2069496a6a6e2b6e4199b5",
+   "blob": "src/Keyboard.lua"
+  }
+ ]
+}
