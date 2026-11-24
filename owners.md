@@ -17,7 +17,7 @@ flies every build in DCS before a release, and publishes the GitHub Releases.
 | Handle | Who | Branch prefix | Works in |
 |---|---|---|---|
 | maintainer | EzhaiRepo (human) | `ezhai/` | own clone |
-| bishop | Bishop (GitHub: sBishop-611) | `bishop/` | own clone, own PC |
+| bishop | Bishop (GitHub: sBishop-611) | `bishop/` | own clone, own PC. Current focus: air-to-air refuel only. |
 | codex | OpenAI Codex, run by the maintainer | `codex/` | own clone inside `D:\codex build` |
 | claude | Claude Code, run by the maintainer | `claude/` | own clone inside `D:\claudebuild` |
 
@@ -29,16 +29,17 @@ merge their own pull requests.
 | Area | Pack id / path | Owner | Notes |
 |---|---|---|---|
 | Core UI: map, airports, pages, mirror | `packs/Core-UI` (everything not listed below) | codex | |
-| Core UI: waypoint / route logic | `packs/Core-UI`: `NavigationLines.lua` and the route code in `device.lua` | bishop | See "Hotspot". |
+| Core UI: waypoint / route logic | `packs/Core-UI`: `NavigationLines.lua` and the route code in `device.lua` | codex | Moved from Bishop on 2026-11-23: waypoint selection (#15), inbound course (#16). See "Hotspot". |
 | Core UI: HARM threats and air-defence targeting | `packs/Core-UI`: `HARMThreats.lua`, `HARMThreatResolver.lua`, `AirDefense.lua` | claude | HARM PB fix, SR/TR selection. |
-| Core UI: `device.lua` | `packs/Core-UI` | shared, see "Hotspot" | Codex, Bishop and Claude all touch it. |
+| Core UI: `device.lua` | `packs/Core-UI` | shared, see "Hotspot" | Codex and Claude both touch it. |
 | HUD FPV overlay | `packs/HUD-FPV` | codex | The planned gun pipper would be a new component here (#12). |
 | Experimental FBW | `packs/Experimental-FBW` | codex | |
+| Night vision | `packs/Night-Vision` | codex | 0.1.0 test pack on branch `codex/night-vision` (#26), not merged yet. |
 | RWR duct tape | `packs/RWR-Duct-Tape` | bishop | |
 | Weapon Pack 1 | `packs/Weapon-Pack-1` | bishop | Weapon Pack 2 is not part of the project at the moment. |
 | Base weapon logic | weapon integration in the setup payload and the weapon packs | bishop | |
 | Tablet model and cockpit modelling | model files in the setup payload (cockpit EDM, tablet model) | bishop | Binary; lives in the assets Release, not in git. |
-| Air-to-air refuel | not in any pack yet | bishop | New pack when it starts: `packs/Air-Refuel`. |
+| Air-to-air refuel | not in any pack yet | bishop | Bishop's only current focus. New pack when it starts: `packs/Air-Refuel`. |
 | Browser / Music | `packs/Browser`, `packs/Music` | maintainer | No active owner; ask before changing. |
 | Static Stickers / Sticker Generator, Weapon Pack 2, MiG-29 AM | not in this repository | maintainer | Not part of the project at the moment. |
 | Installer (Setup EXE, update format) | setup payload | codex | Binary only in this repo; source not yet here (#10). |
