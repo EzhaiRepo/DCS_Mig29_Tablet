@@ -145,11 +145,27 @@ local releaseLatched=false
 local shotCount=0
 local releaseDestination
 local writeCommand
+-- Core UI 0.6.29.3 (#28): which system a trigger press goes to. The tablet backend only while a tablet
+-- weapon is there for it to release; everything else (R-73, R-60, R-60M, gun) goes to the stock trigger.
+-- Backend when the tablet's selected station (3/5) still holds a tablet weapon, or when the tablet has
+-- been used (a station selected or deselected) and the aircraft's own selected station holds one: the
+-- stock trigger must never release a tablet weapon. Without export data it behaves as before 0.6.29.3.
+-- Before 0.6.29.3 an emptied tablet station, or any deselect, kept every trigger press on the backend.
+local function backendRelease(snap,priority,deselected)
+    if not devices.TABLET_WEAPONS then return false end
+    local stores=type(snap)=='table' and snap.stores
+    if type(stores)~='table' then return deselected end
+    if priority>0 and stores[priority]~=nil then return true end
+    if priority>0 or deselected then
+        local native=tonumber(snap.currentStation)
+        return native~=nil and stores[native]~=nil
+    end
+    return false
+end
 local function releaseCommand(value)
     if value>0 and writeCommand then writeCommand() end
     local priority=tonumber(get_param_handle('MIGTAB_PRIORITY'):get()) or 0
-    if value>0 then releaseDestination=devices.TABLET_WEAPONS and priority>0 and snapshot.modern and true or false end
-    if value>0 and tonumber(get_param_handle('MIGTAB_DESELECTED'):get())==1 then releaseDestination=true end
+    if value>0 then releaseDestination=backendRelease(snapshot,priority,tonumber(get_param_handle('MIGTAB_DESELECTED'):get())==1) end
     local useBackend=releaseDestination
     if value<=0 then releaseDestination=nil end
     if useBackend and type(dispatch_action)=='function' then
@@ -707,7 +723,12 @@ function SetCommand(command,value)
     elseif command==3003 and value>0 then pages[1]=pages[1]==5 and 6 or(pages[1]==6 and 2 or 5)
     elseif command==3004 and value>0 then pages[2]=pages[2]==1 and 4 or 1
     elseif command==3005 then
-        if value>0 and (ui.confirm or modal or threatUI.open or settings or not power or not visible)then status='CLOSE INPUT BEFORE RELEASE';return end
+        -- 0.6.29.3 (#28): an open tablet input, or a hidden or switched-off tablet, only holds back tablet
+        -- weapons. A press for the stock weapons (R-73, R-60, R-60M, gun) always goes through.
+        if value>0 and (ui.confirm or modal or threatUI.open or settings or not power or not visible)
+            and backendRelease(snapshot,tonumber(get_param_handle('MIGTAB_PRIORITY'):get()) or 0,
+                tonumber(get_param_handle('MIGTAB_DESELECTED'):get())==1) then
+            status='CLOSE INPUT BEFORE RELEASE';return end
         -- Keep the original station selection and release command, with a single pulse.
         if value>0 and not releaseLatched then
             if snapshot.station then
@@ -907,6 +928,29 @@ function update()
         put('COMPASSANGLE'..mark,math.atan2(hx,hy))
     end
     local chosen=tonumber(get_param_handle('MIGTAB_PRIORITY'):get()) or 0
+    -- Core UI 0.6.29.3 (#28): drop the tablet station once its last weapon is gone (released or
+    -- jettisoned), so an empty station no longer stays selected. Fresh export data only: the weapon
+    -- must have been seen on the selected station, then be missing in two snapshots in a row.
+    do
+        local w=adTarget.emptyWatch or {};adTarget.emptyWatch=w
+        if w.snapshot~=snapshot then
+            w.snapshot=snapshot
+            local stores=snapshot.stores
+            if chosen<=0 then w.station=nil
+            elseif type(stores)=='table' then
+                if stores[chosen] then w.station,w.missing=chosen,0
+                elseif w.station==chosen then
+                    w.missing=(w.missing or 0)+1
+                    if w.missing>=2 and devices.TABLET_WEAPONS and type(dispatch_action)=='function' then
+                        w.station=nil
+                        dispatch_action(devices.TABLET_WEAPONS,3401,0)
+                        status='STATION '..chosen..' EMPTY / DESELECTED'
+                        if log and log.write then log.write('MIGTABLET',log.INFO,'STATION '..chosen..' empty: deselected') end
+                    end
+                end
+            end
+        end
+    end
     local chosenStore=(snapshot.stores or {})[chosen]
     put('CCRP',chosenStore and shortWeapon(chosenStore.name):find('GBU',1,true) and 1 or 0)
     for level=1,4 do put('WSTYPE'..level,chosenStore and chosenStore.wsType and chosenStore.wsType[level] or 0) end

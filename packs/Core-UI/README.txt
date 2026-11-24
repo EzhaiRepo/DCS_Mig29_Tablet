@@ -1,3 +1,14 @@
+MiGTablet Core UI 0.6.37.2 (issue 28 test)
+
+Codex's 0.6.37.1 plus Claude's trigger fix. R-73 / R-60 / R-60M and the gun get the trigger
+again after an inner-pylon tablet weapon is released:
+- The tablet's weapon system only takes the trigger while a tablet weapon is there to release.
+  Clearing a station no longer keeps every trigger press on the tablet for the rest of the flight.
+- A tablet station whose last weapon has gone is deselected by itself, about half a second later.
+- A hidden or switched-off tablet, or an open tablet input, only holds back tablet weapons.
+While a loaded tablet station is selected, the trigger still releases that weapon.
+Not yet checked in DCS.
+
 MiGTablet Core UI 0.6.37.1 (issue 28 test)
 
 On the Weapon page, tap a station marked EMPTY to clear its stale selection. Loaded selections are green. The DCS log records the tablet and native station numbers when the inventory shows that the selected station is empty.
