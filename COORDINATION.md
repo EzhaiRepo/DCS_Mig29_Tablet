@@ -14,7 +14,7 @@ Files someone is editing right now. Don't edit a locked file; ask the holder und
 
 | File | Held by | Since | For |
 |---|---|---|---|
-| packs/Night-Vision/pack.json | codex | 2026-11-24 | Five-mile NVG rim test |
+| (none) | | | |
 
 ## Now
 
@@ -48,6 +48,8 @@ receiver has acted on it.
   HUD FPV is Codex's pack, so whoever builds it coordinates with Codex first.
 
 ## Done (last ~10)
+
+- 2026-11-24 codex: Night Vision 0.2.3 extends the white rim to 5 NM on codex/nvg-range. Packaged shader compiled. Cockpit range check pending.
 
 - Codex: Night Vision 0.2.2 phosphor palette packaged and shader patch verified. In-game color check pending.
 
