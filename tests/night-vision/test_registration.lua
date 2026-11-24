@@ -27,11 +27,17 @@ for _, fpv in ipairs({false, true}) do
 end
 local profile = {keyCommands = {{name = "existing"}}}
 setfenv(keyboard, setmetatable({
+    iCommandPlane_Helmet_Brightess_Up = 124, iCommandPlane_Helmet_Brightess_Down = 125,
     folder = "keyboard/", iCommandViewNightVisionGogglesOn = 123, _ = function(s) return s end,
     external_profile = function(path, folder)
         assert(path == "keyboard/default.lua" and folder == "keyboard/")
         return profile
     end
 }, {__index = _G}))
-assert(keyboard() == profile and #profile.keyCommands == 2)
+assert(keyboard() == profile and #profile.keyCommands == 4)
 assert(profile.keyCommands[2].down == 123 and profile.keyCommands[2].combos[1].key == "N")
+for i, key in ipairs({"=", "-"}) do
+    local binding = profile.keyCommands[2+i]
+    assert(binding.pressed == 123+i and binding.down == nil)
+    assert(binding.combos[1].key == key and binding.combos[1].reformers[1] == "RShift")
+end

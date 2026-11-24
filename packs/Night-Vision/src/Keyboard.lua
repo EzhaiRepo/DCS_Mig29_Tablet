@@ -7,4 +7,16 @@ table.insert(profile.keyCommands, {
     name = _("Night vision goggles - toggle"),
     category = _("MiG Tablet Night Vision")
 })
+table.insert(profile.keyCommands, {
+    pressed = iCommandPlane_Helmet_Brightess_Up,
+    combos = {{key = "=", reformers = {"RShift"}}},
+    name = _("Night vision goggles - brightness up"),
+    category = _("MiG Tablet Night Vision")
+})
+table.insert(profile.keyCommands, {
+    pressed = iCommandPlane_Helmet_Brightess_Down,
+    combos = {{key = "-", reformers = {"RShift"}}},
+    name = _("Night vision goggles - brightness down"),
+    category = _("MiG Tablet Night Vision")
+})
 return profile

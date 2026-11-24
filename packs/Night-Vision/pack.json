@@ -2,7 +2,7 @@
  "schema": 1,
  "updateSchema": 1,
  "id": "pack-night-vision",
- "version": "0.2.0",
+ "version": "0.2.1",
  "packSet": "migtablet-0.6.19",
  "baseMin": "0.6.19",
  "baseMax": "0.6.19",
@@ -12,7 +12,7 @@
   {
    "id": "night-vision",
    "name": "MiG-29A Night Vision",
-   "description": "Native cockpit goggles (keyboard toggle).",
+   "description": "Native cockpit goggles with keyboard toggle and brightness controls.",
    "requires": [
     "core"
    ]
@@ -63,8 +63,11 @@
     "night-vision"
    ],
    "kind": "file",
-   "hash": "6a7f8546062177fc1010e154f897e8770928c598fc2069496a6a6e2b6e4199b5",
-   "blob": "src/Keyboard.lua"
+   "hash": "cd7e6793d50229ac22957f5daff16f2838ff48598c3e360527a754c1f5f0f4bb",
+   "blob": "src/Keyboard.lua",
+   "legacyHashes": [
+    "6a7f8546062177fc1010e154f897e8770928c598fc2069496a6a6e2b6e4199b5"
+   ]
   },
   {
    "root": "dcs",
