@@ -1,3 +1,9 @@
+MiGTablet Core UI 0.6.35
+
+Navigation > Settings > Open Camera previews the center mirror. Flip Image changes its left/right orientation. Close Camera returns to the map.
+Cockpit snapshot files are parsed as data. The native module is private to the mission loader.
+Built on stable Core UI 0.6.29.2 (ZIP SHA-256 3710446727721ec365f96de5c588fcd986bf9c803117ca08bfbc8409f4204c3e).
+
 MiGTablet Core UI 0.6.29.2 (update family pack-core-ui)
 
 HARM threat list now respects the server's object-export setting (issue #8). When a

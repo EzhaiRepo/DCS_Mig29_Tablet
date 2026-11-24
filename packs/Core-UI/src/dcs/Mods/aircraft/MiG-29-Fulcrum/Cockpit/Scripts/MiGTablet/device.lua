@@ -105,6 +105,7 @@ adTarget.displayHold=dofile(base..'DisplayControl.lua').new()
 adTarget.terminated=false
 adTarget.displayPointer=pointer
 adTarget.shellPreferences=adTarget.shellPreferences or {}
+local SnapshotData=dofile(base..'SnapshotData.lua')
 local UI=dofile(base..'UI055.lua')
 local ui={mapOn=true,tools=false,confirm=nil,keyStart=nil,keyReady=false,compass=true,keyClosing=nil}
 local offsets={0,0}
@@ -509,6 +510,10 @@ local function click(x,y,long)
  if s.confirm and (x<.20 or x>.80 or y<.35 or y>.65)then
   ui.confirm=nil;held=nil;writeCommand();return
  end
+ if settings and y>=.13 and y<=.20 then
+  if x>=.03 and x<=.26 then ui.mirrorOpen=not ui.mirrorOpen;held=nil;return end
+  if ui.mirrorOpen and x>=.29 and x<=.53 then ui.mirrorOriginal=not ui.mirrorOriginal;held=nil;return end
+ end
  if settings and x<.56 and y>=.075 then settings=false;held=nil;writeCommand();return end
  if s.editor and not s.confirm and not ui.keyReady then return end
  local action=UI.hit(x,y,s)
@@ -850,21 +855,21 @@ function update()
         if route.loaded then status='READY' end
     end
     if now>=nextState then
-        local ok,s=pcall(dofile,root..'runtime.lua')
+        local ok,s=pcall(SnapshotData.read,root..'runtime.lua')
         if ok and type(s)=='table' and math.abs(now-(s.time or -100))<2 then snapshot=s else snapshot={} end
         local f=io.open(root..'receipt.txt','r')
         if f then receipt=f:read('*l') or '';f:close() end
         nextState=now+.2
         local newest
         for slot=0,1 do
-            local okL16,frame=pcall(dofile,root..'link16.'..slot..'.lua')
+            local okL16,frame=pcall(SnapshotData.read,root..'link16.'..slot..'.lua')
             if okL16 and type(frame)=='table' and frame.ownID==snapshot.ownID and finite(frame.time)
               and finite(frame.sequence) and (not newest or frame.time>newest.time or (frame.time==newest.time and frame.sequence>newest.sequence)) then newest=frame end
         end
         link16Frame=Link16Raw.convert(newest,geo_to_lo_coords)
-        local okAD,plannedAD=pcall(dofile,root..'planned-ad.lua')
+        local okAD,plannedAD=pcall(SnapshotData.read,root..'planned-ad.lua')
         snapshot.plannedAD=okAD and plannedAD or nil
-        local okNet,net=pcall(dofile,root..'network.lua')
+        local okNet,net=pcall(SnapshotData.read,root..'network.lua')
         if okNet and type(net)=='table' and math.abs(now-(net.time or -100))<3 then network=net
         else network={tracks={}} end
         if not snapshot.rwrAvailable and network.rwrAvailable then
@@ -969,6 +974,8 @@ function update()
     local distance=wp and math.sqrt((wp.x-x)^2+(wp.z-z)^2)/1852 or 0
     local correction=(math.deg(bearing-heading)+180)%360-180
     put('CLOCK',ftime(type(get_absolute_model_time)=='function' and get_absolute_model_time() or now))
+    if not (settings and visible and power) then ui.mirrorOpen=false end
+    put('TEST_CAM',ui.mirrorOpen and 1 or 0);put('TEST_CAM_ORIG',ui.mirrorOriginal and 1 or 0)
     put('BRIGHT',bright);put('DIM',1-(bright^1.8613531161467862));put('ON',visible and power and 1 or 0);put('SETUP',settings and 1 or 0)
     put('HIDE',visible and 0 or 1)
     local axesOn=false -- old model slider bounds no longer match this layout

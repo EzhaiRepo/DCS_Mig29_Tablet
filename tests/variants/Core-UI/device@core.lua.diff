@@ -1,6 +1,6 @@
 --- device.lua
 +++ device@core.lua
-@@ -110,4 +110,24 @@
+@@ -111,4 +111,24 @@
  local offsets={0,0}
  local visible,power,bright,settings=true,true,.50,false
 +-- MiGTablet shell (lock/home screens). Optional modules: a missing or failing
@@ -25,7 +25,7 @@
 +MiGTabletShellCall=shellCall
  local hideKeyDown=false
  local nextVisibilityLog=0
-@@ -120,4 +140,7 @@
+@@ -121,4 +141,7 @@
  local gestureTime=0
  local volume=.5
 +adTarget.displayShell=shell
@@ -33,7 +33,7 @@
 +if shell then shell.preferences=adTarget.shellPreferences end
  put('VOLUMETEXT','50 %')
  local scale=40
-@@ -599,9 +622,11 @@
+@@ -604,9 +627,11 @@
   if x<.56 and y>=UI.map.y and y<=UI.map.y+UI.map.h then
    scale=adTarget:sync(snapshot,mode,scale,tonumber(get_param_handle('MIGTAB_PRIORITY'):get())or 0)
 -  local airportIcon, iconDist = nil, .030^2
@@ -50,7 +50,7 @@
 +    local px,py=UI.mapPosition(tonumber(get_param_handle('MIGTAB_APT_X'..i):get())or 0,tonumber(get_param_handle('MIGTAB_APT_Y'..i):get())or 0)
      local dx,dy=x-px,y-py
      local d=(dx*1.405681)^2+dy^2
-@@ -631,10 +656,13 @@
+@@ -636,10 +661,13 @@
    if best then adTarget.selected=nil;route:select(best);ui.tools=false;status='WAYPOINT SELECTED';airportSelection=nil;adTarget.lastTap=nil;writeCommand();return end
    if airportIcon then
 +   -- 0.6.29.1: the marker also opens airport information from any tab (it used to only show a notice).
@@ -66,13 +66,13 @@
 +   status='AIRPORT INFORMATION'
     adTarget.lastTap=nil;writeCommand();return
    end
-@@ -679,4 +707,5 @@
+@@ -684,4 +712,5 @@
          else adTarget.displayHold:release()end
      end
 +    if shellCall('blocks',command,value) then return end
      if command==3002 then
          -- A held/repeated binding must toggle once, never blink the model.
-@@ -720,4 +749,12 @@
+@@ -725,4 +754,12 @@
              if idx>=0 and idx<L.cols*L.rows then
                  local x,y=(idx%L.cols+.5)/L.cols,(math.floor(idx/L.cols)+.5)/L.rows
 +                do
@@ -85,7 +85,7 @@
 +                end
                  -- Repeated down messages must not restart the three-second timer.
                  if held then
-@@ -829,4 +866,12 @@
+@@ -834,4 +871,12 @@
          put('BRIGHT',.5);put('DIM',1-(.5^1.8613531161467862));put('BRIGHTTEXT','50 %');put('BRIGHT_AXIS',.5)
      end
 +    if adTarget.shellPreferences.volumeRequest~=nil then

@@ -14,7 +14,6 @@ Files someone is editing right now. Don't edit a locked file; ask the holder und
 
 | File | Held by | Since | For |
 |---|---|---|---|
-| Core-UI pack.json, device and page (both variants) | codex | 2026-11-23 | Integrate three Core UI fixes on supplied stable ZIP |
 
 ## Now
 
@@ -48,6 +47,8 @@ receiver has acted on it.
   HUD FPV is Codex's pack, so whoever builds it coordinates with Codex first.
 
 ## Done (last ~10)
+
+- 2026-11-23 Codex: Core UI 0.6.35 integrates #3, #4 and #6 on the supplied 0.6.29.2 ZIP. Sandbox upgrade, Core + RWR and stock restoration passed. Camera awaits a cockpit flight check. Branch `codex/core-ui-stable-rebuild`.
 
 - 2026-11-23 claude: Lua tests in the checks (170 checks) + release audit (#21), variant
   check for `device.lua` copies (#22), one-command release staging (#23), DCS-update

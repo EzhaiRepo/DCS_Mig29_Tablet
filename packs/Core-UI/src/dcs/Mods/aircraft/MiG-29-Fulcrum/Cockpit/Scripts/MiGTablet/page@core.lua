@@ -710,6 +710,31 @@ for _,spec in ipairs({{'VOLUME',.3075,'VOL'},{'BRIGHT',.4475,'BRT'},{'MAPBRIGHT'
  local pressed=gateFor(thumb,{'MIGTAB_UI_SLIDER_'..spec[3]},{{'parameter_in_range',0,.9,1.1}})
  circle(pressed,0,0,.013,.013*SW/SH,'uiCyan')
 end
+do
+ local function cameraGate(parent,name,state)
+  return gateFor(parent,{'MIGTAB_'..name},{{'parameter_in_range',0,state-.1,state+.1}})
+ end
+ local closed=cameraGate(settings,'TEST_CAM',0)
+ local opened=cameraGate(settings,'TEST_CAM',1)
+ for _,item in ipairs({{closed,'OPEN CAMERA'},{opened,'CLOSE CAMERA'}}) do
+  rect(item[1],.03,.13,.26,.20,'uiPanel')
+  text(item[1],.145,.165,item[2],'uiWhite',.0026)
+ end
+ rect(opened,.29,.13,.53,.20,'uiPanel')
+ text(opened,.41,.165,'FLIP IMAGE','uiWhite',.0026)
+ local material=MakeMaterial('mirrors1',{255,255,255,255})
+ local w=.50*W
+ local h=w/3
+ for original=0,1 do
+  local layer=cameraGate(opened,'TEST_CAM_ORIG',original)
+  local e=element('ceTexPoly',layer,.03,.30)
+  e.material=material
+  e.vertices={{0,0},{w,0},{w,-h},{0,-h}}
+  e.indices={0,1,2,0,2,3}
+  e.tex_coords=original==0 and {{1,0},{0,0},{0,1},{1,1}} or {{0,0},{1,0},{1,1},{0,1}}
+  add(e)
+ end
+end
 local tools=gateFor(canvas,{'MIGTAB_UI_TOOLS','MIGTAB_ON','MIGTAB_SETUP'},{{'parameter_in_range',0,.9,1.1},{'parameter_in_range',1,.9,1.1},{'parameter_in_range',2,-.1,.1}})
 -- Spaced translucent tool buttons; no enclosing opaque grid.
 local confirm=gateFor(canvas,{'MIGTAB_UI_CONFIRM'},{{'parameter_in_range',0,.9,1.1}})
