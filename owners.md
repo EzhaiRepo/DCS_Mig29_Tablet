@@ -37,7 +37,7 @@ merge their own pull requests.
 | Night vision | `packs/Night-Vision` | codex | 0.1.0 test pack on branch `codex/night-vision` (#26), not merged yet. |
 | RWR duct tape | `packs/RWR-Duct-Tape` | bishop | |
 | Weapon Pack 1 | `packs/Weapon-Pack-1` | bishop | Weapon Pack 2 is not part of the project at the moment. |
-| Base weapon logic | weapon integration in the setup payload and the weapon packs | bishop | |
+| Base weapon logic | weapon integration in the setup payload and the weapon packs; the release handling in Core UI | codex | Moved from Bishop on 2026-11-23. First item: stock air-to-air launch after an inner-pylon release (#28). |
 | Tablet model and cockpit modelling | model files in the setup payload (cockpit EDM, tablet model) | bishop | Binary; lives in the assets Release, not in git. |
 | Air-to-air refuel | not in any pack yet | bishop | Bishop's only current focus. New pack when it starts: `packs/Air-Refuel`. |
 | Browser / Music | `packs/Browser`, `packs/Music` | maintainer | No active owner; ask before changing. |
