@@ -1,5 +1,6 @@
-MiG-29A Night Vision 0.2.1 | Fusion alignment test
+MiG-29A Night Vision 0.2.2 | Fusion alignment test
 DCS World 2.9.31.29434
+The alignment component uses a muted blue-green phosphor palette with white rims.
 
 Place this ZIP in the update folder beside the MiGTablet installer. Select Tablet Core, MiG-29A Night Vision and NVG white rim - alignment test, apply, then restart DCS. This version supplies the original night vision component as well.
 

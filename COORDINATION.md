@@ -14,7 +14,7 @@ Files someone is editing right now. Don't edit a locked file; ask the holder und
 
 | File | Held by | Since | For |
 |---|---|---|---|
-| Night-Vision pack.json | codex | 2026-11-23 | Tube palette |
+| (none) | | | |
 
 ## Now
 
@@ -48,6 +48,8 @@ receiver has acted on it.
   HUD FPV is Codex's pack, so whoever builds it coordinates with Codex first.
 
 ## Done (last ~10)
+
+- Codex: Night Vision 0.2.2 phosphor palette packaged and shader patch verified. In-game color check pending.
 
 - 2026-11-23 codex: NVG keyboard brightness up/down, version 0.2.1 on `codex/nvg-brightness`. Binding tests and both installer round trips passed. In-cockpit gain response still needs a flight check.
 

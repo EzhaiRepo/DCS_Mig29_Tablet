@@ -2,7 +2,7 @@
  "schema": 1,
  "updateSchema": 1,
  "id": "pack-night-vision",
- "version": "0.2.1",
+ "version": "0.2.2",
  "packSet": "migtablet-0.6.19",
  "baseMin": "0.6.19",
  "baseMax": "0.6.19",
@@ -77,7 +77,7 @@
    ],
    "kind": "patch",
    "baseHash": "02ef526dcce1b44c86048b330bb1eba481942d3863345096b5bd7f56478965f2",
-   "hash": "e613bcf24fae5dbbebf6f9f3f5280338fdf02794b3494b07bd044300c47bc4c2",
+   "hash": "18139cecfacc3e5bcb8143de95bc284ee0a4a64e8222a4f5dc6c97e2eda069f2",
    "ops": [
     {
      "offset": 0,
