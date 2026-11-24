@@ -1,0 +1,113 @@
+{
+ "schema": 1,
+ "updateSchema": 1,
+ "id": "pack-night-vision",
+ "version": "0.2.2",
+ "packSet": "migtablet-0.6.19",
+ "baseMin": "0.6.19",
+ "baseMax": "0.6.19",
+ "minInstaller": "0.6.24",
+ "dcsVersion": "2.9.31.29434",
+ "components": [
+  {
+   "id": "night-vision",
+   "name": "MiG-29A Night Vision",
+   "description": "Native cockpit goggles with keyboard toggle and brightness controls.",
+   "requires": [
+    "core"
+   ]
+  },
+  {
+   "id": "night-vision-alignment",
+   "name": "NVG white rim - alignment test",
+   "description": "Experimental DCS-wide goggles shader. Outlines nearby depth edges to check zero-offset alignment.",
+   "requires": [
+    "night-vision"
+   ]
+  }
+ ],
+ "files": [
+  {
+   "root": "dcs",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/fonts.lua",
+   "components": [
+    "night-vision"
+   ],
+   "kind": "patch",
+   "baseHash": "8754bac0ab6e3194ced4022e0eae2d3bb6e31418521c76c6d0497069fe355101",
+   "hash": "7efce90a03180727f02d66c0faa3acece5466ff3759c6e8ab5fa1e33c6056733",
+   "ops": [
+    {
+     "offset": 0,
+     "length": 8882
+    },
+    {
+     "blob": "patches/fonts-append.txt"
+    }
+   ]
+  },
+  {
+   "root": "dcs",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/NightVision/Register.lua",
+   "components": [
+    "night-vision"
+   ],
+   "kind": "file",
+   "hash": "2eced8ccc1b792685ca9777c7b3e8487eff89b1fd479f975ca077021baa1bd38",
+   "blob": "src/Register.lua"
+  },
+  {
+   "root": "dcs",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Input/MiG-29-Fulcrum/keyboard/Keyboard.lua",
+   "components": [
+    "night-vision"
+   ],
+   "kind": "file",
+   "hash": "cd7e6793d50229ac22957f5daff16f2838ff48598c3e360527a754c1f5f0f4bb",
+   "blob": "src/Keyboard.lua",
+   "legacyHashes": [
+    "6a7f8546062177fc1010e154f897e8770928c598fc2069496a6a6e2b6e4199b5"
+   ]
+  },
+  {
+   "root": "dcs",
+   "path": "Bazar/shaders/PostEffects/NVD_HDR.fx",
+   "components": [
+    "night-vision-alignment"
+   ],
+   "kind": "patch",
+   "baseHash": "02ef526dcce1b44c86048b330bb1eba481942d3863345096b5bd7f56478965f2",
+   "hash": "18139cecfacc3e5bcb8143de95bc284ee0a4a64e8222a4f5dc6c97e2eda069f2",
+   "ops": [
+    {
+     "offset": 0,
+     "length": 2801
+    },
+    {
+     "blob": "src/alignment-include.txt"
+    },
+    {
+     "offset": 2801,
+     "length": 326
+    },
+    {
+     "blob": "src/alignment-composite.txt"
+    },
+    {
+     "offset": 3127,
+     "length": 873
+    }
+   ]
+  },
+  {
+   "root": "dcs",
+   "path": "Bazar/shaders/PostEffects/MiGTabletNvgAlignment.hlsl",
+   "components": [
+    "night-vision-alignment"
+   ],
+   "kind": "file",
+   "hash": "15107c46d71d608a67eb6e248fbdae450fbb4930460c79bfd772f0ed247b8d5a",
+   "blob": "src/NvgAlignment.hlsl"
+  }
+ ]
+}

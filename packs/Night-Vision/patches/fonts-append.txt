@@ -1,0 +1,3 @@
+
+-- MiGTablet optional native goggles
+dofile(LockOn_Options.script_path .. "MiGTablet/NightVision/Register.lua")

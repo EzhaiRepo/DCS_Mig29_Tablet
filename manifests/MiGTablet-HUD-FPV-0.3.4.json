@@ -14,36 +14,38 @@
  "dcsVersion": "2.9.31.29434",
  "files": [
   {
-   "blob": "blobs/d59cb557ac8d52b9c98afa4d445f5d64c632979b4dc0b0926c844abebdf98d6c",
+   "blob": "blobs/2bd5bf4116bb5bbe372e3a7134b0da03aa795873956f95002973de88509b7fa4",
    "components": [
     "hud-fpv"
    ],
-   "hash": "d59cb557ac8d52b9c98afa4d445f5d64c632979b4dc0b0926c844abebdf98d6c",
+   "hash": "2bd5bf4116bb5bbe372e3a7134b0da03aa795873956f95002973de88509b7fa4",
    "kind": "file",
    "legacyHashes": [
-    "bcd3b3ad02e033cdc5a8cfb6f9ef1907f0b40d2cc26a69c1707cd758c9afb929",
     "368a13c17e328903153e0b17ffd06b03d646070ba7d2c92183d7299b66979bb2",
+    "6ca0a0c2b1ac312981cd717960c76ee7caee32d5e57f36ee2cf42bdededd21b6",
     "9b8d67d724da5891992c255f17c164d7527d7d1e81cb017980ad253b4016c4d7",
-    "d99df05867227d414d5a462ba4d4c97a7077681d7e3da39f5f6bec30591b4081",
-    "6ca0a0c2b1ac312981cd717960c76ee7caee32d5e57f36ee2cf42bdededd21b6"
+    "bcd3b3ad02e033cdc5a8cfb6f9ef1907f0b40d2cc26a69c1707cd758c9afb929",
+    "d59cb557ac8d52b9c98afa4d445f5d64c632979b4dc0b0926c844abebdf98d6c",
+    "d99df05867227d414d5a462ba4d4c97a7077681d7e3da39f5f6bec30591b4081"
    ],
    "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/FPV/FPVDevice.lua",
    "root": "dcs"
   },
   {
-   "blob": "blobs/4307a3bd19212ce0ddc2f4d48a3ab20a791053966ac80c5cd66ef910892192d2",
+   "blob": "blobs/78f2ad591575ceff4401c1a8675aa1ccf99c266b3ed1d9f2c1470582733a4c0a",
    "components": [
     "hud-fpv"
    ],
-   "hash": "4307a3bd19212ce0ddc2f4d48a3ab20a791053966ac80c5cd66ef910892192d2",
+   "hash": "78f2ad591575ceff4401c1a8675aa1ccf99c266b3ed1d9f2c1470582733a4c0a",
    "kind": "file",
    "legacyHashes": [
-    "fd7fda4d6ec63693da8aaa8d0129c668acd1ed01bdaf6adb6dd94aa9055d9d0b",
-    "2bf39731b2d9f57a824c237b3836c8162bddcdfa32a014508191f81767f57f1b",
     "208b101f225076df94c4813e84e3684d069d62302991650ea1370b6b95b3124a",
+    "2142e3f8f75a01dc5d4065bb134bdad923d4f498eb73377106004f30a5ccabc6",
+    "2bf39731b2d9f57a824c237b3836c8162bddcdfa32a014508191f81767f57f1b",
     "387606ca55f37514acc6a6536d0fb0ec10d879e25b242590088c240493f07a9e",
+    "4307a3bd19212ce0ddc2f4d48a3ab20a791053966ac80c5cd66ef910892192d2",
     "55ac38b84606eccbd66d853bc6af3436d71d852259b878936f1137f92fd1eae6",
-    "2142e3f8f75a01dc5d4065bb134bdad923d4f498eb73377106004f30a5ccabc6"
+    "fd7fda4d6ec63693da8aaa8d0129c668acd1ed01bdaf6adb6dd94aa9055d9d0b"
    ],
    "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/FPV/FPVPage.lua",
    "root": "dcs"
@@ -186,5 +188,5 @@
  "packSet": "migtablet-0.6.19",
  "schema": 1,
  "updateSchema": 1,
- "version": "0.3.2"
+ "version": "0.3.4"
 }

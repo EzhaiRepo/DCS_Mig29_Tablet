@@ -7,7 +7,7 @@ do
         if not loader then error(err) end
         return loader()
     end)
-    if ok and type(result)=='table' then native=result;MiGTabletNative=native end
+    if ok and type(result)=='table' then native=result end
     local cruiseNative
     local cruiseOK,cruiseResult=pcall(function()
         return assert(package.loadlib(root..'MiGTabletCruise.dll','luaopen_MiGTabletCruise'))()

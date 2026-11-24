@@ -2,7 +2,7 @@
 -- actually installs (device@core.lua) in every Core UI folder. Run: python -I tools/run_lua_tests.py
 local pass,fail=0,0
 local function check(n,c,e)if c then pass=pass+1;print('PASS '..n)else fail=fail+1;print('FAIL '..n..(e and ('  '..tostring(e))or''))end end
-for _,PACKDIR in ipairs({'packs/Core-UI','packs/Core-UI-Mirror-Test'})do
+for _,PACKDIR in ipairs({'packs/Core-UI'})do
 local path=PACKDIR..'/src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/device@core.lua'
 local f=io.open(path,'rb')
 if f then

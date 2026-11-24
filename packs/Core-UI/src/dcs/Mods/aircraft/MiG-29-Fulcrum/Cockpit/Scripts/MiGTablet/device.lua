@@ -6,6 +6,7 @@ local link16=dofile(base..'Link16Picture.lua').new()
 local Link16Raw=dofile(base..'Link16Raw.lua')
 local AirDefense=dofile(base..'AirDefense.lua')
 local adTarget=dofile(base..'ADTargeting.lua').new()
+adTarget.stationDisplay=dofile(base..'StationDisplay.lua')
 adTarget.navigation=dofile(base..'NavigationLines.lua')
 adTarget.cruiseAPI=dofile(base..'CruiseProfile.lua')
 adTarget.cruise=adTarget.cruiseAPI.new()
@@ -105,6 +106,7 @@ adTarget.displayHold=dofile(base..'DisplayControl.lua').new()
 adTarget.terminated=false
 adTarget.displayPointer=pointer
 adTarget.shellPreferences=adTarget.shellPreferences or {}
+local SnapshotData=dofile(base..'SnapshotData.lua')
 local UI=dofile(base..'UI055.lua')
 local ui={mapOn=true,tools=false,confirm=nil,keyStart=nil,keyReady=false,compass=true,keyClosing=nil}
 local offsets={0,0}
@@ -143,11 +145,27 @@ local releaseLatched=false
 local shotCount=0
 local releaseDestination
 local writeCommand
+-- Core UI 0.6.29.3 (#28): which system a trigger press goes to. The tablet backend only while a tablet
+-- weapon is there for it to release; everything else (R-73, R-60, R-60M, gun) goes to the stock trigger.
+-- Backend when the tablet's selected station (3/5) still holds a tablet weapon, or when the tablet has
+-- been used (a station selected or deselected) and the aircraft's own selected station holds one: the
+-- stock trigger must never release a tablet weapon. Without export data it behaves as before 0.6.29.3.
+-- Before 0.6.29.3 an emptied tablet station, or any deselect, kept every trigger press on the backend.
+local function backendRelease(snap,priority,deselected)
+    if not devices.TABLET_WEAPONS then return false end
+    local stores=type(snap)=='table' and snap.stores
+    if type(stores)~='table' then return deselected end
+    if priority>0 and stores[priority]~=nil then return true end
+    if priority>0 or deselected then
+        local native=tonumber(snap.currentStation)
+        return native~=nil and stores[native]~=nil
+    end
+    return false
+end
 local function releaseCommand(value)
     if value>0 and writeCommand then writeCommand() end
     local priority=tonumber(get_param_handle('MIGTAB_PRIORITY'):get()) or 0
-    if value>0 then releaseDestination=devices.TABLET_WEAPONS and priority>0 and snapshot.modern and true or false end
-    if value>0 and tonumber(get_param_handle('MIGTAB_DESELECTED'):get())==1 then releaseDestination=true end
+    if value>0 then releaseDestination=backendRelease(snapshot,priority,tonumber(get_param_handle('MIGTAB_DESELECTED'):get())==1) end
     local useBackend=releaseDestination
     if value<=0 then releaseDestination=nil end
     if useBackend and type(dispatch_action)=='function' then
@@ -408,9 +426,10 @@ local function legacyClick(x,y,long)
     elseif page=='WPN' then
         if hit(28/2048,174/1430,502/2048,319/1430) or hit(518/2048,174/1430,992/2048,319/1430) then
             local station=u<.5 and 3 or 5
-            if (snapshot.stores or {})[station] and devices.TABLET_WEAPONS then
+            if devices.TABLET_WEAPONS then
                 local selected=tonumber(get_param_handle('MIGTAB_PRIORITY'):get())or 0
-                dispatch_action(devices.TABLET_WEAPONS,3401,selected==station and 0 or station)
+                local choice=adTarget.stationDisplay.tap(station,selected,snapshot.stores)
+                if choice~=nil then dispatch_action(devices.TABLET_WEAPONS,3401,choice) end
             end
             return
         end
@@ -508,6 +527,10 @@ local function click(x,y,long)
  -- Confirmation gets input priority even when an editor is still animating.
  if s.confirm and (x<.20 or x>.80 or y<.35 or y>.65)then
   ui.confirm=nil;held=nil;writeCommand();return
+ end
+ if settings and y>=.13 and y<=.20 then
+  if x>=.03 and x<=.26 then ui.mirrorOpen=not ui.mirrorOpen;held=nil;return end
+  if ui.mirrorOpen and x>=.29 and x<=.53 then ui.mirrorOriginal=not ui.mirrorOriginal;held=nil;return end
  end
  if settings and x<.56 and y>=.075 then settings=false;held=nil;writeCommand();return end
  if s.editor and not s.confirm and not ui.keyReady then return end
@@ -700,7 +723,12 @@ function SetCommand(command,value)
     elseif command==3003 and value>0 then pages[1]=pages[1]==5 and 6 or(pages[1]==6 and 2 or 5)
     elseif command==3004 and value>0 then pages[2]=pages[2]==1 and 4 or 1
     elseif command==3005 then
-        if value>0 and (ui.confirm or modal or threatUI.open or settings or not power or not visible)then status='CLOSE INPUT BEFORE RELEASE';return end
+        -- 0.6.29.3 (#28): an open tablet input, or a hidden or switched-off tablet, only holds back tablet
+        -- weapons. A press for the stock weapons (R-73, R-60, R-60M, gun) always goes through.
+        if value>0 and (ui.confirm or modal or threatUI.open or settings or not power or not visible)
+            and backendRelease(snapshot,tonumber(get_param_handle('MIGTAB_PRIORITY'):get()) or 0,
+                tonumber(get_param_handle('MIGTAB_DESELECTED'):get())==1) then
+            status='CLOSE INPUT BEFORE RELEASE';return end
         -- Keep the original station selection and release command, with a single pulse.
         if value>0 and not releaseLatched then
             if snapshot.station then
@@ -850,21 +878,21 @@ function update()
         if route.loaded then status='READY' end
     end
     if now>=nextState then
-        local ok,s=pcall(dofile,root..'runtime.lua')
+        local ok,s=pcall(SnapshotData.read,root..'runtime.lua')
         if ok and type(s)=='table' and math.abs(now-(s.time or -100))<2 then snapshot=s else snapshot={} end
         local f=io.open(root..'receipt.txt','r')
         if f then receipt=f:read('*l') or '';f:close() end
         nextState=now+.2
         local newest
         for slot=0,1 do
-            local okL16,frame=pcall(dofile,root..'link16.'..slot..'.lua')
+            local okL16,frame=pcall(SnapshotData.read,root..'link16.'..slot..'.lua')
             if okL16 and type(frame)=='table' and frame.ownID==snapshot.ownID and finite(frame.time)
               and finite(frame.sequence) and (not newest or frame.time>newest.time or (frame.time==newest.time and frame.sequence>newest.sequence)) then newest=frame end
         end
         link16Frame=Link16Raw.convert(newest,geo_to_lo_coords)
-        local okAD,plannedAD=pcall(dofile,root..'planned-ad.lua')
+        local okAD,plannedAD=pcall(SnapshotData.read,root..'planned-ad.lua')
         snapshot.plannedAD=okAD and plannedAD or nil
-        local okNet,net=pcall(dofile,root..'network.lua')
+        local okNet,net=pcall(SnapshotData.read,root..'network.lua')
         if okNet and type(net)=='table' and math.abs(now-(net.time or -100))<3 then network=net
         else network={tracks={}} end
         if not snapshot.rwrAvailable and network.rwrAvailable then
@@ -900,6 +928,29 @@ function update()
         put('COMPASSANGLE'..mark,math.atan2(hx,hy))
     end
     local chosen=tonumber(get_param_handle('MIGTAB_PRIORITY'):get()) or 0
+    -- Core UI 0.6.29.3 (#28): drop the tablet station once its last weapon is gone (released or
+    -- jettisoned), so an empty station no longer stays selected. Fresh export data only: the weapon
+    -- must have been seen on the selected station, then be missing in two snapshots in a row.
+    do
+        local w=adTarget.emptyWatch or {};adTarget.emptyWatch=w
+        if w.snapshot~=snapshot then
+            w.snapshot=snapshot
+            local stores=snapshot.stores
+            if chosen<=0 then w.station=nil
+            elseif type(stores)=='table' then
+                if stores[chosen] then w.station,w.missing=chosen,0
+                elseif w.station==chosen then
+                    w.missing=(w.missing or 0)+1
+                    if w.missing>=2 and devices.TABLET_WEAPONS and type(dispatch_action)=='function' then
+                        w.station=nil
+                        dispatch_action(devices.TABLET_WEAPONS,3401,0)
+                        status='STATION '..chosen..' EMPTY / DESELECTED'
+                        if log and log.write then log.write('MIGTABLET',log.INFO,'STATION '..chosen..' empty: deselected') end
+                    end
+                end
+            end
+        end
+    end
     local chosenStore=(snapshot.stores or {})[chosen]
     put('CCRP',chosenStore and shortWeapon(chosenStore.name):find('GBU',1,true) and 1 or 0)
     for level=1,4 do put('WSTYPE'..level,chosenStore and chosenStore.wsType and chosenStore.wsType[level] or 0) end
@@ -969,6 +1020,8 @@ function update()
     local distance=wp and math.sqrt((wp.x-x)^2+(wp.z-z)^2)/1852 or 0
     local correction=(math.deg(bearing-heading)+180)%360-180
     put('CLOCK',ftime(type(get_absolute_model_time)=='function' and get_absolute_model_time() or now))
+    if not (settings and visible and power) then ui.mirrorOpen=false end
+    put('TEST_CAM',ui.mirrorOpen and 1 or 0);put('TEST_CAM_ORIG',ui.mirrorOriginal and 1 or 0)
     put('BRIGHT',bright);put('DIM',1-(bright^1.8613531161467862));put('ON',visible and power and 1 or 0);put('SETUP',settings and 1 or 0)
     put('HIDE',visible and 0 or 1)
     local axesOn=false -- old model slider bounds no longer match this layout
@@ -1035,14 +1088,14 @@ function update()
     put('WPCOURSE',math.floor(math.deg(bearing)+.5)%360)
     put('WPAVAILABLE',wp and 1 or 0)
     put('WPN',snapshot.weapon or 'NO ADDED WEAPON')
-    for _,side in ipairs({{'STOREL',3},{'STORER',5}}) do
-        local store=(snapshot.stores or {})[side[2]]
-        local name=store and shortWeapon(store.name) or 'N/A'
-        put(side[1],name)
-        put(side[1]=='STOREL' and 'COUNTL' or 'COUNTR',store and string.format('QTY %d',store.count or 0) or ' ')
-    end
     put('HARM',snapshot.harm and 1 or 0)
     local selectedStation=tonumber(get_param_handle('MIGTAB_PRIORITY'):get())or 0
+    local emptyStation=adTarget.stationDisplay.update(snapshot,selectedStation,shortWeapon,put)
+    local mismatch=emptyStation and (emptyStation..' native='..tostring(snapshot.currentStation or 'unknown'))
+    if mismatch~=adTarget.emptyStationReport then
+        adTarget.emptyStationReport=mismatch
+        if mismatch and log and log.write then log.write('MIGTABLET',log.INFO,'TABLET EMPTY selection='..mismatch) end
+    end
     local selectedStore=(snapshot.stores or {})[selectedStation]
     local cruiseNames={SLAM='AGM-84E SLAM',SCALP='SCALP'}
     local function cruiseName(store)
@@ -1082,8 +1135,6 @@ function update()
     adTarget.navigation.publish(put,L.clipLeg,mapDelta,x,z,mapOriginX,mapOriginZ,wp,target)
     local point=groundTarget()
     local priority=tonumber(get_param_handle('MIGTAB_PRIORITY'):get()) or 0
-    put('LEFT_SELECTED',priority==3 and 1 or 0)
-    put('RIGHT_SELECTED',priority==5 and 1 or 0)
     local releaseState=tostring(get_param_handle('MIGTAB_RELEASE_STATUS'):get() or ''):gsub('^%s+','')
     local hints={master_safe='MASTER ARM SAFE',weapon_power_off='WEAPON POWER OFF',
         target_not_ready='SET TARGET',no_station='SELECT STATION',station_deselected='SELECT STATION',empty_station='STATION EMPTY',

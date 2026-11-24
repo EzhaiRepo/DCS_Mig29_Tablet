@@ -7,7 +7,7 @@
  "baseMin": "0.6.19",
  "baseMax": "0.6.19",
  "id": "pack-core-ui",
- "version": "0.6.29.2",
+ "version": "0.6.37.2",
  "components": [
   {
    "id": "core",
@@ -30,8 +30,10 @@
     "17836b7ee641f8cdc05a3625e8687268756685884a42519b2dc6a309f1ba4f13",
     "1ec1a051334d57ff6d9913ba25eb0f1f42ff6081050c7f513148dcd090b438af",
     "24be4e9f85c2350606495f5ee9d98c2c415721e6a0e14b60048fa4f9bb911d87",
+    "356dcdf2e1d65acbc06cb10b7c5a30c23fc7a131bfe4b6ae0a1aac38a51c2e7c",
     "612c2b619753bc6996517e0adc97caac73c4c84bc448e141c4324b9f6e0ae189",
-    "8895ba4514db406feaf783677c874214e540f676d376fce0c38a3375e3276232"
+    "8895ba4514db406feaf783677c874214e540f676d376fce0c38a3375e3276232",
+    "cc37d402db384d6d2ea1504539660116d3649671b520571a5a57c1fc070ef35a"
    ],
    "variants": [
     {
@@ -152,9 +154,10 @@
    "components": [
     "core"
    ],
-   "hash": "187c6ec6e6905beb6310a4d7bdacd4861fe6b275e26904fd5c70e1605c5a0c29",
+   "hash": "dc4484ceba6cede97be09fa32166962f4ee86419adee4344145af6c598b9aa05",
    "blob": "src/sg/Scripts/MiGTablet/HARMThreatResolver.lua",
    "legacyHashes": [
+    "187c6ec6e6905beb6310a4d7bdacd4861fe6b275e26904fd5c70e1605c5a0c29",
     "71da8cfc6308ec32d2a30aeefb768843541882eb0733882618346271870cd53e"
    ]
   },
@@ -198,6 +201,31 @@
    "legacyHashes": [
     "87187152ed08a31a391facde63e21d42f779801f10f742e0150862d53a1b498d"
    ]
+  },
+  {
+   "root": "dcs",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/SnapshotData.lua",
+   "kind": "file",
+   "components": [
+    "core"
+   ],
+   "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/SnapshotData.lua"
+  },
+  {
+   "root": "dcs",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/MirrorControls.lua",
+   "kind": "file",
+   "components": [
+    "core"
+   ],
+   "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/MirrorControls.lua"
+  },
+  {
+   "root": "dcs",
+   "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/StationDisplay.lua",
+   "kind": "file",
+   "components": ["core"],
+   "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/StationDisplay.lua"
   }
  ]
 }

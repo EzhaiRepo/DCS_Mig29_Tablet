@@ -1,0 +1,7 @@
+	// Recover tube intensity after the native gain and noise pass.
+	float signal = max(result.g, 0.0);
+	float tone = signal / (0.9 + signal);
+	float3 phosphor = lerp(float3(0.55, 0.91, 0.96), float3(0.62, 1.0, 0.96), tone);
+	result = tone * phosphor;
+	float rim = MiGTabletAlignmentRim(i.projPos.xy);
+	result = lerp(result, max(result, float3(1, 1, 1)), rim);
