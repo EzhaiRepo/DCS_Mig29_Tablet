@@ -16,13 +16,8 @@ root.controllers = {{"parameter_in_range",0,0.5,1.5},
 Add(root)
 
 local glyph = create_HD_element("ceSMultiLine")
-glyph.name = "MIGTAB_FPV_STROKES"
-glyph.parent_element = root.name
-glyph.material = "HUD_STROKE"
-glyph.level = HD_DEFAULT_LEVEL
-glyph.h_clip_relation = h_clip_relations.COMPARE
-glyph.thickness = getThickness()
-glyph.fuzziness = getFuziness()
+-- Use the same material, color controller and clip level as the horizon strokes.
+setStrokeCommonProperties(glyph, "MIGTAB_FPV_STROKES", root.name)
 local vertices, indices = {}, {}
 for i=0,31 do
     local angle = 2 * math.pi * i / 32

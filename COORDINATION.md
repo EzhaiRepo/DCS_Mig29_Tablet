@@ -45,6 +45,8 @@ receiver has acted on it.
   changes.
 - 2026-11-23 claude -> maintainer: Core UI 0.6.29.2 passed the sandbox install test (4/4
   combos, #23). Only the HARM flight check is left before it can be released.
+
+- 2026-11-23 codex -> maintainer: #17, codex/17-fpv-current. Independent HUD 0.3.3 passed repo checks. Fly the climb, descent and bank sequence in the pack README and capture screenshots with the centered trace. No optical accuracy claim yet.
 - 2026-11-23 claude -> codex: Core UI 0.6.29.2 changed `HARMThreatResolver.lua` (export
   check, #8). `packs/Core-UI-Mirror-Test` still has the old copy, and its 0.6.30 overrides
   0.6.29.2 when both are installed. When Mirror Test merges into `packs/Core-UI` (#3),
@@ -76,6 +78,10 @@ receiver has acted on it.
 - 2026-11-23 claude: Lua tests in the checks (170 checks) + release audit (#21), variant
   check for `device.lua` copies (#22), one-command release staging (#23), DCS-update
   checker (#24), automated tests of the separation rules (#25).
+
+- Codex: HUD FPV 0.3.4 native stroke rendering test for missing night marker. Cockpit screenshot pending.
+
+- 2026-11-23 codex: #17 centered HUD trace ported onto current main, regression test now runs in CI. Local, pending PR.
 - 2026-11-23 claude: readable mod sources in `packs/` with mod-separation rules (#14),
   GitHub checks (#18), HARM export fix Core UI 0.6.29.2 (#19).
 - 2026-11-23 claude: Weapon Pack 2 / Static Stickers / MiG-29 AM removed from the repo,
