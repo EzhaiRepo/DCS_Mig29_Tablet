@@ -710,6 +710,34 @@ for _,spec in ipairs({{'VOLUME',.3075,'VOL'},{'BRIGHT',.4475,'BRT'},{'MAPBRIGHT'
  local pressed=gateFor(thumb,{'MIGTAB_UI_SLIDER_'..spec[3]},{{'parameter_in_range',0,.9,1.1}})
  circle(pressed,0,0,.013,.013*SW/SH,'uiCyan')
 end
+local function drawCamera(parent,x,y,width)
+ local material=MakeMaterial('mirrors1',{255,255,255,255})
+ local w=width*SW
+ local h=w/3
+ for original=0,1 do
+  local layer=gateFor(parent,{'MIGTAB_TEST_CAM_ORIG'},{{'parameter_in_range',0,original-.1,original+.1}})
+  local e=element('ceTexPoly',layer,x,y)
+  e.material=material
+  e.vertices={{0,0},{w,0},{w,-h},{0,-h}}
+  e.indices={0,1,2,0,2,3}
+  e.tex_coords=original==0 and {{1,0},{0,0},{0,1},{1,1}} or {{0,0},{1,0},{1,1},{0,1}}
+  add(e)
+ end
+end
+do
+ local function cameraGate(parent,name,state)
+  return gateFor(parent,{'MIGTAB_'..name},{{'parameter_in_range',0,state-.1,state+.1}})
+ end
+ local closed=cameraGate(settings,'TEST_CAM',0)
+ local opened=cameraGate(settings,'TEST_CAM',1)
+ for _,item in ipairs({{closed,'OPEN CAMERA'},{opened,'CLOSE CAMERA'}}) do
+  rect(item[1],.03,.13,.26,.20,'uiPanel')
+  text(item[1],.145,.165,item[2],'uiWhite',.0026)
+ end
+ rect(opened,.29,.13,.53,.20,'uiPanel')
+ text(opened,.41,.165,'FLIP IMAGE','uiWhite',.0026)
+ drawCamera(opened,.03,.30,.50)
+end
 local tools=gateFor(canvas,{'MIGTAB_UI_TOOLS','MIGTAB_ON','MIGTAB_SETUP'},{{'parameter_in_range',0,.9,1.1},{'parameter_in_range',1,.9,1.1},{'parameter_in_range',2,-.1,.1}})
 -- Spaced translucent tool buttons; no enclosing opaque grid.
 local confirm=gateFor(canvas,{'MIGTAB_UI_CONFIRM'},{{'parameter_in_range',0,.9,1.1}})
@@ -844,6 +872,20 @@ line(airportNotice,{{.24,.078},{.76,.078}},'uiCyan')
 text(airportNotice,.50,.027,'Flip to WAYPOINT and FLTCTL','uiWhite',.0045)
 text(airportNotice,.50,.057,'to select airport.','uiWhite',.0045)
 
+
+-- Draw ahead of the shell so its home bar stays accessible.
+do
+ local camera=node(root,-.5,-.5,{'MIGTAB_HOME_CAMERA','MIGTAB_ON'},{{'parameter_in_range',0,.9,1.1},{'parameter_in_range',1,.9,1.1}})
+ rect(camera,0,0,1,1,'uiPanel')
+ text(camera,.5,.08,'CENTER MIRROR','uiWhite',.004)
+ drawCamera(camera,.05,.20,.90)
+ text(camera,.5,.70,'Blank image? Enable Toggle Mirrors in DCS.','uiWhite',.0028)
+ local controls=dofile(LockOn_Options.script_path..'MiGTablet/MirrorControls.lua')
+ for _,button in ipairs(controls.buttons) do
+  rect(camera,button.x0,controls.top,button.x1,controls.bottom,'uiPanel')
+  text(camera,(button.x0+button.x1)/2,.84,button.label,'uiWhite',.003)
+ end
+end
 
 -- MiGTablet shell overlay: lock screen and optional home screen (Tablet lock screen component).
 -- A missing or failing module leaves the page above unchanged.

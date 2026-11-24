@@ -5,7 +5,6 @@
   "blobs/024bc3a9194d6db7d16c6bbc52bd53d221c883c3565386e8344aaf7eda9ca9f6",
   "blobs/0c97362ee0fa71d4334dc00b0857d215190be449a5ec532660c81a575d075001",
   "blobs/0ec80ae5bd15cd63467434998bcd68de1a6f7d4fae44d2b48f0b1d5d24e95534",
-  "blobs/187c6ec6e6905beb6310a4d7bdacd4861fe6b275e26904fd5c70e1605c5a0c29",
   "blobs/26d15341a9973569b699036bc64e2aab71e11f170e89b678aacf60d0c99ddce3",
   "blobs/3a7c0240e249e39f3160141845de5c036295f400b1734651ec02d917db6ab0da",
   "blobs/3d77dc0f8d8a7680ad0a93938676cae0d6953ab5fe8e1084ee33ede73a006e7c",
@@ -16,136 +15,137 @@
   "blobs/f6cca7be0f035ee722d31f01e1fe824adf16e2f5ce43d451c2746decff11c8aa",
   "blobs/347d838f17d724367ebe0d96b28e70890897c573464812146451911c4c5aa3f5",
   "blobs/f8c669d1d22d6952630a805feebd849634b90f442bdb9f498aa91dea8f305421",
-  "README.txt"
+  "README.txt",
+  "blobs/dc4484ceba6cede97be09fa32166962f4ee86419adee4344145af6c598b9aa05"
  ],
  "dateTime": {
   "manifest.json": [
    2026,
    11,
-   22,
-   12,
-   50,
-   10
+   23,
+   19,
+   9,
+   58
   ],
   "blobs/024bc3a9194d6db7d16c6bbc52bd53d221c883c3565386e8344aaf7eda9ca9f6": [
    2026,
    11,
-   22,
-   12,
-   50,
-   10
+   23,
+   19,
+   9,
+   58
   ],
   "blobs/0c97362ee0fa71d4334dc00b0857d215190be449a5ec532660c81a575d075001": [
    2026,
    11,
-   22,
-   12,
-   50,
-   10
+   23,
+   19,
+   9,
+   58
   ],
   "blobs/0ec80ae5bd15cd63467434998bcd68de1a6f7d4fae44d2b48f0b1d5d24e95534": [
    2026,
    11,
-   22,
-   12,
-   50,
-   10
-  ],
-  "blobs/187c6ec6e6905beb6310a4d7bdacd4861fe6b275e26904fd5c70e1605c5a0c29": [
-   2026,
-   11,
-   22,
-   12,
-   50,
-   10
+   23,
+   19,
+   9,
+   58
   ],
   "blobs/26d15341a9973569b699036bc64e2aab71e11f170e89b678aacf60d0c99ddce3": [
    2026,
    11,
-   22,
-   12,
-   50,
-   10
+   23,
+   19,
+   9,
+   58
   ],
   "blobs/3a7c0240e249e39f3160141845de5c036295f400b1734651ec02d917db6ab0da": [
    2026,
    11,
-   22,
-   12,
-   50,
-   10
+   23,
+   19,
+   9,
+   58
   ],
   "blobs/3d77dc0f8d8a7680ad0a93938676cae0d6953ab5fe8e1084ee33ede73a006e7c": [
    2026,
    11,
-   22,
-   12,
-   50,
-   10
+   23,
+   19,
+   9,
+   58
   ],
   "blobs/b068173cefb517229f280fd39286a7bb23702497d6dda2f8e2e214c1c289b7d1": [
    2026,
    11,
-   22,
-   12,
-   50,
-   10
+   23,
+   19,
+   9,
+   58
   ],
   "blobs/b7e6e48927733c87f831aeb2dcba0204d20e4730770f9090a45e580ee7cd3b42": [
    2026,
    11,
-   22,
-   12,
-   50,
-   10
+   23,
+   19,
+   9,
+   58
   ],
   "blobs/ce70ff0923e47670a8309ba881fd97386b59902bcc9bdb70a5c29a401497c326": [
    2026,
    11,
-   22,
-   12,
-   50,
-   10
+   23,
+   19,
+   9,
+   58
   ],
   "blobs/de9009aff073d5b253c77664c76d1065f4a46d7059f92894d3850c346f23b07e": [
    2026,
    11,
-   22,
-   12,
-   50,
-   10
+   23,
+   19,
+   9,
+   58
   ],
   "blobs/f6cca7be0f035ee722d31f01e1fe824adf16e2f5ce43d451c2746decff11c8aa": [
    2026,
    11,
-   22,
-   12,
-   50,
-   10
+   23,
+   19,
+   9,
+   58
   ],
   "blobs/347d838f17d724367ebe0d96b28e70890897c573464812146451911c4c5aa3f5": [
    2026,
    11,
-   22,
-   12,
-   50,
-   10
+   23,
+   19,
+   9,
+   58
   ],
   "blobs/f8c669d1d22d6952630a805feebd849634b90f442bdb9f498aa91dea8f305421": [
    2026,
    11,
-   22,
-   12,
-   50,
-   10
+   23,
+   19,
+   9,
+   58
   ],
   "README.txt": [
    2026,
    11,
-   22,
-   12,
-   50,
-   10
+   23,
+   19,
+   9,
+   58
+  ],
+  "blobs/dc4484ceba6cede97be09fa32166962f4ee86419adee4344145af6c598b9aa05": [
+   2026,
+   11,
+   23,
+   19,
+   9,
+   58
   ]
  },
  "manifestJson": {
@@ -157,8 +157,8 @@
  "compressLevel": 6,
  "unreferencedBlobs": [],
  "lock": {
-  "README.txt": "668107c0aafcc2e745ffbee8cd8b5589881c27ee28c9fb2f255606e04d499d11",
-  "pack.json": "146e7851d54ad3218441f8e1f124b2fba31361a71c3ad369ca81c37486c1335f",
+  "README.txt": "2787aecd4cdf4c1995003a643db83a4ee30710ec6c2d8ed16a6b1db123142518",
+  "pack.json": "7185551a60da42f5476375b2a539790f73966b6fa29b0dd89400d3d054fdaef4",
   "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/AirDefense.lua": "de9009aff073d5b253c77664c76d1065f4a46d7059f92894d3850c346f23b07e",
   "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/Audio.lua": "0c97362ee0fa71d4334dc00b0857d215190be449a5ec532660c81a575d075001",
   "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/DisplayControl.lua": "3d77dc0f8d8a7680ad0a93938676cae0d6953ab5fe8e1084ee33ede73a006e7c",
@@ -170,7 +170,7 @@
   "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/device@core.lua": "f8c669d1d22d6952630a805feebd849634b90f442bdb9f498aa91dea8f305421",
   "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/page.lua": "b7e6e48927733c87f831aeb2dcba0204d20e4730770f9090a45e580ee7cd3b42",
   "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/page@core.lua": "ce70ff0923e47670a8309ba881fd97386b59902bcc9bdb70a5c29a401497c326",
-  "src/sg/Scripts/MiGTablet/HARMThreatResolver.lua": "187c6ec6e6905beb6310a4d7bdacd4861fe6b275e26904fd5c70e1605c5a0c29",
+  "src/sg/Scripts/MiGTablet/HARMThreatResolver.lua": "dc4484ceba6cede97be09fa32166962f4ee86419adee4344145af6c598b9aa05",
   "src/sg/Scripts/MiGTablet/MissionNativeLoader.lua": "3a7c0240e249e39f3160141845de5c036295f400b1734651ec02d917db6ab0da",
   "src/sg/Scripts/MiGTablet/TabletLifecycle.lua": "f6cca7be0f035ee722d31f01e1fe824adf16e2f5ce43d451c2746decff11c8aa"
  }
