@@ -2,7 +2,7 @@
  "schema": 1,
  "updateSchema": 1,
  "id": "pack-night-vision",
- "version": "0.1.0",
+ "version": "0.2.0",
  "packSet": "migtablet-0.6.19",
  "baseMin": "0.6.19",
  "baseMax": "0.6.19",
@@ -15,6 +15,14 @@
    "description": "Native cockpit goggles (keyboard toggle).",
    "requires": [
     "core"
+   ]
+  },
+  {
+   "id": "night-vision-alignment",
+   "name": "NVG white rim - alignment test",
+   "description": "Experimental DCS-wide goggles shader. Outlines nearby depth edges to check zero-offset alignment.",
+   "requires": [
+    "night-vision"
    ]
   }
  ],
@@ -57,6 +65,46 @@
    "kind": "file",
    "hash": "6a7f8546062177fc1010e154f897e8770928c598fc2069496a6a6e2b6e4199b5",
    "blob": "src/Keyboard.lua"
+  },
+  {
+   "root": "dcs",
+   "path": "Bazar/shaders/PostEffects/NVD_HDR.fx",
+   "components": [
+    "night-vision-alignment"
+   ],
+   "kind": "patch",
+   "baseHash": "02ef526dcce1b44c86048b330bb1eba481942d3863345096b5bd7f56478965f2",
+   "hash": "e613bcf24fae5dbbebf6f9f3f5280338fdf02794b3494b07bd044300c47bc4c2",
+   "ops": [
+    {
+     "offset": 0,
+     "length": 2801
+    },
+    {
+     "blob": "src/alignment-include.txt"
+    },
+    {
+     "offset": 2801,
+     "length": 326
+    },
+    {
+     "blob": "src/alignment-composite.txt"
+    },
+    {
+     "offset": 3127,
+     "length": 873
+    }
+   ]
+  },
+  {
+   "root": "dcs",
+   "path": "Bazar/shaders/PostEffects/MiGTabletNvgAlignment.hlsl",
+   "components": [
+    "night-vision-alignment"
+   ],
+   "kind": "file",
+   "hash": "15107c46d71d608a67eb6e248fbdae450fbb4930460c79bfd772f0ed247b8d5a",
+   "blob": "src/NvgAlignment.hlsl"
   }
  ]
 }

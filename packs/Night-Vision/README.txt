@@ -1,6 +1,10 @@
-MiG-29A Night Vision 0.1.0 | cockpit test
+MiG-29A Night Vision 0.2.0 | Fusion alignment test
+DCS World 2.9.31.29434
 
-Place the ZIP in the update folder beside the MiGTablet installer. Select Tablet Core and MiG-29A Night Vision, apply, then restart DCS.
-In a night mission press Right Shift + N. Press it again to return to normal vision. To rebind, open MiG-29A Fulcrum controls, select the Keyboard column and search for "Night vision goggles - toggle".
-This build uses the DCS goggles effect and your installed shader appearance. The screenshot's blue phosphor is not a bundled preset.
-For feedback, report the DCS version, whether the binding appears, and what changes on each press. Remove the feature through the installer to restore the previous files.
+Place this ZIP in the update folder beside the MiGTablet installer. Select Tablet Core, MiG-29A Night Vision and NVG white rim - alignment test, apply, then restart DCS. This version supplies the original night vision component as well.
+
+Park about 12-150 metres from a hangar at night. Press Right Shift + N. Look at the roof against open sky, then turn or lean your head. The thin white line should sit on the building side of the roof edge and disappear behind the cockpit frame. The alignment offset is zero.
+
+This optional test uses a visible depth discontinuity as its calibration signal. A cold building can have a rim. A warm surface flush with the background can have none. Heat discrimination still requires an aligned thermal source.
+
+The optional component patches the shared DCS HDR night vision shader. Other aircraft using that shader can show the test while it is installed. The installer requires the matching original shader. To go back to ordinary goggles, clear the alignment test, keep Night Vision selected, apply, and restart DCS.

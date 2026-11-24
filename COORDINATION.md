@@ -14,7 +14,7 @@ Files someone is editing right now. Don't edit a locked file; ask the holder und
 
 | File | Held by | Since | For |
 |---|---|---|---|
-| packs/Night-Vision/pack.json | codex | 2026-11-23 | Fusion NVG alignment test |
+| (none) | | | |
 
 ## Now
 
@@ -48,6 +48,8 @@ receiver has acted on it.
   HUD FPV is Codex's pack, so whoever builds it coordinates with Codex first.
 
 ## Done (last ~10)
+
+- 2026-11-23 codex: NVG alignment experiment 0.2.0 in `codex/fusion-nvg`. Depth-edge calibration only. Patched effect compiles and the installer restores stock. Pending cockpit alignment and a verified same-view thermal input.
 
 - 2026-11-23 codex: Native night vision test pack 0.1.0, branch `codex/night-vision`. Installer round trips passed with Core and Core + HUD FPV. Maintainer cockpit check pending: Right Shift + N on and off at night.
 
