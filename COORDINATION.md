@@ -14,7 +14,7 @@ Files someone is editing right now. Don't edit a locked file; ask the holder und
 
 | File | Held by | Since | For |
 |---|---|---|---|
-| (none) | | | |
+| Night-Vision pack.json | codex | 2026-11-23 | Tube palette |
 
 ## Now
 
