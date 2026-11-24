@@ -21,8 +21,11 @@ permissions:
 env:
   # Release that holds the binary pieces (DLLs, textures, models, sounds) the build needs.
   ASSETS_RELEASE: assets-2026-11-23
-  # Released build the unchanged mods are compared with (content, since Linux zlib compresses differently).
-  BUILD_RELEASE: build-2026-11-23
+  # Released update ZIPs the built mods are compared with (content, since Linux zlib compresses differently).
+  # Keep it in step with BASELINE.txt: every ZIP BASELINE.txt lists must be in this release.
+  BUILD_RELEASE: build-2026-11-24
+  # Release that holds the setup EXE named in BASELINE.txt (only downloaded when the cache misses).
+  SETUP_RELEASE: build-2026-11-23
 
 jobs:
   build:
@@ -69,7 +72,7 @@ jobs:
         run: |
           if [ ! -f setup-cache/setup.exe ]; then
             mkdir -p setup-cache
-            gh release download "$BUILD_RELEASE" --repo "$GITHUB_REPOSITORY" --pattern '*-Setup.exe' --dir setup-cache
+            gh release download "$SETUP_RELEASE" --repo "$GITHUB_REPOSITORY" --pattern '*-Setup.exe' --dir setup-cache
             mv setup-cache/*-Setup.exe setup-cache/setup.exe
           fi
           echo "${{ steps.setup.outputs.sha }}  setup-cache/setup.exe" | sha256sum -c -
@@ -98,5 +101,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" out/*.zip --repo "$GITHUB_REPOSITORY" --draft \
-            --title "$GITHUB_REF_NAME" --notes "Built by GitHub Actions from $GITHUB_SHA. Attach the setup EXE, check BASELINE.txt, then publish."
+          # Attach the released bytes, not out/: Linux compresses differently, and the build step above has
+          # already checked that every out/ ZIP holds the same content as its update/ copy from BUILD_RELEASE.
+          mkdir -p release
+          for z in out/*.zip; do cp "update/$(basename "$z")" release/; done
+          cp setup-cache/setup.exe "release/$(grep -m1 -- '-Setup.exe' BASELINE.txt | awk '{print $2}')"
+          (cd release && sha256sum -- *) | sed 's/ [*]/  /' | sort -k2 > release-sha256.txt
+          awk '{print $1"  "$2}' BASELINE.txt | grep -E '[.](zip|exe)$' | sed 's#update/##' | sort -k2 > baseline-sha256.txt
+          diff release-sha256.txt baseline-sha256.txt
+          gh release create "$GITHUB_REF_NAME" release/* --repo "$GITHUB_REPOSITORY" --draft \
+            --title "$GITHUB_REF_NAME" --notes "Built by GitHub Actions from $GITHUB_SHA. Every file matches BASELINE.txt; check it, then publish."
