@@ -99,7 +99,7 @@
   "patches/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/Displays/HD_Symbology.lua.op1.txt": "f9eaec3107133fc116010c123ab08c469ac69cab23a53f57976a1ef70bceb2e6",
   "patches/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/Displays/HUD/indicator/Subsets/HUD_BASE_page.lua.op1.txt": "f8184eabadbbb998c55e3fec2ffda420f5aa27b79ea2f36caf0946cee71c0f6b",
   "patches/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/Tools.lua.op1.txt": "ef30c27687e0272c2af1ab0b4d1d2c6f20a8a0ddc0fe3bc22c4d97304bd98a44",
-  "patches/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/command_defs.lua.op1.txt": "47739f5e3f1a5b286dd68130abf286253c4eebea994fb0caa86af7bc39a5484b",
+  "patches/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/command_defs.lua.op1.txt": "1187de519d574144822ca8d7abe3aacda82f13a0d1bd71de1bf3bb5162dd1d60",
   "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/FPV/FPVDevice.lua": "297097aaa218936804c690e0666a9880c1612cc1a3141243e1f822e9f6b91448",
   "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/FPV/FPVPage.lua": "86b832ae6393b42fced3235f37bba88f600a004cb7158837319352366086488d",
   "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/FPV/FPVRegister.lua": "95035292d5c69f36671d219365baffda074ca1a7cae7fa8c7faf4fc8bc437b8a"

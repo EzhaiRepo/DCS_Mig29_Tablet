@@ -2,7 +2,7 @@
  "schema": 1,
  "updateSchema": 1,
  "id": "pack-hud-fpv",
- "version": "0.3.9",
+ "version": "0.3.9.1",
  "packSet": "migtablet-0.6.19",
  "baseMin": "0.6.19",
  "baseMax": "0.6.19",
@@ -163,7 +163,7 @@
    ],
    "kind": "patch",
    "baseHash": "24f43f62556abcc7b07b126f3a09e887a838559f20b543ae516bc4397da3c38c",
-   "hash": "47c7fada35f2a8d9108da158f47480a9822635a85b1de2477017689890f54dbe",
+   "hash": "b50500047374d4a5299192ee2c887f19140b2620738fd64955d16f05e56dbe4b",
    "ops": [
     {
      "offset": 0,
@@ -176,7 +176,8 @@
    "legacyHashes": [
     "9fdc718f813c15c427759e791257b2de50a2cd4ffaa051e2e1feed6bfb29fae5",
     "36671412377f8518be2d70183c6bfcbdb2f09972a985b663c082ac360d6ab606",
-    "bb70e8486a1f198652e4adcb9d7f4972fc997a3ee1fc42d9fc23ae12d8948b8e"
+    "bb70e8486a1f198652e4adcb9d7f4972fc997a3ee1fc42d9fc23ae12d8948b8e",
+    "47c7fada35f2a8d9108da158f47480a9822635a85b1de2477017689890f54dbe"
    ]
   },
   {

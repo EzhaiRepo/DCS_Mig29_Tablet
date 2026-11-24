@@ -3,7 +3,7 @@ local device = "packs/HUD-FPV/src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scrip
 local function run(pitch,bank,climb,turn,trim,breakTime)
     local t, params, rows = 0, {}, {}
     function get_model_time() return t end
-    function make_default_activity(period) assert(period == .05) end
+    function make_default_activity(period) assert(period == .01) end
     function get_param_handle(k)
         if not params[k] then
             params[k] = {v=0,get=function(self)return self.v end,set=function(self,v)self.v=v end}
@@ -13,6 +13,7 @@ local function run(pitch,bank,climb,turn,trim,breakTime)
     function get_base_data()
         return {
             getSelfCoordinates=function() return 100*t,climb*t,turn*t*t end,
+            getSelfVelocity=function() return 100,climb,2*turn*t end,
             getHeading=function()return 0 end,getPitch=function()return pitch end,
             getRoll=function()return bank end,getAngleOfAttack=function()return 0 end,
             getVerticalAcceleration=function()return 1 end
@@ -22,10 +23,10 @@ local function run(pitch,bank,climb,turn,trim,breakTime)
     dofile(device)
     update()
     t=.04; update()
-    local bar=params.MIGTAB_BAR_95.v
     if trim then SetCommand(3981,1);SetCommand(3984,1) end
     t=breakTime or .11;update()
-    assert(params.MIGTAB_BAR_95.v==bar and math.abs(params.MIGTAB_LADDER_DATUM.v-math.rad(2))<1e-9)
+    -- In flight the alignment keys move only the FPV; the ladder reference stays at +2 degrees.
+    assert(math.abs(params.MIGTAB_LADDER_DATUM_Y.v-math.rad(2))<1e-9 and params.MIGTAB_LADDER_DATUM_X.v==0)
     if breakTime then assert(#rows==0);return end
     assert(#rows==1 and rows[1]:match('t=0.040'))
     local function pair(k)

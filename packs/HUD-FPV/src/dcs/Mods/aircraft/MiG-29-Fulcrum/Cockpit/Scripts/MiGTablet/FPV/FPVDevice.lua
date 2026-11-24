@@ -1,5 +1,8 @@
 local sensors = get_base_data()
-local period = 0.05
+-- 0.3.9.1: up to 100 updates a second (DCS calls a device at most once per simulation frame).
+-- The marker follows the aircraft's instantaneous velocity, so it moves as smoothly as the
+-- ladder, which the HUD page already draws from render-time Pitch and Roll controllers.
+local period = 0.01
 make_default_activity(period)
 need_to_be_closed = false
 
@@ -87,13 +90,26 @@ local nudges = {
     [3983] = {-0.25,0}, [3984] = {0.25,0},
 }
 
+-- 0.3.9.1: the key list binds global commands 10980-10984. Their saved bindings carry no
+-- cockpit device number, so another add-on's device can no longer orphan them. The device
+-- commands 3980-3984 still work for bindings saved by 0.3.9 and earlier.
+local GLOBAL_OFFSET = 10980 - 3980
+local self_device = type(GetSelf) == "function" and GetSelf()
+if self_device and self_device.listen_command then
+    for command = 3980, 3984 do self_device:listen_command(command + GLOBAL_OFFSET) end
+end
+
 mode:set(0)
 restoreAlignment()
 applyOffsets()
-record("start 0.3.9 flight_test "..alignment())
+record("start 0.3.9.1 flight_test "..alignment())
 
 function SetCommand(command, value)
-    if value ~= 1 then return end
+    if command >= 3980 + GLOBAL_OFFSET and command <= 3984 + GLOBAL_OFFSET then
+        command = command - GLOBAL_OFFSET  -- bound as "down" only: every call is a press
+    elseif value ~= 1 then
+        return
+    end
     if command == 3980 then
         mode:set(1 - mode:get())
     else
@@ -186,10 +202,14 @@ local function logCentered(sample, now, x, y, z)
         sample.rawR,sample.rawU,sample.hudR,sample.hudU,sample.rawR-actualR,sample.rawU-actualU,
         sample.hudR-actualR,sample.hudU-actualU))
 end
+local velocitySource
 function update()
+    local now = get_model_time()
+    -- 0.3.9.1: a second call in the same simulation tick changes nothing. Keep the marker
+    -- (0.3.9 hid it for one update when that happened) and the pending trace sample.
+    if lastTime and now == lastTime then return end
     local previousSample = pending
     pending = nil
-    local now = get_model_time()
     local x, y, z = sensors.getSelfCoordinates()
     if not (finite(now) and finite(x) and finite(y) and finite(z)) then
         lastTime = nil
@@ -209,11 +229,24 @@ function update()
     if finite(alpha) then aoa:set(math.deg(alpha)) end
     if finite(g) then loadFactor:set(g) end
     local dt = lastTime and now - lastTime
-    local dx, dy, dz
-    if dt then dx, dy, dz = x - lastX, y - lastY, z - lastZ end
+    local px, py, pz
+    if dt then px, py, pz = x - lastX, y - lastY, z - lastZ end
     lastTime, lastX, lastY, lastZ = now, x, y, z
     if not dt or dt <= 0 or dt > 0.25 then reference = nil; visible:set(0); return end
-    local speed = math.sqrt(dx*dx + dy*dy + dz*dz) / dt
+    -- 0.3.9.1: the marker direction is the aircraft's velocity at this tick (world north, up,
+    -- east, like the coordinates). The position step since the last update (px, py, pz) is
+    -- kept for the trace, which checks the marker against the distance actually travelled.
+    local dx, dy, dz
+    if sensors.getSelfVelocity then dx, dy, dz = sensors.getSelfVelocity() end
+    local source = "velocity"
+    if not (finite(dx) and finite(dy) and finite(dz)) then
+        dx, dy, dz, source = px/dt, py/dt, pz/dt, "position_step"
+    end
+    if source ~= velocitySource then
+        velocitySource = source
+        record("fpv_source "..source)
+    end
+    local speed = math.sqrt(dx*dx + dy*dy + dz*dz)
     if speed > 1500 then reference = nil; visible:set(0); return end
     local heading = sensors.getHeading()
     if not (finite(heading) and finite(pitch) and finite(bank)) then reference = nil; visible:set(0); return end
@@ -241,7 +274,7 @@ function update()
     vertical:set(math.atan2(up, forward))
     if speed >= 0.05 and (now >= nextSample or now < nextSample - 0.5) then
         local rawR, rawU = math.deg(horizontal:get()), math.deg(vertical:get())
-        pending = {time=now,x=x,y=y,z=z,dt=dt,dx=dx,dy=dy,dz=dz,ch=ch,sh=sh,cp=cp,sp=sp,cb=cb,sb=sb,
+        pending = {time=now,x=x,y=y,z=z,dt=dt,dx=px,dy=py,dz=pz,ch=ch,sh=sh,cp=cp,sp=sp,cb=cb,sb=sb,
             pitch=math.deg(pitch),bank=math.deg(bank),rawR=rawR,rawU=rawU,hudR=rawR+lateral,hudU=rawU+offset}
         nextSample = now + 0.5
     end
@@ -250,7 +283,7 @@ function update()
 end
 
 function release()
-    record("end 0.3.9 flight_test "..alignment())
+    record("end 0.3.9.1 flight_test "..alignment())
     reference = nil
     visible:set(0)
 end
