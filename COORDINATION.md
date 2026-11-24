@@ -65,6 +65,14 @@ receiver has acted on it.
 
 - 2026-11-23 Codex: Core UI 0.6.35 integrates #3, #4 and #6 on the supplied 0.6.29.2 ZIP. Sandbox upgrade, Core + RWR and stock restoration passed. Camera awaits a cockpit flight check. Branch `codex/core-ui-stable-rebuild`.
 
+- Codex: Night Vision 0.2.2 phosphor palette packaged and shader patch verified. In-game color check pending.
+
+- 2026-11-23 codex: NVG keyboard brightness up/down, version 0.2.1 on `codex/nvg-brightness`. Binding tests and both installer round trips passed. In-cockpit gain response still needs a flight check.
+
+- 2026-11-23 codex: NVG alignment experiment 0.2.0 in `codex/fusion-nvg`. Depth-edge calibration only. Patched effect compiles and the installer restores stock. Pending cockpit alignment and a verified same-view thermal input.
+
+- 2026-11-23 codex: Native night vision test pack 0.1.0, branch `codex/night-vision`. Installer round trips passed with Core and Core + HUD FPV. Maintainer cockpit check pending: Right Shift + N on and off at night.
+
 - 2026-11-23 claude: Lua tests in the checks (170 checks) + release audit (#21), variant
   check for `device.lua` copies (#22), one-command release staging (#23), DCS-update
   checker (#24), automated tests of the separation rules (#25).
