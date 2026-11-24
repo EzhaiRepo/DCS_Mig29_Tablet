@@ -1,20 +1,23 @@
-MiGTablet HUD FPV 0.3.4
-The FPV ring and wings use the native HUD stroke setup used by the visible horizon.
-With DCS closed replace the previous HUD FPV ZIP in update. Refresh the installer and apply the HUD feature.
-Stock HUD is selected at startup. The existing Toggle true-angle HUD binding selects the custom ladder, horizon, alpha and G readouts. The existing raise/lower/left/right bindings adjust only the FPV.
-For a cockpit check, hold a steady climb near 40 degrees. Capture the HUD with both the FPV and labeled bars visible. MIGTAB_FPV_TRACE in Saved Games/DCS/Logs/dcs.log reports aircraft pitch, same-frame flight-path angle, predicted custom ladder reading at the marker and nearest bar. The following half-second displacement is logged separately. Parked path is a synthetic horizon reference. Only a screenshot confirms rendered placement.
+MiGTablet HUD FPV 0.3.9
 
-Default FPV alignment is +0.25 degrees right and +2.00 degrees up. Each fresh cockpit session starts a new flight_test segment in the DCS log.
-Alpha enlarged to match the observed digit height; the G row has extra clearance.
+With DCS closed, place the ZIP in the MiGTablet installer's update folder.
+Refresh the installer and apply HUD FPV.
 
-Issue 17 alignment flight test (degrees)
-Fly a level leg, a steady climb, a steady descent, then bank left and right.
-Capture the HUD during each segment. In steady flight, tap each alignment axis
-once and capture the before/after views. The marker should move independently
-of the horizon and ladder. Keep cockpit view and zoom fixed for each pair.
-In dcs.log filter MIGTAB_FPV_TRACE for "centered t=". Each row uses the
-preceding and following simulation ticks to estimate travel at the marker time.
-R is right, U is up. raw_error_RU compares the untrimmed command with travel.
-hud_error_RU includes manual alignment and the default optical offset. These
-are angular commands; a screenshot is needed to evaluate optical placement.
-Parked samples have no measured travel direction and produce no centered row.
+Each cockpit starts in the stock HUD mode. Use Toggle true-angle HUD to select
+the custom horizon, pitch ladder, angle of attack and G readouts. The default
+keyboard shortcut is Left Ctrl + Left Shift + H. Existing bindings still apply.
+
+The 0-degree stroke and the labeled pitch bars share one attitude reference.
+DCS supplies pitch and roll to the indicator when it draws the ladder. The
+FPV uses ground travel sampled at 20 Hz. Bar spacing is 5 degrees through
+60 degrees of aircraft pitch and 10 degrees beyond that.
+
+Use the existing Raise, Lower, Move left and Move right HUD alignment commands.
+With weight on the wheels and the custom HUD displayed, a keypress shifts the
+horizon, the entire ladder and the FPV together. In flight, or while the stock
+HUD is selected, the same keys adjust only the FPV. Each press moves 0.25 degrees.
+Manual settings are stored in Config/MiGTablet-HUD-alignment.txt under the DCS
+Saved Games profile and restored at the next spawn. The horizon reference is
+fixed between manual adjustments. The pitch ladder starts horizontally centered
+at the module's +2-degree sight position within its baked HUD picture. The
+initial FPV offset is +0.25 degrees right and +2.00 degrees up in that picture.

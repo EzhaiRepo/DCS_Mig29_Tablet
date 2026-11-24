@@ -16,8 +16,12 @@ local function registerProfile(env)
             id = id + 1
             if id == 101 then id = 102 end
             for i,label in ipairs({"Toggle true-angle HUD","Raise HUD alignment","Lower HUD alignment","Move HUD alignment left","Move HUD alignment right"}) do
-                table.insert(profile.keyCommands,{down=3979+i,cockpit_device_id=id,value_down=1,
-                    name=env._(label),category=env._("MiG Tablet HUD")})
+                local action = {down=3979+i,cockpit_device_id=id,value_down=1,
+                    name=env._(label),category=env._("MiG Tablet HUD")}
+                if i == 1 and path == "Config/Input/Aircrafts/common_keyboard_binding.lua" then
+                    action.combos = {{key="H", reformers={"LCtrl","LShift"}}}
+                end
+                table.insert(profile.keyCommands,action)
             end
         end
         return profile

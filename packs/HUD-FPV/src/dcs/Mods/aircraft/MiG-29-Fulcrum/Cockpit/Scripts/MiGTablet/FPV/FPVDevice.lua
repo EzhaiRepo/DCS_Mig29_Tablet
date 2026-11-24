@@ -14,48 +14,110 @@ end
 local mode = get_param_handle("MIGTAB_HUD_TRUE")
 local origin = get_param_handle("MIGTAB_HUD_ORIGIN")
 local attitude = get_param_handle("MIGTAB_HUD_ATTITUDE")
-local pitchParam = get_param_handle("MIGTAB_HUD_PITCH")
-local bankParam = get_param_handle("MIGTAB_HUD_BANK")
--- The ladder has a fixed optical datum. Manual alignment belongs to the FPV alone.
-local datum = 2
-get_param_handle("MIGTAB_LADDER_DATUM"):set(math.rad(datum))
-local bars = {}
-for mark = -90,90,5 do
-    bars[mark] = get_param_handle("MIGTAB_BAR_"..tostring(mark+90))
-end
+local fineLadder = get_param_handle("MIGTAB_LADDER_FINE")
 local aoa = get_param_handle("MIGTAB_HUD_ALPHA")
 local loadFactor = get_param_handle("MIGTAB_HUD_LOAD")
-local offset = datum
-local lateral = 0.25
 local originX = get_param_handle("MIGTAB_HUD_ORIGIN_X")
-originX:set(math.rad(lateral))
+local datumX = get_param_handle("MIGTAB_LADDER_DATUM_X")
+local datumY = get_param_handle("MIGTAB_LADDER_DATUM_Y")
+-- The MiG's baked HUD picture is mounted 2 degrees down. Its sight position is +2.
+local datumRight, datumUp = 0, 2
+local lateral, offset = 0.25, 2
 local reference
 local function record(message)
     if log and log.write then log.write("MIGTAB_FPV_TRACE", log.INFO, message) end
 end
-local function alignment()
-    return string.format("alignment_deg right=%+.2f up=%+.2f mode=%d", lateral, offset, mode:get())
+
+local function wheelLoaded(read)
+    local value = read and read()
+    return value == true or (finite(value) and value > 0.5)
 end
+
+local function onGround()
+    return wheelLoaded(sensors.getWOW_LeftMainLandingGear)
+        or wheelLoaded(sensors.getWOW_RightMainLandingGear)
+end
+
+local function applyOffsets()
+    originX:set(math.rad(lateral))
+    origin:set(math.rad(offset))
+    datumX:set(math.rad(datumRight))
+    datumY:set(math.rad(datumUp))
+end
+
+local settingsPath = lfs and lfs.writedir and io and io.open
+    and (lfs.writedir().."Config/MiGTablet-HUD-alignment.txt")
+local function restoreAlignment()
+    local file = settingsPath and io.open(settingsPath, "r")
+    if not file then return end
+    -- Save whole settings in quarter-degree steps. An interrupted last entry
+    -- can be skipped without losing the previous complete adjustment.
+    for line in file:lines() do
+        local x,y,fx,fy = line:match("^(%-?%d+) (%-?%d+) (%-?%d+) (%-?%d+) end$")
+        if x then
+            x,y,fx,fy = tonumber(x),tonumber(y),tonumber(fx),tonumber(fy)
+            if math.max(math.abs(x),math.abs(y),math.abs(fx),math.abs(fy)) <= 32 then
+                datumRight,datumUp,lateral,offset = x/4,y/4,fx/4,fy/4
+            end
+        end
+    end
+    file:close()
+end
+
+local function saveAlignment()
+    local file = settingsPath and io.open(settingsPath, "a")
+    if file then
+        local wrote = file:write(string.format("\n%d %d %d %d end\n",
+            datumRight*4,datumUp*4,lateral*4,offset*4))
+        local closed = file:close()
+        if wrote and closed then return end
+    end
+    record("could not save HUD alignment to Saved Games")
+end
+
+local function alignment()
+    return string.format("alignment_deg right=%+.2f up=%+.2f mode=%d datum_right=%+.2f datum_up=%+.2f",
+        lateral,offset,mode:get(),datumRight,datumUp)
+end
+local function trim(value)
+    return math.max(-8,math.min(8,value))
+end
+local nudges = {
+    [3981] = {0,0.25}, [3982] = {0,-0.25},
+    [3983] = {-0.25,0}, [3984] = {0.25,0},
+}
+
 mode:set(0)
-origin:set(math.rad(offset))
-record("start 0.3.4 flight_test "..alignment())
+restoreAlignment()
+applyOffsets()
+record("start 0.3.9 flight_test "..alignment())
+
 function SetCommand(command, value)
     if value ~= 1 then return end
     if command == 3980 then
         mode:set(1 - mode:get())
-    elseif command == 3981 or command == 3982 then
-        offset = math.max(-8, math.min(8, offset + (command == 3981 and 0.25 or -0.25)))
-        origin:set(math.rad(offset))
-    elseif command == 3983 or command == 3984 then
-        lateral = math.max(-8, math.min(8, lateral + (command == 3984 and 0.25 or -0.25)))
-        originX:set(math.rad(lateral))
     else
-        return
+        local nudge = nudges[command]
+        if not nudge then return end
+        local dx = trim(lateral+nudge[1]) - lateral
+        local dy = trim(offset+nudge[2]) - offset
+        local adjustDatum = mode:get() == 1 and onGround()
+        if adjustDatum then
+            -- Ground alignment moves the marker and ladder by the same amount.
+            dx,dy = trim(datumRight+dx)-datumRight,trim(datumUp+dy)-datumUp
+        end
+        if dx == 0 and dy == 0 then return end
+        lateral,offset = lateral+dx,offset+dy
+        if adjustDatum then datumRight,datumUp = datumRight+dx,datumUp+dy end
+        applyOffsets()
+        saveAlignment()
+        if print_message_to_user then
+            local label,x,y = "FPV",lateral,offset
+            if adjustDatum then label,x,y = "HUD horizon",datumRight,datumUp end
+            print_message_to_user(string.format("%s right %+.2f / up %+.2f deg",label,x,y))
+        end
     end
     record(string.format("adjust t=%.2f ", get_model_time())..alignment())
-    if command ~= 3980 and print_message_to_user then
-        print_message_to_user(string.format("FPV right %+.2f / up %+.2f deg", lateral, offset))
-    end
 end
 -- Pair a marker command with the displacement that actually follows it.
 -- Both are compared in the original sample's cockpit orientation.
@@ -67,8 +129,8 @@ local function sampleTrace(now,x,y,z,heading,pitch,bank,parked,pathAngle)
         local distance = math.sqrt(north*north + east*east)
         local prefix = string.format("t=%.2f dt=%.2f mode=%d hud_RU_deg=%.3f,%.3f trim_RU_deg=%.2f,%.2f",
             r.time,now-r.time,r.mode,r.hudR,r.hudU,r.trimR,r.trimU)
-        prefix = prefix..string.format(" pitch_deg=%.3f bank_deg=%.3f same_frame_path_deg=%.3f ladder_cmd_at_fpv_deg=%.3f nearest_bar_deg=%d",
-            math.deg(r.pitch),math.deg(r.bank),r.path,r.ladder,r.nearest)
+        prefix = prefix..string.format(" pitch_deg=%.3f bank_deg=%.3f same_frame_path_deg=%.3f flight_path_from_raw_fpv_deg=%.3f ladder_at_fpv_deg=%.3f nearest_bar_deg=%d",
+            math.deg(r.pitch),math.deg(r.bank),r.path,r.rawPath,r.ladder,r.nearest)
         if r.parked or distance*distance+height*height < 0.000625 then
             record(prefix.." path=undefined_or_parked")
         else
@@ -85,9 +147,15 @@ local function sampleTrace(now,x,y,z,heading,pitch,bank,parked,pathAngle)
         end
     end
     local rawR,rawU = math.deg(horizontal:get()),math.deg(vertical:get())
-    local ladder = math.deg(pitch) + (rawU+offset-datum)*math.cos(bank) - (rawR+lateral)*math.sin(bank)
-    local nearest = math.max(-90,math.min(90,5*math.floor(ladder/5+0.5)))
-    reference = {path=pathAngle,ladder=ladder,nearest=nearest,time=now,x=x,y=y,z=z,yaw=-heading,pitch=pitch,bank=bank,parked=parked,
+    local right, up = math.tan(horizontal:get()), math.tan(vertical:get())
+    local upright = up*math.cos(bank) - right*math.sin(bank)
+    local height = (math.sin(pitch) + upright*math.cos(pitch)) / math.sqrt(1 + right*right + up*up)
+    local rawPath = math.deg(math.asin(math.max(-1,math.min(1,height))))
+    local ladder = math.deg(pitch) + (rawU+offset-datumUp)*math.cos(bank)
+        - (rawR+lateral-datumRight)*math.sin(bank)
+    local spacing = math.abs(pitch) <= math.rad(60) and 5 or 10
+    local nearest = math.max(-90,math.min(90,spacing*math.floor(ladder/spacing+0.5)))
+    reference = {path=pathAngle,rawPath=rawPath,ladder=ladder,nearest=nearest,time=now,x=x,y=y,z=z,yaw=-heading,pitch=pitch,bank=bank,parked=parked,
         mode=mode:get(),rawR=rawR,rawU=rawU,hudR=rawR+lateral,hudU=rawU+offset,trimR=lateral,trimU=offset}
 end
 -- Compare the commanded marker with a position derivative centered on its timestamp.
@@ -136,13 +204,10 @@ function update()
         return
     end
     attitude:set(1)
-    -- Use a small relative angle for each bar, in the same units as the FPV.
-    for mark = -90,90,5 do bars[mark]:set(math.rad(mark) - pitch) end
+    fineLadder:set(math.abs(pitch) <= math.rad(60) and 1 or 0)
     local alpha, g = sensors.getAngleOfAttack(), sensors.getVerticalAcceleration()
     if finite(alpha) then aoa:set(math.deg(alpha)) end
     if finite(g) then loadFactor:set(g) end
-    pitchParam:set(pitch)
-    bankParam:set(bank)
     local dt = lastTime and now - lastTime
     local dx, dy, dz
     if dt then dx, dy, dz = x - lastX, y - lastY, z - lastZ end
@@ -158,11 +223,7 @@ function update()
     local cb, sb = math.cos(bank), math.sin(bank)
     if previousSample and speed >= 0.05 then logCentered(previousSample,now,x,y,z) end
     if speed < 0.05 then
-        local function loaded(read)
-            local value = read and read()
-            return value == true or (type(value) == "number" and value > 0.5)
-        end
-        if not (loaded(sensors.getWOW_LeftMainLandingGear) or loaded(sensors.getWOW_RightMainLandingGear)) then
+        if not onGround() then
             reference = nil; visible:set(0)
             return
         end
@@ -189,7 +250,7 @@ function update()
 end
 
 function release()
-    record("end 0.3.4 flight_test "..alignment())
+    record("end 0.3.9 flight_test "..alignment())
     reference = nil
     visible:set(0)
 end
