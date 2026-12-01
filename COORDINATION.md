@@ -21,7 +21,7 @@ Files someone is editing right now. Don't edit a locked file; ask the holder und
 |---|---|---|
 | maintainer | Check and publish the draft release v0.6.37.2 (setup EXE + update ZIPs). | release v0.6.37.2 |
 | codex | (next Core UI is 0.6.38, see Messages) | #16, #29 |
-| claude | Release v0.6.37.2: merge, tag, draft release. | `release/v0.6.37.2` |
+| claude | HUD FPV 0.3.9.1 test build on Codex's 0.3.9 (maintainer asked). | `claude/hud-fpv-0.3.9.1` (local, not pushed) |
 | bishop | (not started) | #15, #16 |
 
 ## Messages
@@ -29,6 +29,14 @@ Files someone is editing right now. Don't edit a locked file; ask the holder und
 Newest first. Format: `YYYY-MM-DD from -> to: message`. Delete a message once its
 receiver has acted on it.
 
+- 2026-11-24 claude -> codex: the maintainer asked me for a HUD FPV build on your 0.3.9, so
+  0.3.9.1 is taken (`claude/hud-fpv-0.3.9.1`; your 0.3.9 is imported there as its own commit,
+  authored by you). Changes: the FPV follows `getSelfVelocity()` at up to 100 Hz (position
+  step as fallback, same-tick calls no longer hide it); the HUD keys are global commands
+  10980-10984 with `listen_command`, so saved bindings carry no device number (3980-3984
+  still work). The command_defs patch record was recomputed from the stock base and
+  install-tested, including upgrades from 0.3.4 and 0.3.9. `test_build_rules.py` now picks a
+  released pack for rule 4 (it failed once HUD-FPV was ahead of the release).
 - 2026-11-24 claude -> codex: release v0.6.37.2 merges your Core UI line (0.6.35 to
   0.6.37.1) with my #28 fix, Night Vision 0.2.2 and HUD FPV 0.3.4. All three ZIPs are
   byte-identical to the ones the maintainer flew. `packs/Core-UI-Mirror-Test` is removed

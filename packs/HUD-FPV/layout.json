@@ -1,88 +1,88 @@
 {
  "zipName": "MiGTablet-HUD-FPV-{version}.zip",
  "order": [
-  "blobs/554ff800d2cb3f56359fd1ad0a041465e050f364a01abe3172ed212dd69ff078",
   "blobs/95035292d5c69f36671d219365baffda074ca1a7cae7fa8c7faf4fc8bc437b8a",
   "blobs/ef30c27687e0272c2af1ab0b4d1d2c6f20a8a0ddc0fe3bc22c4d97304bd98a44",
   "blobs/f8184eabadbbb998c55e3fec2ffda420f5aa27b79ea2f36caf0946cee71c0f6b",
   "blobs/f9eaec3107133fc116010c123ab08c469ac69cab23a53f57976a1ef70bceb2e6",
   "manifest.json",
   "README.txt",
-  "blobs/2bd5bf4116bb5bbe372e3a7134b0da03aa795873956f95002973de88509b7fa4",
-  "blobs/78f2ad591575ceff4401c1a8675aa1ccf99c266b3ed1d9f2c1470582733a4c0a"
+  "blobs/297097aaa218936804c690e0666a9880c1612cc1a3141243e1f822e9f6b91448",
+  "blobs/47739f5e3f1a5b286dd68130abf286253c4eebea994fb0caa86af7bc39a5484b",
+  "blobs/86b832ae6393b42fced3235f37bba88f600a004cb7158837319352366086488d"
  ],
  "dateTime": {
-  "blobs/554ff800d2cb3f56359fd1ad0a041465e050f364a01abe3172ed212dd69ff078": [
-   2026,
-   11,
-   23,
-   20,
-   21,
-   10
-  ],
   "blobs/95035292d5c69f36671d219365baffda074ca1a7cae7fa8c7faf4fc8bc437b8a": [
    2026,
    11,
-   23,
-   20,
-   21,
-   10
+   24,
+   15,
+   7,
+   38
   ],
   "blobs/ef30c27687e0272c2af1ab0b4d1d2c6f20a8a0ddc0fe3bc22c4d97304bd98a44": [
    2026,
    11,
-   23,
-   20,
-   21,
-   10
+   24,
+   15,
+   7,
+   38
   ],
   "blobs/f8184eabadbbb998c55e3fec2ffda420f5aa27b79ea2f36caf0946cee71c0f6b": [
    2026,
    11,
-   23,
-   20,
-   21,
-   10
+   24,
+   15,
+   7,
+   38
   ],
   "blobs/f9eaec3107133fc116010c123ab08c469ac69cab23a53f57976a1ef70bceb2e6": [
    2026,
    11,
-   23,
-   20,
-   21,
-   10
+   24,
+   15,
+   7,
+   38
   ],
   "manifest.json": [
    2026,
    11,
-   23,
-   20,
-   21,
-   10
+   24,
+   15,
+   7,
+   38
   ],
   "README.txt": [
    2026,
    11,
-   23,
-   20,
-   21,
-   10
+   24,
+   15,
+   7,
+   38
   ],
-  "blobs/2bd5bf4116bb5bbe372e3a7134b0da03aa795873956f95002973de88509b7fa4": [
+  "blobs/297097aaa218936804c690e0666a9880c1612cc1a3141243e1f822e9f6b91448": [
    2026,
    11,
-   23,
-   20,
-   21,
-   10
+   24,
+   15,
+   7,
+   38
   ],
-  "blobs/78f2ad591575ceff4401c1a8675aa1ccf99c266b3ed1d9f2c1470582733a4c0a": [
+  "blobs/47739f5e3f1a5b286dd68130abf286253c4eebea994fb0caa86af7bc39a5484b": [
    2026,
    11,
-   23,
-   20,
-   21,
-   10
+   24,
+   15,
+   7,
+   38
+  ],
+  "blobs/86b832ae6393b42fced3235f37bba88f600a004cb7158837319352366086488d": [
+   2026,
+   11,
+   24,
+   15,
+   7,
+   38
   ]
  },
  "manifestJson": {
@@ -94,14 +94,14 @@
  "compressLevel": 6,
  "unreferencedBlobs": [],
  "lock": {
-  "README.txt": "a0c8ace7a5ef77bdd21002feab2ac57dbf8ce976c043c3a003970d66b57920a9",
-  "pack.json": "241c74c809c149cd514ce5c0f8d4b4f88d031750a48ca45655b3b354db3edb87",
+  "README.txt": "db897efb2f8fa08dfd5486380a1e6bfc3198a8faf10b4016b6a1a8f81c8644fe",
+  "pack.json": "ac442771a475e109b074cb72eee2bf0cda792f6639fd9a27adba860dcd448fd3",
   "patches/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/Displays/HD_Symbology.lua.op1.txt": "f9eaec3107133fc116010c123ab08c469ac69cab23a53f57976a1ef70bceb2e6",
   "patches/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/Displays/HUD/indicator/Subsets/HUD_BASE_page.lua.op1.txt": "f8184eabadbbb998c55e3fec2ffda420f5aa27b79ea2f36caf0946cee71c0f6b",
   "patches/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/Tools.lua.op1.txt": "ef30c27687e0272c2af1ab0b4d1d2c6f20a8a0ddc0fe3bc22c4d97304bd98a44",
-  "patches/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/command_defs.lua.op1.txt": "554ff800d2cb3f56359fd1ad0a041465e050f364a01abe3172ed212dd69ff078",
-  "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/FPV/FPVDevice.lua": "2bd5bf4116bb5bbe372e3a7134b0da03aa795873956f95002973de88509b7fa4",
-  "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/FPV/FPVPage.lua": "78f2ad591575ceff4401c1a8675aa1ccf99c266b3ed1d9f2c1470582733a4c0a",
+  "patches/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/command_defs.lua.op1.txt": "1187de519d574144822ca8d7abe3aacda82f13a0d1bd71de1bf3bb5162dd1d60",
+  "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/FPV/FPVDevice.lua": "297097aaa218936804c690e0666a9880c1612cc1a3141243e1f822e9f6b91448",
+  "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/FPV/FPVPage.lua": "86b832ae6393b42fced3235f37bba88f600a004cb7158837319352366086488d",
   "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/FPV/FPVRegister.lua": "95035292d5c69f36671d219365baffda074ca1a7cae7fa8c7faf4fc8bc437b8a"
  }
 }

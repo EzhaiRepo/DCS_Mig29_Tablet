@@ -2,7 +2,7 @@
  "schema": 1,
  "updateSchema": 1,
  "id": "pack-hud-fpv",
- "version": "0.3.4",
+ "version": "0.3.9.1",
  "packSet": "migtablet-0.6.19",
  "baseMin": "0.6.19",
  "baseMax": "0.6.19",
@@ -11,8 +11,8 @@
  "components": [
   {
    "id": "hud-fpv",
-   "name": "HUD flight path marker (20 Hz)",
-   "description": "Ground-track marker on the native MiG-29A HUD.",
+   "name": "HUD flight path marker and pitch ladder",
+   "description": "Ground-track marker, horizon and pitch ladder on the MiG-29A HUD.",
    "requires": [
     "core"
    ]
@@ -26,14 +26,22 @@
     "hud-fpv"
    ],
    "kind": "file",
-   "hash": "d59cb557ac8d52b9c98afa4d445f5d64c632979b4dc0b0926c844abebdf98d6c",
+   "hash": "297097aaa218936804c690e0666a9880c1612cc1a3141243e1f822e9f6b91448",
    "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/FPV/FPVDevice.lua",
    "legacyHashes": [
-    "bcd3b3ad02e033cdc5a8cfb6f9ef1907f0b40d2cc26a69c1707cd758c9afb929",
+    "2bd5bf4116bb5bbe372e3a7134b0da03aa795873956f95002973de88509b7fa4",
+    "2c23a181943d08911a8020d29759be24ebc4d46f3c7450a3aaa77ff9ed01181a",
+    "326b4821ad79a639195a561afb00ccbfa4bcf80779e34b72129f57a03093a5c2",
+    "32da445be8e939ffd03b0faf913fe3d99dc01e16fdbf270d39a4fad8dc62b37e",
     "368a13c17e328903153e0b17ffd06b03d646070ba7d2c92183d7299b66979bb2",
+    "6ca0a0c2b1ac312981cd717960c76ee7caee32d5e57f36ee2cf42bdededd21b6",
+    "7027fdc5921faf489c96981c8fadd17edca283d3805a583933ebcf6823b09cab",
+    "8a58c4b0b9e18f5a138a697ba731764845aa6351a56172905d60570c30b471aa",
+    "9b6ef1fde283bbc71786ca3e9c66f16b722e4eae1e07e7de0bdc3ef58772bc0e",
     "9b8d67d724da5891992c255f17c164d7527d7d1e81cb017980ad253b4016c4d7",
-    "d99df05867227d414d5a462ba4d4c97a7077681d7e3da39f5f6bec30591b4081",
-    "6ca0a0c2b1ac312981cd717960c76ee7caee32d5e57f36ee2cf42bdededd21b6"
+    "bcd3b3ad02e033cdc5a8cfb6f9ef1907f0b40d2cc26a69c1707cd758c9afb929",
+    "d59cb557ac8d52b9c98afa4d445f5d64c632979b4dc0b0926c844abebdf98d6c",
+    "d99df05867227d414d5a462ba4d4c97a7077681d7e3da39f5f6bec30591b4081"
    ]
   },
   {
@@ -43,15 +51,22 @@
     "hud-fpv"
    ],
    "kind": "file",
-   "hash": "4307a3bd19212ce0ddc2f4d48a3ab20a791053966ac80c5cd66ef910892192d2",
+   "hash": "86b832ae6393b42fced3235f37bba88f600a004cb7158837319352366086488d",
    "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/FPV/FPVPage.lua",
    "legacyHashes": [
-    "fd7fda4d6ec63693da8aaa8d0129c668acd1ed01bdaf6adb6dd94aa9055d9d0b",
-    "2bf39731b2d9f57a824c237b3836c8162bddcdfa32a014508191f81767f57f1b",
+    "03314941a3104cd095e8f8bf8655474db1178ba1b6e81296fc35b9fc36f77a68",
     "208b101f225076df94c4813e84e3684d069d62302991650ea1370b6b95b3124a",
+    "2142e3f8f75a01dc5d4065bb134bdad923d4f498eb73377106004f30a5ccabc6",
+    "2bf39731b2d9f57a824c237b3836c8162bddcdfa32a014508191f81767f57f1b",
     "387606ca55f37514acc6a6536d0fb0ec10d879e25b242590088c240493f07a9e",
+    "4307a3bd19212ce0ddc2f4d48a3ab20a791053966ac80c5cd66ef910892192d2",
     "55ac38b84606eccbd66d853bc6af3436d71d852259b878936f1137f92fd1eae6",
-    "2142e3f8f75a01dc5d4065bb134bdad923d4f498eb73377106004f30a5ccabc6"
+    "78f2ad591575ceff4401c1a8675aa1ccf99c266b3ed1d9f2c1470582733a4c0a",
+    "7c4b2e4f5495f0d2d5ab3dba169f3e5442e83388980105cd97d48cf5e12f7202",
+    "7cfa912dcba9233d05bee6d1aab581941dc6d365b8c4dcdeded9f7b1156f4002",
+    "8aae3810c8fc4440eac615ed0f5ef41ac87a54ce0d370545b027ea50df051e1d",
+    "f8a51d94e1087d60f43f66aa8ab7d9bcff961148d8d4434c3ca0bb29e6aeb867",
+    "fd7fda4d6ec63693da8aaa8d0129c668acd1ed01bdaf6adb6dd94aa9055d9d0b"
    ]
   },
   {
@@ -148,7 +163,7 @@
    ],
    "kind": "patch",
    "baseHash": "24f43f62556abcc7b07b126f3a09e887a838559f20b543ae516bc4397da3c38c",
-   "hash": "bb70e8486a1f198652e4adcb9d7f4972fc997a3ee1fc42d9fc23ae12d8948b8e",
+   "hash": "b50500047374d4a5299192ee2c887f19140b2620738fd64955d16f05e56dbe4b",
    "ops": [
     {
      "offset": 0,
@@ -160,7 +175,9 @@
    ],
    "legacyHashes": [
     "9fdc718f813c15c427759e791257b2de50a2cd4ffaa051e2e1feed6bfb29fae5",
-    "36671412377f8518be2d70183c6bfcbdb2f09972a985b663c082ac360d6ab606"
+    "36671412377f8518be2d70183c6bfcbdb2f09972a985b663c082ac360d6ab606",
+    "bb70e8486a1f198652e4adcb9d7f4972fc997a3ee1fc42d9fc23ae12d8948b8e",
+    "47c7fada35f2a8d9108da158f47480a9822635a85b1de2477017689890f54dbe"
    ]
   },
   {
