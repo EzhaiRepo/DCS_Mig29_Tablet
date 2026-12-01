@@ -1,4 +1,15 @@
 {
+ "compatibleUpdateHashes": [
+  "1285aedf8df80bc4867b2c4caeeb4da53cd78045f0010552b57bb90e2f908577",
+  "1a4b7d742cfb72d663adfd17100917dd3620816bd752e8ecab77dd4d49b2b583",
+  "2e1ecca6f987962f3223d758d113df695ed0e4ebc67efbd709137a925d0ae63e",
+  "3a47080c86f890ebca848d4f7a467b0a66d38b8b0be320d1ad01fc06dfc5940f",
+  "6352ab32c560c5e2ae060000224bbfc4949c1a4750868f7ce7cc3c94a2cf7c71",
+  "d72cb62e1225c66b7bbf07084ee6bb68fac70a852e82b470ebad794a7e585892",
+  "e568d7c45c92d3d62e89908835d73948090bf60e65b0f2843e0554a194398e90",
+  "f0977ec624ab989a3eea3e9126e0b33dab5e0a6a28be8f94bdbe9af3beaea942",
+  "f328c8b85e9c26a4d6b66a38a216378ead1e37fe842062a932f04c5caf113bc3"
+ ],
  "components": [
   {
    "description": "Tablet, navigation, maps, waypoints, lock screen and home screen.",
@@ -7,7 +18,7 @@
    "requires": []
   }
  ],
- "dcsVersion": "2.9.31.29434",
+ "dcsVersion": "2.9.32.30490",
  "files": [
   {
    "baseHash": "54d345a7d3f6964373a5b3d49aff63a704853a2d960a2ed92fa4b37e82e92965",
@@ -4075,525 +4086,85 @@
    "components": [
     "core"
    ],
-   "hash": "893bffa7509476b50c8c720978fef3741c46128bdb5448fa4cac4f26d9e4942e",
+   "hash": "fe879853cceaa2a3797e2ac348eba43ae9c8092819bbecd634b838be218f9ac7",
    "kind": "derive",
    "legacyHashes": [
     "893bffa7509476b50c8c720978fef3741c46128bdb5448fa4cac4f26d9e4942e"
    ],
    "ops": [
     {
-     "blob": "blobs/65b2a0faf0272a5a98eb607c91e0361292044a41aa617a0dc38938bc68259ec8"
+     "length": 5,
+     "offset": 0
     },
     {
-     "length": 10914,
-     "offset": 7
+     "blob": "blobs/3d78f652ed6df254e70912db636a3ff354edef246d8af97ff379756eea8d7100"
     },
     {
-     "blob": "blobs/7e11643431ca2f407dbe793ec1cfc93db4e1c943e679687b4ea9c483cfd0114e"
+     "length": 10911,
+     "offset": 9
     },
     {
-     "length": 135389,
-     "offset": 11111
+     "blob": "blobs/67a872e69c6ab20af77514b7f618586cb0e16695c42030f161d509ba60bfa4ef"
     },
     {
-     "blob": "blobs/83197b69ac938f9bf3fcba6e137882ba8c62025500c1172a91b99f528666012b"
+     "length": 190,
+     "offset": 10920
     },
     {
-     "length": 362919,
-     "offset": 146510
+     "blob": "blobs/6484584afaae7e51d654b87be55ec8e03dbc695c80d03f2fdf52dc63674584c7"
     },
     {
-     "length": 295,
-     "offset": 507141
+     "length": 135414,
+     "offset": 11114
     },
     {
-     "length": 751296,
-     "offset": 509724
+     "blob": "blobs/0498ce39b0dbef617839363d6d5d0cda5b5c0a0cdd27109fa60ccdf1fe0abade"
     },
     {
-     "length": 3536,
-     "offset": 445845
+     "length": 8,
+     "offset": 146528
     },
     {
-     "length": 116651,
-     "offset": 1264556
+     "blob": "blobs/7f89af3d92f38cb713784b5e0f5cf94600d61ee49df23d4203893e8dcf68b777"
     },
     {
-     "blob": "blobs/f2dc0134311e0b271414ff50cb8f82369b2f8a25b55b6b1f3d6151f1e5cd2d5c"
+     "length": 1234695,
+     "offset": 146540
     },
     {
-     "length": 11614,
-     "offset": 1387129
+     "blob": "blobs/6261aa718476eaec9bff5f4694f258a086dbbfd543941fa1d279b3fdb38cb0fc"
     },
     {
-     "blob": "blobs/9bf678974272a3249202ddf14a73f6a0123b87d7758974416051bdd18dadc299"
+     "length": 5912,
+     "offset": 1381235
     },
     {
-     "length": 19572,
-     "offset": 1398737
+     "blob": "blobs/6fb1cb57bcb2af9e1ea4dee2380b6c4c4cdf64ffb4298137e1bf840f7d65a09b"
     },
     {
-     "blob": "blobs/2795044ce0f83f718bc79c5f2add1e52521978df91ce9b7f82c9097191d33602"
+     "length": 8,
+     "offset": 1387147
     },
     {
-     "length": 15685881,
-     "offset": 1418310
+     "blob": "blobs/5c2ad5a12c7126a3fb414219865b1fa15b4f24315d520240284b7e696b6aefc5"
     },
     {
-     "length": 357,
-     "offset": 12518868
+     "length": 11612,
+     "offset": 1387159
     },
     {
-     "length": 1929,
-     "offset": 17104548
+     "blob": "blobs/f0f032edadef4a217cf5fdfb2b1b13775a909e9fa878ee9d7e5306b3869f1bc1"
     },
     {
-     "length": 516,
-     "offset": 12521130
+     "length": 19566,
+     "offset": 1398771
     },
     {
-     "length": 22815490,
-     "offset": 17106993
+     "blob": "blobs/14c0227e2d5799c9ab537eb2fc69ae6ddfcd826c4e3d5086de02bbf4f209452b"
     },
     {
-     "length": 270,
-     "offset": 28288440
-    },
-    {
-     "length": 1184807,
-     "offset": 39922753
-    },
-    {
-     "length": 17959,
-     "offset": 41087712
-    },
-    {
-     "length": 4198632,
-     "offset": 41125519
-    },
-    {
-     "length": 95,
-     "offset": 38664949
-    },
-    {
-     "length": 1742145,
-     "offset": 45324246
-    },
-    {
-     "length": 139,
-     "offset": 38547724
-    },
-    {
-     "length": 88182,
-     "offset": 47066530
-    },
-    {
-     "length": 16903,
-     "offset": 47135776
-    },
-    {
-     "length": 313,
-     "offset": 47171615
-    },
-    {
-     "length": 1523,
-     "offset": 41127119
-    },
-    {
-     "length": 543105,
-     "offset": 47173451
-    },
-    {
-     "length": 13313,
-     "offset": 41277737
-    },
-    {
-     "length": 3207861,
-     "offset": 47729869
-    },
-    {
-     "length": 3544,
-     "offset": 38664949
-    },
-    {
-     "length": 4180165,
-     "offset": 50941274
-    },
-    {
-     "length": 6958,
-     "offset": 41127119
-    },
-    {
-     "length": 82103,
-     "offset": 55128397
-    },
-    {
-     "length": 95,
-     "offset": 38664949
-    },
-    {
-     "length": 14083,
-     "offset": 45324246
-    },
-    {
-     "length": 6295133,
-     "offset": 55224678
-    },
-    {
-     "length": 3468,
-     "offset": 41127119
-    },
-    {
-     "length": 23901,
-     "offset": 61523279
-    },
-    {
-     "length": 2830,
-     "offset": 47733260
-    },
-    {
-     "length": 4880,
-     "offset": 61550010
-    },
-    {
-     "length": 113,
-     "offset": 47740442
-    },
-    {
-     "length": 6786,
-     "offset": 61555003
-    },
-    {
-     "length": 1151,
-     "offset": 47746933
-    },
-    {
-     "length": 727,
-     "offset": 61562940
-    },
-    {
-     "length": 4247,
-     "offset": 47748811
-    },
-    {
-     "length": 4054,
-     "offset": 61567914
-    },
-    {
-     "length": 1058,
-     "offset": 47756680
-    },
-    {
-     "length": 5864,
-     "offset": 61573026
-    },
-    {
-     "length": 2213,
-     "offset": 47762666
-    },
-    {
-     "length": 11623,
-     "offset": 45674464
-    },
-    {
-     "length": 4028316,
-     "offset": 61592726
-    },
-    {
-     "length": 67,
-     "offset": 65542042
-    },
-    {
-     "length": 38122,
-     "offset": 65621109
-    },
-    {
-     "length": 79,
-     "offset": 65580231
-    },
-    {
-     "length": 13507,
-     "offset": 65659310
-    },
-    {
-     "length": 1523,
-     "offset": 41127119
-    },
-    {
-     "length": 5933,
-     "offset": 47173451
-    },
-    {
-     "length": 32210,
-     "offset": 65680273
-    },
-    {
-     "length": 74,
-     "offset": 50820062
-    },
-    {
-     "length": 115794,
-     "offset": 65712557
-    },
-    {
-     "length": 14097,
-     "offset": 38664949
-    },
-    {
-     "length": 615084,
-     "offset": 65842448
-    },
-    {
-     "length": 205,
-     "offset": 43979932
-    },
-    {
-     "length": 2819909,
-     "offset": 66457737
-    },
-    {
-     "length": 108,
-     "offset": 45736423
-    },
-    {
-     "length": 52033,
-     "offset": 69277754
-    },
-    {
-     "length": 18374,
-     "offset": 69308739
-    },
-    {
-     "length": 954,
-     "offset": 69348161
-    },
-    {
-     "length": 3468,
-     "offset": 41127119
-    },
-    {
-     "length": 2768,
-     "offset": 61523279
-    },
-    {
-     "length": 44635,
-     "offset": 69355351
-    },
-    {
-     "length": 3544,
-     "offset": 38664949
-    },
-    {
-     "length": 10471,
-     "offset": 50941274
-    },
-    {
-     "length": 413881,
-     "offset": 69414001
-    },
-    {
-     "length": 65,
-     "offset": 24356461
-    },
-    {
-     "length": 3588205,
-     "offset": 69827947
-    },
-    {
-     "length": 19572,
-     "offset": 73393976
-    },
-    {
-     "length": 4270901,
-     "offset": 73435724
-    },
-    {
-     "length": 2159,
-     "offset": 26057974
-    },
-    {
-     "length": 61105,
-     "offset": 77708784
-    },
-    {
-     "length": 1887,
-     "offset": 47764879
-    },
-    {
-     "length": 4200819,
-     "offset": 77771776
-    },
-    {
-     "length": 249,
-     "offset": 69304388
-    },
-    {
-     "length": 115712,
-     "offset": 81972844
-    },
-    {
-     "length": 176,
-     "offset": 50903879
-    },
-    {
-     "length": 2998,
-     "offset": 82088732
-    },
-    {
-     "length": 354,
-     "offset": 50907053
-    },
-    {
-     "length": 34223,
-     "offset": 82092084
-    },
-    {
-     "length": 1299,
-     "offset": 38664949
-    },
-    {
-     "length": 2905216,
-     "offset": 82127606
-    },
-    {
-     "length": 2727,
-     "offset": 34498611
-    },
-    {
-     "length": 155874,
-     "offset": 85035549
-    },
-    {
-     "length": 1887,
-     "offset": 47764879
-    },
-    {
-     "length": 10843,
-     "offset": 77771776
-    },
-    {
-     "length": 2030,
-     "offset": 85204153
-    },
-    {
-     "length": 4097,
-     "offset": 69366526
-    },
-    {
-     "length": 2301,
-     "offset": 85210280
-    },
-    {
-     "length": 917,
-     "offset": 69372780
-    },
-    {
-     "length": 2300,
-     "offset": 85213498
-    },
-    {
-     "length": 225,
-     "offset": 69375613
-    },
-    {
-     "length": 1021,
-     "offset": 85216023
-    },
-    {
-     "length": 2075,
-     "offset": 69376715
-    },
-    {
-     "length": 2159,
-     "offset": 85219119
-    },
-    {
-     "length": 6968,
-     "offset": 69380685
-    },
-    {
-     "length": 952,
-     "offset": 85228246
-    },
-    {
-     "length": 411,
-     "offset": 69388557
-    },
-    {
-     "length": 3480,
-     "offset": 85229609
-    },
-    {
-     "length": 735,
-     "offset": 69392064
-    },
-    {
-     "length": 5411,
-     "offset": 85233824
-    },
-    {
-     "length": 2712,
-     "offset": 69397274
-    },
-    {
-     "length": 1299,
-     "offset": 38664949
-    },
-    {
-     "length": 10485,
-     "offset": 82127606
-    },
-    {
-     "length": 2514066,
-     "offset": 85253731
-    },
-    {
-     "length": 337,
-     "offset": 75849690
-    },
-    {
-     "length": 1441073,
-     "offset": 87768134
-    },
-    {
-     "length": 211,
-     "offset": 45640146
-    },
-    {
-     "length": 30207,
-     "offset": 89209418
-    },
-    {
-     "length": 12306,
-     "offset": 47764879
-    },
-    {
-     "length": 4075638,
-     "offset": 89251931
-    },
-    {
-     "length": 249,
-     "offset": 69304388
-    },
-    {
-     "length": 560954,
-     "offset": 93327818
-    },
-    {
-     "length": 79,
-     "offset": 93796272
-    },
-    {
-     "length": 2108,
-     "offset": 93888851
-    },
-    {
-     "length": 6244,
-     "offset": 73436608
-    },
-    {
-     "length": 10427,
-     "offset": 93897203
+     "length": 92489317,
+     "offset": 1418341
     },
     {
      "blob": "blobs/730cd0ea9a22ff9142d8faa105de739c83f0ffadea3280eb852f372a7ce6a5f6"
@@ -4602,7 +4173,7 @@
    "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Shape/Cockpit_MiG-29A-Fulcrum-Tablet-Touch.edm",
    "root": "dcs",
    "source": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Shape/Cockpit_MiG-29A-Fulcrum.edm",
-   "sourceHash": "106255a4c592a8a07d89cf1ea292eefc6a754513188b00c62e2d0ba552bb1dfb"
+   "sourceHash": "216d441ced88718361b7873d8a43089966075d5e558dd01bea15b098f6ad435f"
   },
   {
    "blob": "blobs/d2be436ae7f1b241b15b44d846caeee187f4053bf826383faa9d75af3597c833",
@@ -6944,522 +6515,85 @@
     "rwr",
     "stickers"
    ],
-   "hash": "862063c3be7973ea8b2abb696d6a76a76abe57f77243833b5b03c255f01849b5",
+   "hash": "bf3a58cb415fc9b31dfba9d76323c863da94f03ded45b6eff646b21151a076c0",
    "kind": "derive",
+   "legacyHashes": [
+    "862063c3be7973ea8b2abb696d6a76a76abe57f77243833b5b03c255f01849b5"
+   ],
    "ops": [
     {
-     "blob": "blobs/bb889e242a5b7870d181c08af6f6c9f089787f361e21cc39da192ebb58c163a6"
+     "length": 5,
+     "offset": 0
     },
     {
-     "length": 10914,
-     "offset": 7
+     "blob": "blobs/1ea13294c781a815898744aeecfbd6327dbf0ca82510da31734e655bc0e8828b"
     },
     {
-     "blob": "blobs/5800cfb0b85f4fd036bcd2df0b0f3c13881540081b0ad5c998667422b7fefe51"
+     "length": 10911,
+     "offset": 9
     },
     {
-     "length": 135389,
-     "offset": 11111
+     "blob": "blobs/a8b004076c11893a4a3e052f7c8e6c9c5154421eb2c22d7a18579f5ebe34799e"
     },
     {
-     "blob": "blobs/2ae8115ee2cacd6287c4d277ac88bccc1334ff3ca548a90121109d0763e6ae99"
+     "length": 190,
+     "offset": 10920
     },
     {
-     "length": 362919,
-     "offset": 146510
+     "blob": "blobs/b6b377341928ee7f4acc7425ce929e81dce2f1e6bae365fea798897ead9138bc"
     },
     {
-     "length": 295,
-     "offset": 507141
+     "length": 135414,
+     "offset": 11114
     },
     {
-     "length": 751296,
-     "offset": 509724
+     "blob": "blobs/a4e5cc4b82b1d38218f2f2cde496fb7d8eafc83b657c95b0cfcf7fd5fda3aad6"
     },
     {
-     "length": 3536,
-     "offset": 445845
+     "length": 8,
+     "offset": 146528
     },
     {
-     "length": 116651,
-     "offset": 1264556
+     "blob": "blobs/7f89af3d92f38cb713784b5e0f5cf94600d61ee49df23d4203893e8dcf68b777"
     },
     {
-     "blob": "blobs/f2dc0134311e0b271414ff50cb8f82369b2f8a25b55b6b1f3d6151f1e5cd2d5c"
+     "length": 1234695,
+     "offset": 146540
     },
     {
-     "length": 11614,
-     "offset": 1387129
+     "blob": "blobs/6261aa718476eaec9bff5f4694f258a086dbbfd543941fa1d279b3fdb38cb0fc"
     },
     {
-     "blob": "blobs/9bf678974272a3249202ddf14a73f6a0123b87d7758974416051bdd18dadc299"
+     "length": 5912,
+     "offset": 1381235
     },
     {
-     "length": 19572,
-     "offset": 1398737
+     "blob": "blobs/6fb1cb57bcb2af9e1ea4dee2380b6c4c4cdf64ffb4298137e1bf840f7d65a09b"
     },
     {
-     "blob": "blobs/7941cb07924fdc7b710e11d98d82850e89566e1c3cb980517ffe4b430f86dfd5"
+     "length": 8,
+     "offset": 1387147
     },
     {
-     "length": 15685881,
-     "offset": 1418310
+     "blob": "blobs/5c2ad5a12c7126a3fb414219865b1fa15b4f24315d520240284b7e696b6aefc5"
     },
     {
-     "length": 357,
-     "offset": 12518868
+     "length": 11612,
+     "offset": 1387159
     },
     {
-     "length": 1929,
-     "offset": 17104548
+     "blob": "blobs/f0f032edadef4a217cf5fdfb2b1b13775a909e9fa878ee9d7e5306b3869f1bc1"
     },
     {
-     "length": 516,
-     "offset": 12521130
+     "length": 19566,
+     "offset": 1398771
     },
     {
-     "length": 22815490,
-     "offset": 17106993
+     "blob": "blobs/6bbdc291235f626d7eb81a73757ce0f2fe35fe87bda066356035b9b4bccb15ba"
     },
     {
-     "length": 270,
-     "offset": 28288440
-    },
-    {
-     "length": 1184807,
-     "offset": 39922753
-    },
-    {
-     "length": 17959,
-     "offset": 41087712
-    },
-    {
-     "length": 4198632,
-     "offset": 41125519
-    },
-    {
-     "length": 95,
-     "offset": 38664949
-    },
-    {
-     "length": 1742145,
-     "offset": 45324246
-    },
-    {
-     "length": 139,
-     "offset": 38547724
-    },
-    {
-     "length": 88182,
-     "offset": 47066530
-    },
-    {
-     "length": 16903,
-     "offset": 47135776
-    },
-    {
-     "length": 313,
-     "offset": 47171615
-    },
-    {
-     "length": 1523,
-     "offset": 41127119
-    },
-    {
-     "length": 543105,
-     "offset": 47173451
-    },
-    {
-     "length": 13313,
-     "offset": 41277737
-    },
-    {
-     "length": 3207861,
-     "offset": 47729869
-    },
-    {
-     "length": 3544,
-     "offset": 38664949
-    },
-    {
-     "length": 4180165,
-     "offset": 50941274
-    },
-    {
-     "length": 6958,
-     "offset": 41127119
-    },
-    {
-     "length": 82103,
-     "offset": 55128397
-    },
-    {
-     "length": 95,
-     "offset": 38664949
-    },
-    {
-     "length": 14083,
-     "offset": 45324246
-    },
-    {
-     "length": 6295133,
-     "offset": 55224678
-    },
-    {
-     "length": 3468,
-     "offset": 41127119
-    },
-    {
-     "length": 23901,
-     "offset": 61523279
-    },
-    {
-     "length": 2830,
-     "offset": 47733260
-    },
-    {
-     "length": 4880,
-     "offset": 61550010
-    },
-    {
-     "length": 113,
-     "offset": 47740442
-    },
-    {
-     "length": 6786,
-     "offset": 61555003
-    },
-    {
-     "length": 1151,
-     "offset": 47746933
-    },
-    {
-     "length": 727,
-     "offset": 61562940
-    },
-    {
-     "length": 4247,
-     "offset": 47748811
-    },
-    {
-     "length": 4054,
-     "offset": 61567914
-    },
-    {
-     "length": 1058,
-     "offset": 47756680
-    },
-    {
-     "length": 5864,
-     "offset": 61573026
-    },
-    {
-     "length": 2213,
-     "offset": 47762666
-    },
-    {
-     "length": 11623,
-     "offset": 45674464
-    },
-    {
-     "length": 4028316,
-     "offset": 61592726
-    },
-    {
-     "length": 67,
-     "offset": 65542042
-    },
-    {
-     "length": 38122,
-     "offset": 65621109
-    },
-    {
-     "length": 79,
-     "offset": 65580231
-    },
-    {
-     "length": 13507,
-     "offset": 65659310
-    },
-    {
-     "length": 1523,
-     "offset": 41127119
-    },
-    {
-     "length": 5933,
-     "offset": 47173451
-    },
-    {
-     "length": 32210,
-     "offset": 65680273
-    },
-    {
-     "length": 74,
-     "offset": 50820062
-    },
-    {
-     "length": 115794,
-     "offset": 65712557
-    },
-    {
-     "length": 14097,
-     "offset": 38664949
-    },
-    {
-     "length": 615084,
-     "offset": 65842448
-    },
-    {
-     "length": 205,
-     "offset": 43979932
-    },
-    {
-     "length": 2819909,
-     "offset": 66457737
-    },
-    {
-     "length": 108,
-     "offset": 45736423
-    },
-    {
-     "length": 52033,
-     "offset": 69277754
-    },
-    {
-     "length": 18374,
-     "offset": 69308739
-    },
-    {
-     "length": 954,
-     "offset": 69348161
-    },
-    {
-     "length": 3468,
-     "offset": 41127119
-    },
-    {
-     "length": 2768,
-     "offset": 61523279
-    },
-    {
-     "length": 44635,
-     "offset": 69355351
-    },
-    {
-     "length": 3544,
-     "offset": 38664949
-    },
-    {
-     "length": 10471,
-     "offset": 50941274
-    },
-    {
-     "length": 413881,
-     "offset": 69414001
-    },
-    {
-     "length": 65,
-     "offset": 24356461
-    },
-    {
-     "length": 3588205,
-     "offset": 69827947
-    },
-    {
-     "length": 19572,
-     "offset": 73393976
-    },
-    {
-     "length": 4270901,
-     "offset": 73435724
-    },
-    {
-     "length": 2159,
-     "offset": 26057974
-    },
-    {
-     "length": 61105,
-     "offset": 77708784
-    },
-    {
-     "length": 1887,
-     "offset": 47764879
-    },
-    {
-     "length": 4200819,
-     "offset": 77771776
-    },
-    {
-     "length": 249,
-     "offset": 69304388
-    },
-    {
-     "length": 115712,
-     "offset": 81972844
-    },
-    {
-     "length": 176,
-     "offset": 50903879
-    },
-    {
-     "length": 2998,
-     "offset": 82088732
-    },
-    {
-     "length": 354,
-     "offset": 50907053
-    },
-    {
-     "length": 34223,
-     "offset": 82092084
-    },
-    {
-     "length": 1299,
-     "offset": 38664949
-    },
-    {
-     "length": 2905216,
-     "offset": 82127606
-    },
-    {
-     "length": 2727,
-     "offset": 34498611
-    },
-    {
-     "length": 155874,
-     "offset": 85035549
-    },
-    {
-     "length": 1887,
-     "offset": 47764879
-    },
-    {
-     "length": 10843,
-     "offset": 77771776
-    },
-    {
-     "length": 2030,
-     "offset": 85204153
-    },
-    {
-     "length": 4097,
-     "offset": 69366526
-    },
-    {
-     "length": 2301,
-     "offset": 85210280
-    },
-    {
-     "length": 917,
-     "offset": 69372780
-    },
-    {
-     "length": 2300,
-     "offset": 85213498
-    },
-    {
-     "length": 225,
-     "offset": 69375613
-    },
-    {
-     "length": 1021,
-     "offset": 85216023
-    },
-    {
-     "length": 2075,
-     "offset": 69376715
-    },
-    {
-     "length": 2159,
-     "offset": 85219119
-    },
-    {
-     "length": 6968,
-     "offset": 69380685
-    },
-    {
-     "length": 952,
-     "offset": 85228246
-    },
-    {
-     "length": 411,
-     "offset": 69388557
-    },
-    {
-     "length": 3480,
-     "offset": 85229609
-    },
-    {
-     "length": 735,
-     "offset": 69392064
-    },
-    {
-     "length": 5411,
-     "offset": 85233824
-    },
-    {
-     "length": 2712,
-     "offset": 69397274
-    },
-    {
-     "length": 1299,
-     "offset": 38664949
-    },
-    {
-     "length": 10485,
-     "offset": 82127606
-    },
-    {
-     "length": 2514066,
-     "offset": 85253731
-    },
-    {
-     "length": 337,
-     "offset": 75849690
-    },
-    {
-     "length": 1441073,
-     "offset": 87768134
-    },
-    {
-     "length": 211,
-     "offset": 45640146
-    },
-    {
-     "length": 30207,
-     "offset": 89209418
-    },
-    {
-     "length": 12306,
-     "offset": 47764879
-    },
-    {
-     "length": 4075638,
-     "offset": 89251931
-    },
-    {
-     "length": 249,
-     "offset": 69304388
-    },
-    {
-     "length": 560954,
-     "offset": 93327818
-    },
-    {
-     "length": 79,
-     "offset": 93796272
-    },
-    {
-     "length": 2108,
-     "offset": 93888851
-    },
-    {
-     "length": 6244,
-     "offset": 73436608
-    },
-    {
-     "length": 10427,
-     "offset": 93897203
+     "length": 92489317,
+     "offset": 1418341
     },
     {
      "blob": "blobs/fe9a577a4c5a1324ca38a204789a7b31a9f08249047796ef56896bc1f8839137"
@@ -7468,20 +6602,7 @@
    "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Shape/Cockpit_MiG-29A-Fulcrum-Tablet-RWR.edm",
    "root": "dcs",
    "source": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Shape/Cockpit_MiG-29A-Fulcrum.edm",
-   "sourceHash": "106255a4c592a8a07d89cf1ea292eefc6a754513188b00c62e2d0ba552bb1dfb",
-   "variants": [
-    {
-     "components": [
-      "stickers"
-     ],
-     "hash": "0fd7aec8745382abc891fa464e99d46c360ea2a403dc8a79205c64eb9bda61c8",
-     "ops": [
-      {
-       "blob": "blobs/0fd7aec8745382abc891fa464e99d46c360ea2a403dc8a79205c64eb9bda61c8"
-      }
-     ]
-    }
-   ]
+   "sourceHash": "216d441ced88718361b7873d8a43089966075d5e558dd01bea15b098f6ad435f"
   },
   {
    "blob": "blobs/d2be436ae7f1b241b15b44d846caeee187f4053bf826383faa9d75af3597c833",
