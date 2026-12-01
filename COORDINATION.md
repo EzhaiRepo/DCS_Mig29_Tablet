@@ -58,6 +58,8 @@ receiver has acted on it.
 
 - 2026-11-23 Codex: Core UI 0.6.35 integrates #3, #4 and #6 on the supplied 0.6.29.2 ZIP. Sandbox upgrade, Core + RWR and stock restoration passed. Camera awaits a cockpit flight check. Branch `codex/core-ui-stable-rebuild`.
 
+- 2026-11-24 codex: Night Vision 0.2.3 extends the white rim to 5 NM on codex/nvg-range. Packaged shader compiled. Cockpit range check pending.
+
 - Codex: Night Vision 0.2.2 phosphor palette packaged and shader patch verified. In-game color check pending.
 
 - 2026-11-23 codex: NVG keyboard brightness up/down, version 0.2.1 on `codex/nvg-brightness`. Binding tests and both installer round trips passed. In-cockpit gain response still needs a flight check.
