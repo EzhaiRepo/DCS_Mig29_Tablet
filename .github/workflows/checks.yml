@@ -23,9 +23,9 @@ env:
   ASSETS_RELEASE: assets-2026-11-23
   # Released update ZIPs the built mods are compared with (content, since Linux zlib compresses differently).
   # Keep it in step with BASELINE.txt: every ZIP BASELINE.txt lists must be in this release.
-  BUILD_RELEASE: build-2026-11-24
+  BUILD_RELEASE: build-2026-12-01
   # Release that holds the setup EXE named in BASELINE.txt (only downloaded when the cache misses).
-  SETUP_RELEASE: build-2026-11-23
+  SETUP_RELEASE: build-2026-12-01
 
 jobs:
   build:

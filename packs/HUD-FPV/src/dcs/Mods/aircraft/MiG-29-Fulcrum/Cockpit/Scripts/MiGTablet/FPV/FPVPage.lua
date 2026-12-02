@@ -43,26 +43,39 @@ end
 glyph.vertices, glyph.indices = vertices, indices
 Add(glyph)
 
-local rollFrame = create_HD_element("ceSimple")
-rollFrame.name = "MIGTAB_TRUE_LADDER"
+-- The horizon uses the MiG indicator's render-time attitude controllers.
+-- Keep the optical origin outside the attitude transform so trim stays in glass axes.
 local datum = create_HD_element("ceSimple")
-datum.name = "MIGTAB_FIXED_LADDER_DATUM"
-datum.element_params = {"MIGTAB_LADDER_DATUM"}
-datum.controllers = {{"move_up_down_using_parameter",0,1}}
+datum.name = "MIGTAB_LADDER_DATUM"
+datum.element_params = {"MIGTAB_HUD_TRUE", "MIGTAB_LADDER_DATUM_X", "MIGTAB_LADDER_DATUM_Y"}
+datum.controllers = {{"parameter_in_range",0,0.5,1.5},
+                     {"move_left_right_using_parameter",1,1}, {"move_up_down_using_parameter",2,1}}
 Add(datum)
-rollFrame.parent_element = datum.name
-rollFrame.element_params = {"MIGTAB_HUD_TRUE","MIGTAB_HUD_BANK","MIGTAB_HUD_ATTITUDE"}
-rollFrame.controllers = {{"parameter_in_range",0,0.5,1.5},
-    {"rotate_using_parameter",1,1},{"parameter_in_range",2,0.5,1.5}}
-Add(rollFrame)
+
+-- The stock Roll controller banks the aircraft symbol. Change its coordinate
+-- basis to turn the earth in the opposite direction, then restore the text basis.
+local function reverseRollAxis(name, parent)
+    local basis = create_HD_element("ceSimple")
+    basis.name = name
+    basis.parent_element = parent
+    basis.init_rot = {0,180,0}
+    Add(basis)
+    return basis
+end
+local bankBasis = reverseRollAxis("MIGTAB_BANK_BASIS", datum.name)
+local bank = addPlaceholderEx("MIGTAB_AIRCRAFT_BANK", {0,0}, bankBasis.name, {{"Roll"}})
+local earth = reverseRollAxis("MIGTAB_EARTH_BANK", bank.name)
+-- Pitch consumes HUD units per degree. Place each bar in those same units.
+local ladder = addPlaceholderEx("MIGTAB_TRUE_LADDER", {0,0}, earth.name, {{"Pitch",to_mr(1)}})
 for degrees = -90,90,5 do
-    local angle = math.rad(degrees)
     local tick = create_HD_element("ceSimple")
     tick.name = "MIGTAB_LADDER_"..tostring(degrees)
-    tick.parent_element = rollFrame.name
-    tick.element_params = {"MIGTAB_BAR_"..tostring(degrees+90)}
-    tick.controllers = {{"move_up_down_using_parameter",0,1},
-        {"parameter_in_range",0,-math.rad(25),math.rad(25)}}
+    tick.parent_element = ladder.name
+    tick.init_pos = {0,to_mr(degrees),0}
+    if degrees % 10 ~= 0 then
+        tick.element_params = {"MIGTAB_LADDER_FINE"}
+        tick.controllers = {{"parameter_in_range",0,0.5,1.5}}
+    end
     Add(tick)
     if degrees == 0 then
         addStrokeLineEx("MIGTAB_HORIZON",{{-6,0},{6,0}},tick.name)

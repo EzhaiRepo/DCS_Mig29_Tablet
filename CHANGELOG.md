@@ -3,7 +3,41 @@
 Newest first. Pack versions are per pack family (see `owners.md`). Entries before the
 repository existed are reconstructed from release notes and may be incomplete.
 
-## Release v0.6.37.2 (2026-11-24)
+## Release v0.6.26 (2026-12-01)
+
+For **DCS 2.9.32.30490**. Made from the package installed on the maintainer's PC: setup
+`MiGTablet-0.6.26-Setup.exe` (Codex, 2026-11-26) and 8 update ZIPs, byte for byte.
+
+| Pack | Version |
+|---|---|
+| Core UI | 0.6.37.2 |
+| HUD FPV | 0.3.9.1 |
+| Night Vision | 0.2.3 |
+| Experimental FBW | 0.2.5 |
+| RWR duct tape | 0.6.22 |
+| Weapon Pack 1 | 0.6.20.1 |
+| Browser | 1.5.1 |
+| Music | 1.5.2 |
+
+### Setup 0.6.26, codex
+- DCS 2.9.32 changed the stock cockpit model. Setup 0.6.26 rebuilds the two tablet cockpit
+  models from the new one; setup 0.6.25 needs the 2.9.31 model.
+- The packs still say DCS 2.9.31.29434. The setup's `compatibleUpdateHashes` list names the
+  exact ZIPs it accepts on 2.9.32.
+- Window title and file version now match the file name (#9).
+
+### HUD FPV 0.3.5 - 0.3.9.1, codex and claude (0.3.9.1 not confirmed in flight)
+- The horizon and ladder use DCS's render-time pitch and roll (0.3.9). The reference is
+  fixed; on the ground the alignment keys move horizon, ladder and marker together, and
+  the setting is saved.
+- The marker follows the aircraft's velocity at up to 100 Hz (0.3.9.1).
+- The HUD keys are global commands, so other add-ons can't break their bindings. Bind the
+  alignment keys once more; Left Ctrl + Left Shift + H toggles by default (0.3.9.1).
+
+### Night Vision 0.2.3, codex
+- The optional white rim reaches 5 nautical miles instead of 150 m (#29).
+
+## Release v0.6.37.2 (2026-11-24, not published; superseded by v0.6.26)
 
 Setup `MiGTablet-0.6.25-Setup.exe` (unchanged; its window still says 0.6.24, #9). Put the
 update ZIPs in the `update` folder next to the setup, run the setup, pick the features.

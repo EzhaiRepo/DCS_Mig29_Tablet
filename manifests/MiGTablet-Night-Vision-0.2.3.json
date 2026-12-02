@@ -11,7 +11,7 @@
    ]
   },
   {
-   "description": "Experimental DCS-wide goggles shader. Outlines nearby depth edges to check zero-offset alignment.",
+   "description": "Experimental DCS-wide goggles shader. Outlines visible depth edges within 5 nautical miles.",
    "id": "night-vision-alignment",
    "name": "NVG white rim - alignment test",
    "requires": [
@@ -94,12 +94,15 @@
    "root": "dcs"
   },
   {
-   "blob": "blobs/15107c46d71d608a67eb6e248fbdae450fbb4930460c79bfd772f0ed247b8d5a",
+   "blob": "blobs/4e6869a11f5256d1861dbc7ba858dddda1919a974678664884bcaedff861121d",
    "components": [
     "night-vision-alignment"
    ],
-   "hash": "15107c46d71d608a67eb6e248fbdae450fbb4930460c79bfd772f0ed247b8d5a",
+   "hash": "4e6869a11f5256d1861dbc7ba858dddda1919a974678664884bcaedff861121d",
    "kind": "file",
+   "legacyHashes": [
+    "15107c46d71d608a67eb6e248fbdae450fbb4930460c79bfd772f0ed247b8d5a"
+   ],
    "path": "Bazar/shaders/PostEffects/MiGTabletNvgAlignment.hlsl",
    "root": "dcs"
   }
@@ -109,5 +112,5 @@
  "packSet": "migtablet-0.6.19",
  "schema": 1,
  "updateSchema": 1,
- "version": "0.2.2"
+ "version": "0.2.3"
 }

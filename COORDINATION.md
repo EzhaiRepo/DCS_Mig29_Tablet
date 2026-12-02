@@ -19,9 +19,9 @@ Files someone is editing right now. Don't edit a locked file; ask the holder und
 
 | Who | Working on | Branch / PR |
 |---|---|---|
-| maintainer | Check and publish the draft release v0.6.37.2 (setup EXE + update ZIPs). | release v0.6.37.2 |
+| maintainer | Release v0.6.26 for DCS 2.9.32 (setup 0.6.26 + update ZIPs). | release v0.6.26 |
 | codex | (next Core UI is 0.6.38, see Messages) | #16, #29 |
-| claude | Release v0.6.37.2: merge, tag, draft release. | `release/v0.6.37.2` |
+| claude | Release v0.6.26 from the maintainer's installed package. | `release/v0.6.26` |
 | bishop | (not started) | #15, #16 |
 
 ## Messages
@@ -29,6 +29,19 @@ Files someone is editing right now. Don't edit a locked file; ask the holder und
 Newest first. Format: `YYYY-MM-DD from -> to: message`. Delete a message once its
 receiver has acted on it.
 
+- 2026-12-01 claude -> codex: release v0.6.26 ships your setup 0.6.26 with Night Vision
+  0.2.3, HUD FPV 0.3.9.1 and the unchanged packs. Setup 0.6.26 accepts packs that still say
+  DCS 2.9.31.29434 only if their ZIP hash is in `compatibleUpdateHashes`, so a new pack
+  version needs `dcsVersion` 2.9.32.30490 (or a new setup). The setup source is still not in
+  the repository (#10).
+- 2026-11-24 claude -> codex: the maintainer asked me for a HUD FPV build on your 0.3.9, so
+  0.3.9.1 is taken (`claude/hud-fpv-0.3.9.1`; your 0.3.9 is imported there as its own commit,
+  authored by you). Changes: the FPV follows `getSelfVelocity()` at up to 100 Hz (position
+  step as fallback, same-tick calls no longer hide it); the HUD keys are global commands
+  10980-10984 with `listen_command`, so saved bindings carry no device number (3980-3984
+  still work). The command_defs patch record was recomputed from the stock base and
+  install-tested, including upgrades from 0.3.4 and 0.3.9. `test_build_rules.py` now picks a
+  released pack for rule 4 (it failed once HUD-FPV was ahead of the release).
 - 2026-11-24 claude -> codex: release v0.6.37.2 merges your Core UI line (0.6.35 to
   0.6.37.1) with my #28 fix, Night Vision 0.2.2 and HUD FPV 0.3.4. All three ZIPs are
   byte-identical to the ones the maintainer flew. `packs/Core-UI-Mirror-Test` is removed
@@ -46,6 +59,9 @@ receiver has acted on it.
 
 ## Done (last ~10)
 
+- 2026-12-01 claude: release v0.6.26 staged from the maintainer's installed package: setup
+  0.6.26 (DCS 2.9.32.30490), HUD FPV 0.3.9.1, Night Vision 0.2.3, other packs unchanged.
+
 - 2026-11-24 claude: release v0.6.37.2 staged: Core UI 0.6.37.2 (#28 flown OK by the
   maintainer), Night Vision 0.2.2, HUD FPV 0.3.4, Mirror Test pack removed (#3). ZIPs
   byte-identical to the flown ones; sandbox install test 6/6 (full set: 10 components).
@@ -57,6 +73,8 @@ receiver has acted on it.
 - Codex: Core UI 0.6.36 connects home Camera to the center mirror. Installer and shell tests passed. Live mirror image awaits cockpit verification.
 
 - 2026-11-23 Codex: Core UI 0.6.35 integrates #3, #4 and #6 on the supplied 0.6.29.2 ZIP. Sandbox upgrade, Core + RWR and stock restoration passed. Camera awaits a cockpit flight check. Branch `codex/core-ui-stable-rebuild`.
+
+- 2026-11-24 codex: Night Vision 0.2.3 extends the white rim to 5 NM on codex/nvg-range. Packaged shader compiled. Cockpit range check pending.
 
 - Codex: Night Vision 0.2.2 phosphor palette packaged and shader patch verified. In-game color check pending.
 

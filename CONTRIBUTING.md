@@ -67,8 +67,8 @@ Everyone uses the same flow. **Nobody changes `main` directly.**
    python -I tools/check_lua.py
    python -I tools/run_lua_tests.py
    python -I tools/snapshot_release.py
-   python -I tools/release_audit.py MiGTablet-0.6.25-Setup.exe update
-   python -I tools/install_test.py MiGTablet-0.6.25-Setup.exe update "core" "core,rwr" "<your combo>"
+   python -I tools/release_audit.py MiGTablet-0.6.26-Setup.exe update
+   python -I tools/install_test.py MiGTablet-0.6.26-Setup.exe update "core" "core,rwr" "<your combo>"
    ```
 
    - `snapshot_release.py` updates `manifests/` and `BASELINE.txt`.
@@ -110,7 +110,7 @@ rebuild, and retest.
    git switch -c release/v0.6.31
    python -I tools/stage_release.py            # dry run: shows which ZIPs get replaced
    python -I tools/stage_release.py --apply
-   python -I tools/install_test.py MiGTablet-0.6.25-Setup.exe update "core" "core,rwr" "core,browser,music,experimental-fbw,hud-fpv,rwr,weapons,slam"
+   python -I tools/install_test.py MiGTablet-0.6.26-Setup.exe update "core" "core,rwr" "core,browser,music,experimental-fbw,hud-fpv,rwr,weapons,slam"
    ```
 
    `stage_release.py` does four things:

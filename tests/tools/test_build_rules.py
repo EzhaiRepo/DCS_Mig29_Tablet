@@ -68,17 +68,33 @@ def append(p, text):
 # 0. baseline: the repository as it is builds
 case('unchanged repository builds', 0, 'unchanged', lambda t: None)
 
-# rule 4: changed content needs a new version
-case('rule 4: edited Lua without a version bump is refused', 1, '(rule 4)',
-     lambda t: append(t / 'packs/HUD-FPV' / first_src(t, 'HUD-FPV')['blob'], '\n-- edit\n'))
+# rule 4: changed content needs a new version. Rule 4 protects released versions only, so use a
+# pack whose current version is in manifests/ (a pack being worked on may be ahead of the release).
+def released_pack():
+    released = set()
+    for snap in (ROOT / 'manifests').glob('*.json'):
+        if snap.name != 'setup.json':
+            r = json.loads(snap.read_text(encoding='utf-8'))
+            released.add((r.get('id'), r.get('version')))
+    for folder in sorted(p for p in (ROOT / 'packs').iterdir() if (p / 'pack.json').is_file()):
+        m = json.loads((folder / 'pack.json').read_text(encoding='utf-8'))
+        if (m['id'], m['version']) in released and any(
+                f.get('blob', '').startswith('src/') and f['blob'].endswith('.lua') for f in m['files']):
+            return folder.name, json.loads((folder / 'layout.json').read_text(encoding='utf-8'))['zipName']
+    raise SystemExit('no released pack with a Lua source to test rule 4 with')
+
+
+R4, R4_ZIP = released_pack()
+case(f'rule 4: edited Lua without a version bump is refused ({R4})', 1, '(rule 4)',
+     lambda t: append(t / 'packs' / R4 / first_src(t, R4)['blob'], '\n-- edit\n'))
 
 
 def bumped(t):
-    append(t / 'packs/HUD-FPV' / first_src(t, 'HUD-FPV')['blob'], '\n-- edit\n')
-    bump(t, 'HUD-FPV', '9.9.9')
+    append(t / 'packs' / R4 / first_src(t, R4)['blob'], '\n-- edit\n')
+    bump(t, R4, '9.9.9')
 
 
-case('rule 4: the same edit with a bumped version builds', 0, 'MiGTablet-HUD-FPV-9.9.9.zip', bumped)
+case(f'rule 4: the same edit with a bumped version builds ({R4})', 0, R4_ZIP.replace('{version}', '9.9.9'), bumped)
 
 
 # rule 2: two different mods may not touch the same file

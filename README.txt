@@ -1,2 +1,2 @@
-MiGTablet 0.6.24 for DCS 2.9.31.29434
+MiGTablet 0.6.26 for DCS 2.9.32.30490
 Extract this folder. Close DCS, open Setup, choose DCS World and Saved Games/DCS, check the desired features and Apply selection. The stock MiG-29 cockpit must match the supported version. Setup reconstructs the tablet from the local model. Use the included RWR 0.6.22 ZIP for the optional red-tape cockpit. Replace the previous installer and RWR ZIP as a pair. Includes Core UI, RWR, Browser, Music and Weapon Pack 1.

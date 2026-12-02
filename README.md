@@ -7,7 +7,7 @@ A kneeboard tablet and cockpit additions for the DCS World MiG-29 (Fulcrum):
 - optional RWR tape, HUD flight-path overlay, experimental FBW, weapon packs, browser
   and music player.
 
-DCS is pinned to **2.9.31.29434**. Other DCS versions are not supported.
+DCS is pinned to **2.9.32.30490** (setup 0.6.26). Other DCS versions are not supported.
 
 ## Installing (players)
 
