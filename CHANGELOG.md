@@ -3,7 +3,32 @@
 Newest first. Pack versions are per pack family (see `owners.md`). Entries before the
 repository existed are reconstructed from release notes and may be incomplete.
 
-## Release v0.6.26 (2026-12-01)
+## Release v1.0.0-beta (2026-12-04)
+
+For **DCS 2.9.32.30490**. One file: `MiGTablet-1.0.0-beta-Setup.exe`, with every pack inside.
+Run it, tick the packs you want, apply. The packs are the ones of v0.6.26, byte for byte.
+
+| Pack | Version |
+|---|---|
+| Core UI | 0.6.37.2 |
+| HUD FPV | 0.3.9.1 |
+| Night Vision | 0.2.3 |
+| Experimental FBW | 0.2.5 |
+| RWR duct tape | 0.6.22 |
+| Weapon Pack 1 | 0.6.20.1 |
+| Browser | 1.5.1 |
+| Music | 1.5.2 |
+
+### Installer 1.0 beta, claude
+- The setup carries every pack (`updates/*.zip` in its payload) and offers each one as a
+  selectable feature. An `update` folder beside it still works for newer packs.
+- Installs from the setup alone match setup 0.6.26 plus the 8 ZIPs, file for file
+  (`tools/compare_installs.py`), and it upgrades an existing 0.6.26 install in place.
+- The installer source is in the repository for the first time (`installer/`, #10): the
+  0.6.24 source from the maintainer's PC plus the three 0.6.26 changes decoded from the
+  shipped program, which it matches instruction for instruction.
+- The window shows the version (1.0 Beta) and the icon again, and lists all nine features.
+
 
 For **DCS 2.9.32.30490**. Made from the package installed on the maintainer's PC: setup
 `MiGTablet-0.6.26-Setup.exe` (Codex, 2026-11-26) and 8 update ZIPs, byte for byte.

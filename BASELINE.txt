@@ -4,12 +4,12 @@ Binaries are not stored in git. Get them from the GitHub Release with the same t
 then check them against these SHA-256 hashes.
 
 Files (SHA-256  path  size  pack):
-  763df4849223ee406a255ca11e281cad97a4d8f8e1f26e7b4f7bf868bfcfbfed  MiGTablet-0.6.26-Setup.exe                           405,380,813 B  [setup payload 0.6.19]
-  1285aedf8df80bc4867b2c4caeeb4da53cd78045f0010552b57bb90e2f908577  update/MiGTablet-Browser-1.5.1.zip                       421,740 B  [pack-browser-probe 1.5.1]
-  f0977ec624ab989a3eea3e9126e0b33dab5e0a6a28be8f94bdbe9af3beaea942  update/MiGTablet-Core-UI-0.6.37.2.zip                     97,133 B  [pack-core-ui 0.6.37.2]
-  1a4b7d742cfb72d663adfd17100917dd3620816bd752e8ecab77dd4d49b2b583  update/MiGTablet-Experimental-FBW-0.2.5.zip               95,073 B  [pack-experimental-fbw 0.2.5]
-  3a47080c86f890ebca848d4f7a467b0a66d38b8b0be320d1ad01fc06dfc5940f  update/MiGTablet-HUD-FPV-0.3.9.1.zip                      13,368 B  [pack-hud-fpv 0.3.9.1]
-  d72cb62e1225c66b7bbf07084ee6bb68fac70a852e82b470ebad794a7e585892  update/MiGTablet-Music-1.5.2.zip                          59,842 B  [pack-browser-probe 1.5.2]
-  6352ab32c560c5e2ae060000224bbfc4949c1a4750868f7ce7cc3c94a2cf7c71  update/MiGTablet-Night-Vision-0.2.3.zip                    5,516 B  [pack-night-vision 0.2.3]
-  2e1ecca6f987962f3223d758d113df695ed0e4ebc67efbd709137a925d0ae63e  update/MiGTablet-RWR-Duct-Tape-0.6.22.zip              2,868,046 B  [pack-rwr 0.6.22]
-  e568d7c45c92d3d62e89908835d73948090bf60e65b0f2843e0554a194398e90  update/MiGTablet-Weapon-Pack-1.zip                        31,764 B  [pack-weapons 0.6.20.1]
+  5d10bfbe45b0afdf03546655f55cec3aa38dde6dd18691ee2d7a9e2bcf680eb1  MiGTablet-1.0.0-beta-Setup.exe                       407,979,590 B  [setup payload 0.6.19]
+  1285aedf8df80bc4867b2c4caeeb4da53cd78045f0010552b57bb90e2f908577  update/MiGTablet-Browser-1.5.1.zip                       421,740 B  [pack-browser-probe 1.5.1, in setup]
+  f0977ec624ab989a3eea3e9126e0b33dab5e0a6a28be8f94bdbe9af3beaea942  update/MiGTablet-Core-UI-0.6.37.2.zip                     97,133 B  [pack-core-ui 0.6.37.2, in setup]
+  1a4b7d742cfb72d663adfd17100917dd3620816bd752e8ecab77dd4d49b2b583  update/MiGTablet-Experimental-FBW-0.2.5.zip               95,073 B  [pack-experimental-fbw 0.2.5, in setup]
+  3a47080c86f890ebca848d4f7a467b0a66d38b8b0be320d1ad01fc06dfc5940f  update/MiGTablet-HUD-FPV-0.3.9.1.zip                      13,368 B  [pack-hud-fpv 0.3.9.1, in setup]
+  d72cb62e1225c66b7bbf07084ee6bb68fac70a852e82b470ebad794a7e585892  update/MiGTablet-Music-1.5.2.zip                          59,842 B  [pack-browser-probe 1.5.2, in setup]
+  6352ab32c560c5e2ae060000224bbfc4949c1a4750868f7ce7cc3c94a2cf7c71  update/MiGTablet-Night-Vision-0.2.3.zip                    5,516 B  [pack-night-vision 0.2.3, in setup]
+  2e1ecca6f987962f3223d758d113df695ed0e4ebc67efbd709137a925d0ae63e  update/MiGTablet-RWR-Duct-Tape-0.6.22.zip              2,868,046 B  [pack-rwr 0.6.22, in setup]
+  e568d7c45c92d3d62e89908835d73948090bf60e65b0f2843e0554a194398e90  update/MiGTablet-Weapon-Pack-1.zip                        31,764 B  [pack-weapons 0.6.20.1, in setup]

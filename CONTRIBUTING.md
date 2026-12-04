@@ -110,8 +110,16 @@ rebuild, and retest.
    git switch -c release/v0.6.31
    python -I tools/stage_release.py            # dry run: shows which ZIPs get replaced
    python -I tools/stage_release.py --apply
-   python -I tools/install_test.py MiGTablet-0.6.26-Setup.exe update "core" "core,rwr" "core,browser,music,experimental-fbw,hud-fpv,rwr,weapons,slam"
+   python -I tools/build_installer.py <previous setup EXE> update MiGTablet-<version>-Setup.exe
+   python -I tools/check_bundled.py MiGTablet-<version>-Setup.exe update   # after snapshot_release.py
+   python -I tools/snapshot_release.py
+   python -I tools/install_test.py MiGTablet-<version>-Setup.exe <empty folder> "core" "core,rwr" "core,browser,music,experimental-fbw,hud-fpv,rwr,weapons,slam"
+   python -I tools/compare_installs.py <previous setup EXE> update MiGTablet-<version>-Setup.exe "core" "<full selection>"
    ```
+
+   From 1.0 the setup carries every pack. `build_installer.py` compiles `installer/Manager.cs`
+   and bundles every ZIP in `update/` into the setup; `compare_installs.py` proves the new setup
+   installs exactly like the previous setup plus those ZIPs (see `installer/README.md`).
 
    `stage_release.py` does four things:
    - builds every mod;
@@ -128,8 +136,11 @@ rebuild, and retest.
    git push origin v0.6.31
    ```
 
-   GitHub then builds the ZIPs and creates a **draft** Release. Attach the setup EXE, check
-   the hashes against `BASELINE.txt`, and publish.
+   GitHub then creates a **draft** Release with the setup EXE alone, after checking that it
+   carries exactly the ZIPs in `BASELINE.txt`. The checks read the setup from the build Release
+   named in `.github/workflows/checks.yml` (`SETUP_RELEASE`) and take the ZIPs from inside it;
+   upload the setup EXE there first. No ZIPs go to GitHub.
+   Check the draft, then publish.
 
 ## Never commit
 

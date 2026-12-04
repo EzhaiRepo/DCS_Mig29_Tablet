@@ -41,7 +41,7 @@ merge their own pull requests.
 | Air-to-air refuel | not in any pack yet | bishop | New pack when it starts: `packs/Air-Refuel`. |
 | Browser / Music | `packs/Browser`, `packs/Music` | maintainer | No active owner; ask before changing. |
 | Static Stickers / Sticker Generator, Weapon Pack 2, MiG-29 AM | not in this repository | maintainer | Not part of the project at the moment. |
-| Installer (Setup EXE, update format) | setup payload | codex | Binary only in this repo; source not yet here (#10). |
+| Installer (Setup EXE, update format) | `installer/`, `tools/build_installer.py`, setup payload | codex | Source in `installer/` since 1.0 (#10). |
 | Release tooling, manifests, BASELINE, install tests | `tools/`, `manifests/`, `BASELINE.txt` | claude | |
 | Docs | `README.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, this file | maintainer | Anyone may propose edits. |
 

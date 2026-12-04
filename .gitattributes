@@ -10,3 +10,6 @@
 
 # Pack sources must stay byte-exact (their SHA-256 is in the installer records): never convert line endings
 packs/** -text
+
+# Installer icon
+*.ico binary
