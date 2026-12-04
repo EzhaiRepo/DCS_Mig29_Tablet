@@ -22,7 +22,10 @@ with open(setup, 'rb') as f:
     off, _ = struct.unpack('<Q8s', f.read(16))
     f.seek(off)
     base = zipfile.ZipFile(io.BytesIO(f.read(os.path.getsize(setup) - off - 16)))
-packs = [('SETUP', base)] + [(p.name, zipfile.ZipFile(p)) for p in sorted(upd.glob('*.zip'))]
+# From 1.0 the setup bundles its update packs (updates/*.zip); a ZIP in the folder with the same bytes is not counted twice.
+bundled = {n: base.read(n) for n in base.namelist() if n.startswith('updates/') and n.endswith('.zip')}
+packs = [('SETUP', base)] + [('SETUP:' + n[8:], zipfile.ZipFile(io.BytesIO(b))) for n, b in sorted(bundled.items())]
+packs += [(p.name, zipfile.ZipFile(p)) for p in sorted(upd.glob('*.zip')) if p.read_bytes() not in bundled.values()]
 have = {}
 for name, z in packs:
     for n in z.namelist():

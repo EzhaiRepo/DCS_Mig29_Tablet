@@ -12,9 +12,9 @@ using System.Drawing;
 using System.Diagnostics;
 [assembly: System.Reflection.AssemblyTitle("MiGTablet Installer")]
 [assembly: System.Reflection.AssemblyProduct("MiGTablet")]
-[assembly: System.Reflection.AssemblyVersion("0.6.26.0")]
-[assembly: System.Reflection.AssemblyFileVersion("0.6.26.0")]
-[assembly: System.Reflection.AssemblyInformationalVersion("0.6.26")]
+[assembly: System.Reflection.AssemblyVersion("1.0.0.0")]
+[assembly: System.Reflection.AssemblyFileVersion("1.0.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersion("1.0.0-beta")]
 
 class Manager {
 
@@ -76,21 +76,24 @@ class Manager {
   void LoadUpdates(string home){
    var candidates=new Dictionary<string,Pack>(StringComparer.OrdinalIgnoreCase);
    string packSet=S(M,"packSet");
-   var paths=new List<string>();
-   if(Directory.Exists(Updates))paths.AddRange(Directory.GetFiles(Updates,"*.zip"));
-   foreach(var path in paths.OrderBy(x=>x,StringComparer.OrdinalIgnoreCase)){
-    var u=new Pack(path);var m=u.M;
+   // 1.0: packs bundled in this setup (payload entries updates/*.zip) come first, then ZIPs in the
+   // update folder beside the EXE. Both go through the same checks below.
+   var sources=new List<Func<Pack>>();
+   foreach(var e in Zip.Entries.Where(x=>x.FullName.StartsWith("updates/",StringComparison.Ordinal)&&x.FullName.EndsWith(".zip",StringComparison.OrdinalIgnoreCase)).OrderBy(x=>x.FullName,StringComparer.OrdinalIgnoreCase).ToList()){var entry=e;sources.Add(()=>new Pack(entry));}
+   if(Directory.Exists(Updates))foreach(var file in Directory.GetFiles(Updates,"*.zip").OrderBy(x=>x,StringComparer.OrdinalIgnoreCase)){var path=file;sources.Add(()=>new Pack(path));}
+   foreach(var open in sources){
+    var u=open();var m=u.M;
     if(S(m,"packSet")!=packSet){u.Dispose();continue;}
-    if(!m.ContainsKey("updateSchema")||Convert.ToInt32(m["updateSchema"])!=1)throw new Exception("Not a MiGTablet update: "+Path.GetFileName(path));
+    if(!m.ContainsKey("updateSchema")||Convert.ToInt32(m["updateSchema"])!=1)throw new Exception("Not a MiGTablet update: "+u.Name);
     string id=S(m,"id");if(!System.Text.RegularExpressions.Regex.IsMatch(id,@"^[a-z0-9-]{1,64}$"))throw new Exception("Invalid update ID");
     Version ver,min,baseMin,baseMax;
     if(!Version.TryParse(S(m,"version"),out ver)||!Version.TryParse(S(m,"minInstaller"),out min)||!Version.TryParse(S(m,"baseMin"),out baseMin)||!Version.TryParse(S(m,"baseMax"),out baseMax))throw new Exception("Invalid update version");
-    var installed=new Version("0.6.26");var baseline=new Version(S(M,"version"));
+    var installed=new Version("1.0.0");var baseline=new Version(S(M,"version"));
     bool compatible=S(m,"dcsVersion")==S(M,"dcsVersion");
-    if(!compatible&&M.ContainsKey("compatibleUpdateHashes"))compatible=Arr(M["compatibleUpdateHashes"]).Contains(FH(path));
+    if(!compatible&&M.ContainsKey("compatibleUpdateHashes"))compatible=Arr(M["compatibleUpdateHashes"]).Contains(u.SourceHash());
     if(min>installed||baseline<baseMin||baseline>baseMax||!compatible)throw new Exception("Incompatible update: "+id);
     string identity=id+"@"+ver;
-    if(candidates.ContainsKey(identity)){var old=candidates[identity];if(FH(path)!=FH(old.source))throw new Exception("Conflicting update versions: "+identity);u.Dispose();continue;}
+    if(candidates.ContainsKey(identity)){var old=candidates[identity];if(u.SourceHash()!=old.SourceHash())throw new Exception("Conflicting update versions: "+identity);u.Dispose();continue;}
     candidates[identity]=u;
    }
 
@@ -119,12 +122,18 @@ class Manager {
    if(packSet.Length>0&&M.ContainsKey("optionalFileGates"))allowedGates.UnionWith(Arr(M["optionalFileGates"]).Select(Convert.ToString));
    foreach(var f in fs.Values){if(S(f,"root")!="dcs"&&S(f,"root")!="sg")throw new Exception("Invalid update root");ResolvePath(Path.GetTempPath(),S(f,"path"));foreach(var id in Arr(f["components"]))if(!allowedGates.Contains(Convert.ToString(id)))throw new Exception("Unknown file component");}
   }
-  public void Cache(string home){foreach(var u in overlays){string dest=Safe(home,"update-packages/"+S(u.M,"id")+"-"+S(u.M,"version")+".zip");if(!File.Exists(dest))Write(dest,File.ReadAllBytes(u.source));else if(FH(dest)!=FH(u.source))throw new Exception("Cached update conflict");}}
+  public void Cache(string home){foreach(var u in overlays){string dest=Safe(home,"update-packages/"+S(u.M,"id")+"-"+S(u.M,"version")+".zip");if(!File.Exists(dest))Write(dest,u.SourceBytes());else if(FH(dest)!=u.SourceHash())throw new Exception("Cached update conflict");}}
   public string Summary(){return overlays.Count==0?"No update ZIPs loaded.":"Updates: "+string.Join(", ",overlays.Select(u=>S(u.M,"id")+" "+S(u.M,"version")));}
 
   public Pack(string path){source=Path.GetFullPath(path);Stream f=File.OpenRead(path);if(!path.EndsWith(".zip",StringComparison.OrdinalIgnoreCase)&&!path.EndsWith(".mtpack",StringComparison.OrdinalIgnoreCase)){
    f.Seek(-16,SeekOrigin.End);var br=new BinaryReader(f);long off=br.ReadInt64();if(Encoding.ASCII.GetString(br.ReadBytes(8))!="MIGTAB01")throw new Exception("Installer payload is missing");f=new Slice(f,off,f.Length-off-16);
-  }Zip=new ZipArchive(f,ZipArchiveMode.Read);
+  }Open(f);}
+  byte[] raw;
+  Pack(ZipArchiveEntry e){if(e.Length>536870912)throw new Exception("Bundled update too large: "+e.FullName);using(var s=e.Open())using(var b=new MemoryStream()){s.CopyTo(b);raw=b.ToArray();}source="setup:"+e.FullName;Open(new MemoryStream(raw,false));}
+  public string Name{get{return raw!=null?source.Substring(6):Path.GetFileName(source);}}
+  public string SourceHash(){return raw!=null?Hash(raw):FH(source);}
+  public byte[] SourceBytes(){return raw!=null?raw:File.ReadAllBytes(source);}
+  void Open(Stream f){Zip=new ZipArchive(f,ZipArchiveMode.Read);
    if(Zip.Entries.Count>10000||Zip.Entries.Sum(e=>e.Length)>2147483648L)throw new Exception("Update archive too large");
    var names=new HashSet<string>(StringComparer.OrdinalIgnoreCase);foreach(var e in Zip.Entries){ResolvePath(Path.GetTempPath(),e.FullName);if(!names.Add(e.FullName))throw new Exception("Duplicate ZIP entry");}
    if(Zip.GetEntry("manifest.json")==null||Zip.GetEntry("manifest.json").Length>16777216)throw new Exception("Missing or oversized manifest");using(var r=new StreamReader(Zip.GetEntry("manifest.json").Open()))M=Obj(J.DeserializeObject(r.ReadToEnd()));if(Convert.ToInt32(M["schema"])!=1)throw new Exception("Unsupported package schema");}
@@ -267,13 +276,13 @@ class Manager {
  sealed class Window:Form{
   TextBox dcs=new TextBox(),sg=new TextBox(),status=new TextBox();CheckedListBox list=new CheckedListBox();Button apply=new Button(),remove=new Button();string pack;Dictionary<string,object>[] comps;Dictionary<string,object>[] catalogComponents;Dictionary<string,object>[] catalogFiles;Action refresh;
   readonly string settings=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"MiGTablet","installer-paths-v22.json");
-  public Window(string p){pack=p;Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);Text="MiGTablet | Version 0.6.26";ClientSize=new Size(860,700);MinimumSize=Size;BackColor=Color.FromArgb(237,242,248);Font=new Font("Segoe UI",10);
+  public Window(string p){pack=p;Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);Text="MiGTablet | Version 1.0 Beta";ClientSize=new Size(860,700);MinimumSize=Size;BackColor=Color.FromArgb(237,242,248);Font=new Font("Segoe UI",10);
    var title=new Label{Text="MiGTablet",Font=new Font("Segoe UI",28,FontStyle.Bold),ForeColor=Color.White,BackColor=Color.FromArgb(23,42,63),Bounds=new Rectangle(0,0,860,90),Padding=new Padding(25,15,0,0)};Controls.Add(title);
    FolderRow("DCS World",dcs,110);FolderRow("Saved Games / DCS",sg,155);
    if(File.Exists(settings)){var paths=Read(settings);dcs.Text=S(paths,"dcs");sg.Text=S(paths,"sg");}
-   using(var z=new Pack(pack,Home(dcs.Text,sg.Text))){catalogComponents=Arr(z.M["components"]).Select(Obj).ToArray();comps=VisibleFeatures(catalogComponents.Where(c=>z.Offered.Contains(S(c,"id"))).ToArray());catalogFiles=Arr(z.M["files"]).Select(Obj).ToArray();}list.Bounds=new Rectangle(25,200,810,200);list.CheckOnClick=true;list.Font=new Font("Segoe UI",12);foreach(var c in comps)list.Items.Add(S(c,"name"),false);Controls.Add(list);
+   using(var z=new Pack(pack,Home(dcs.Text,sg.Text))){catalogComponents=Arr(z.M["components"]).Select(Obj).ToArray();comps=VisibleFeatures(catalogComponents.Where(c=>z.Offered.Contains(S(c,"id"))).ToArray());catalogFiles=Arr(z.M["files"]).Select(Obj).ToArray();}list.Bounds=new Rectangle(25,200,810,224);list.CheckOnClick=true;list.Font=new Font("Segoe UI",12);foreach(var c in comps)list.Items.Add(S(c,"name"),false);Controls.Add(list);
    FormClosed+=(sender,ev)=>{if(File.Exists(Path.Combine(dcs.Text,"autoupdate.cfg"))&&Directory.Exists(sg.Text)){Directory.CreateDirectory(Path.GetDirectoryName(settings));Json(settings,new Dictionary<string,object>{{"dcs",dcs.Text},{"sg",sg.Text}});}};
-   var detail=new Label{Text="Highlight a pack to manage it individually.",Bounds=new Rectangle(25,405,810,30)};Controls.Add(detail);list.SelectedIndexChanged+=(s,e)=>{if(list.SelectedIndex>=0)detail.Text=S(comps[list.SelectedIndex],"description");};
+   var detail=new Label{Text="Highlight a pack to manage it individually.",Bounds=new Rectangle(25,429,810,30)};Controls.Add(detail);list.SelectedIndexChanged+=(s,e)=>{if(list.SelectedIndex>=0)detail.Text=S(comps[list.SelectedIndex],"description");};
    refresh=()=>{try{
     var home=Home(dcs.Text,sg.Text);
     if(home==null){SetAllChecks(list,false);return;}
@@ -282,7 +291,7 @@ class Manager {
     var installed=InstalledComponents(Read(statePath),catalogComponents,catalogFiles);
     for(int i=0;i<comps.Length;i++)list.SetItemChecked(i,FeatureInstalled(S(comps[i],"id"),installed));
    }catch{}};Shown+=(s,e)=>refresh();dcs.TextChanged+=(s,e)=>refresh();sg.TextChanged+=(s,e)=>refresh();
-   status.Bounds=new Rectangle(25,435,810,125);status.Multiline=true;status.ReadOnly=true;status.ScrollBars=ScrollBars.Vertical;status.Text="Highlight a pack to install or uninstall it. Select all checks every item without installing. Apply selection installs the checked features.\r\nPut update ZIPs in the update folder beside this EXE, then click Refresh updates. Close DCS before applying changes.";Controls.Add(status);
+   status.Bounds=new Rectangle(25,459,810,101);status.Multiline=true;status.ReadOnly=true;status.ScrollBars=ScrollBars.Vertical;status.Text="Highlight a pack to install or uninstall it. Select all checks every item without installing. Apply selection installs the checked features.\r\nEvery pack is included in this setup. Newer update ZIPs can go in an update folder beside this EXE (then click Refresh updates). Close DCS before applying changes.";Controls.Add(status);
    apply.Text="Apply selection";apply.Bounds=new Rectangle(575,585,260,42);apply.Click+=(s,e)=>Run(SelectionMode.Replace,false);Controls.Add(apply);remove.Text="Uninstall all / restore";remove.Bounds=new Rectangle(25,640,250,38);remove.Click+=(s,e)=>Run(SelectionMode.Replace,true);Controls.Add(remove);
    var installOne=new Button{Text="Install selected feature",Bounds=new Rectangle(305,640,250,38),Enabled=false};
    var removeOne=new Button{Text="Uninstall selected feature",Bounds=new Rectangle(585,640,250,38),Enabled=false};

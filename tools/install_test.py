@@ -35,7 +35,11 @@ with open(SETUP, 'rb') as f:
     f.seek(-16, 2)
     off, _ = struct.unpack('<Q8s', f.read(16))
     f.seek(off)
-    mans = [json.loads(zipfile.ZipFile(io.BytesIO(f.read(SETUP.stat().st_size - off - 16))).read('manifest.json'))]
+    payload = zipfile.ZipFile(io.BytesIO(f.read(SETUP.stat().st_size - off - 16)))
+    mans = [json.loads(payload.read('manifest.json'))]
+    # From 1.0 the setup bundles its update packs (updates/*.zip).
+    mans += [json.loads(zipfile.ZipFile(io.BytesIO(payload.read(n))).read('manifest.json'))
+             for n in payload.namelist() if n.startswith('updates/') and n.endswith('.zip')]
 mans += [json.loads(zipfile.ZipFile(p).read('manifest.json')) for p in UPD_SRC.glob('*.zip')]
 need = {'autoupdate.cfg'} | {f['path'] for m in mans for f in m['files'] if f['root'] == 'dcs'} | \
        {f['source'] for m in mans for f in m['files'] if f.get('source')}

@@ -7,14 +7,15 @@ A kneeboard tablet and cockpit additions for the DCS World MiG-29 (Fulcrum):
 - optional RWR tape, HUD flight-path overlay, experimental FBW, weapon packs, browser
   and music player.
 
-DCS is pinned to **2.9.32.30490** (setup 0.6.26). Other DCS versions are not supported.
+DCS is pinned to **2.9.32.30490**. Other DCS versions are not supported.
 
 ## Installing (players)
 
-Download the latest **GitHub Release** (setup EXE plus `update` folder), keep them
-together, close DCS and run the setup. `README.txt` holds the installer's own notes.
-`BASELINE.txt` at the release tag lists the SHA-256 of every file, so you can check
-your download.
+Download the setup EXE from the latest **GitHub Release**. It is the only file: every
+pack is inside it. Close DCS, run the setup, choose your DCS World and Saved Games/DCS
+folders, tick the packs you want and click **Apply selection**. Run it again any time to
+add or remove packs, or to restore the original files. `BASELINE.txt` at the release tag
+lists the SHA-256 of the setup and of every pack inside it.
 
 ## What's in this repository
 
@@ -24,7 +25,8 @@ your download.
 | `assets/` | Binary payloads (DLL, textures, models, sounds); not in git, downloaded from the `assets` Release. |
 | `manifests/` | Install records of the setup and every update pack (generated). |
 | `BASELINE.txt` | Hash list of the binaries of this build (generated). |
-| `tools/` | Snapshot, audit and sandbox install-test scripts (Python 3). |
+| `installer/` | Source of the setup program (`Manager.cs`), its icon and how it is built. |
+| `tools/` | Build, snapshot, audit and sandbox install-test scripts (Python 3). |
 | `COORDINATION.md` | Who is working on what right now, locked files, messages between contributors. |
 | `AGENTS.md`, `CLAUDE.md` | Rules the AI agents (Codex, Claude) read at the start of every session. |
 | `owners.md` | Who owns which part, and the version rules. |
