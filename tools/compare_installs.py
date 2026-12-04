@@ -6,7 +6,7 @@ For every combo (comma list of component ids):
   1. fresh sandbox, install with the reference setup + its update folder  -> snapshot A
   2. fresh sandbox, install with the new setup alone (empty update folder) -> snapshot B
   3. A and B must match: every file under DCS World and Saved Games/DCS, the installed components,
-     each record's lastHash/originalExists, and the backups (by content; their names are random)
+     each record's lastHash/originalExists, and the backups the records use (by content)
 Then once, for upgrades: install the first combo with the reference, re-apply it with the new setup
 (must change nothing), apply the last combo with the new setup, uninstall everything -> stock.
 
@@ -93,7 +93,10 @@ def snapshot():
         'cache': cache,
         'components': sorted(s['components']),
         'records': {k: (r['lastHash'], bool(r['originalExists'])) for k, r in s['records'].items()},
-        'backups': Counter(sha(p) for p in (home / 'backups').glob('*')),
+        # Backups the records use, by content (their names are random). Re-applying a selection also leaves
+        # a few unused copies behind (0.6.26 does the same), so those are not compared.
+        'backups': Counter(sha(p) for p in (home / 'backups').glob('*')
+                           if p.name in {Path(r['backup']).name for r in s['records'].values() if r.get('originalExists')}),
         'version': s['version'],
     }
 
@@ -135,6 +138,8 @@ ok = c1[0] == c2[0] == c3[0] == 0 and same and clean
 results.append(ok)
 print(f'{"PASS" if ok else "FAIL"} upgrade: reference [{first}] -> new same selection unchanged={same} -> new [{last}] '
       f'components={s3["components"]} -> uninstall back to stock={clean}')
+if not same:
+    print('      re-apply with the new setup changed:', '; '.join(diff(s1, s2)))
 wipe()
 print(f'\n{sum(results)}/{len(results)} checks passed')
 sys.exit(0 if all(results) else 1)
