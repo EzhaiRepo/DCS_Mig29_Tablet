@@ -21,10 +21,8 @@ permissions:
 env:
   # Release that holds the binary pieces (DLLs, textures, models, sounds) the build needs.
   ASSETS_RELEASE: assets-2026-11-23
-  # Released update ZIPs the built mods are compared with (content, since Linux zlib compresses differently).
-  # Keep it in step with BASELINE.txt: every ZIP BASELINE.txt lists must be in this release.
-  BUILD_RELEASE: build-2026-12-04
   # Release that holds the setup EXE named in BASELINE.txt (only downloaded when the cache misses).
+  # From 1.0 the update ZIPs are inside the setup; the checks take them from there.
   SETUP_RELEASE: build-2026-12-04
 
 jobs:
@@ -54,7 +52,6 @@ jobs:
         run: |
           gh release download "$ASSETS_RELEASE" --repo "$GITHUB_REPOSITORY" --pattern '*.zip' --dir /tmp/assets
           unzip -q /tmp/assets/*.zip -d .
-          gh release download "$BUILD_RELEASE" --repo "$GITHUB_REPOSITORY" --pattern '*.zip' --dir update
 
       - name: Setup EXE hash from BASELINE.txt
         id: setup
@@ -77,6 +74,8 @@ jobs:
           fi
           echo "${{ steps.setup.outputs.sha }}  setup-cache/setup.exe" | sha256sum -c -
           python -I tools/setup_files.py setup-cache/setup.exe
+      - name: The setup carries exactly the update ZIPs in BASELINE.txt (extracted for the build comparison)
+        run: python -I tools/check_bundled.py setup-cache/setup.exe --extract update
 
       - name: Lua tests
         run: python -I tools/run_lua_tests.py
@@ -87,8 +86,6 @@ jobs:
       - name: Mod-separation rules still hold (each rule broken on purpose must be refused)
         run: python -I tests/tools/test_build_rules.py
 
-      - name: The setup carries exactly the released update ZIPs
-        run: python -I tools/check_bundled.py setup-cache/setup.exe update
       - name: Release audit (no new missing payload pieces)
         run: python -I tools/release_audit.py setup-cache/setup.exe out --known-missing tools/known_missing.txt
 

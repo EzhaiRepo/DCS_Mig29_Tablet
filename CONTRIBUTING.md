@@ -111,7 +111,7 @@ rebuild, and retest.
    python -I tools/stage_release.py            # dry run: shows which ZIPs get replaced
    python -I tools/stage_release.py --apply
    python -I tools/build_installer.py <previous setup EXE> update MiGTablet-<version>-Setup.exe
-   python -I tools/check_bundled.py MiGTablet-<version>-Setup.exe update
+   python -I tools/check_bundled.py MiGTablet-<version>-Setup.exe update   # after snapshot_release.py
    python -I tools/snapshot_release.py
    python -I tools/install_test.py MiGTablet-<version>-Setup.exe <empty folder> "core" "core,rwr" "core,browser,music,experimental-fbw,hud-fpv,rwr,weapons,slam"
    python -I tools/compare_installs.py <previous setup EXE> update MiGTablet-<version>-Setup.exe "core" "<full selection>"
@@ -137,8 +137,9 @@ rebuild, and retest.
    ```
 
    GitHub then creates a **draft** Release with the setup EXE alone, after checking that it
-   carries exactly the ZIPs in `BASELINE.txt`. The checks read the setup and the ZIPs from the
-   build Release named in `.github/workflows/checks.yml`; upload them there first.
+   carries exactly the ZIPs in `BASELINE.txt`. The checks read the setup from the build Release
+   named in `.github/workflows/checks.yml` (`SETUP_RELEASE`) and take the ZIPs from inside it;
+   upload the setup EXE there first. No ZIPs go to GitHub.
    Check the draft, then publish.
 
 ## Never commit

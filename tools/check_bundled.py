@@ -1,9 +1,13 @@
-"""Check that a setup carries exactly the update ZIPs of a folder, byte for byte (read only).
+"""Check the update ZIPs a setup carries against BASELINE.txt, byte for byte.
 
-    python -I tools/check_bundled.py <setup EXE> <update folder>
+    python -I tools/check_bundled.py <setup EXE> [<update folder>] [--extract <folder>]
 
-From 1.0 the setup bundles every update pack (payload entries updates/*.zip). The release ships the setup
-alone, so the ZIPs listed in BASELINE.txt must be exactly the ones inside it. Exits 1 on any difference.
+From 1.0 the setup bundles every update pack (payload entries updates/*.zip) and the release ships the
+setup alone, so the ZIPs that BASELINE.txt lists under update/ must be exactly the ones inside it.
+- With an update folder, its ZIPs must match too (local staging).
+- With --extract, the bundled ZIPs are written to that folder, e.g. for build_packs.py --baseline in the
+  checks, which compares the built mods with the released ZIPs.
+Exits 1 on any difference.
 """
 import hashlib
 import io
@@ -12,23 +16,52 @@ import sys
 import zipfile
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parent.parent
 sha = lambda b: hashlib.sha256(b).hexdigest()
-setup, folder = Path(sys.argv[1]), Path(sys.argv[2])
+args = sys.argv[1:]
+extract = None
+if '--extract' in args:
+    i = args.index('--extract')
+    extract = Path(args[i + 1])
+    del args[i:i + 2]
+setup = Path(args[0])
+folder = Path(args[1]) if len(args) > 1 else None
+
 b = setup.read_bytes()
 off, magic = struct.unpack('<Q8s', b[-16:])
 if magic != b'MIGTAB01':
     sys.exit(f'{setup.name}: no MiGTablet payload')
 z = zipfile.ZipFile(io.BytesIO(b[off:-16]))
-inside = {n[len('updates/'):]: sha(z.read(n)) for n in z.namelist() if n.startswith('updates/') and n.endswith('.zip')}
-outside = {p.name: sha(p.read_bytes()) for p in folder.glob('*.zip')}
-bad = 0
-for name in sorted(set(inside) | set(outside)):
-    a, o = inside.get(name), outside.get(name)
-    state = 'same' if a == o else 'only in setup' if o is None else 'not in setup' if a is None else 'DIFFERENT bytes'
-    bad += a != o
-    print(f'{state:16s} {name}')
+data = {n[len('updates/'):]: z.read(n) for n in z.namelist() if n.startswith('updates/') and n.endswith('.zip')}
+inside = {n: sha(d) for n, d in data.items()}
+baseline = {}
+for line in (ROOT / 'BASELINE.txt').read_text(encoding='utf-8').splitlines():
+    parts = line.split()
+    if len(parts) >= 2 and len(parts[0]) == 64 and parts[1].startswith('update/'):
+        baseline[parts[1][len('update/'):]] = parts[0]
+
+
+def compare(label, other):
+    bad = 0
+    for name in sorted(set(inside) | set(other)):
+        a, o = inside.get(name), other.get(name)
+        state = 'same' if a == o else f'not in {label}' if o is None else 'not in setup' if a is None else 'DIFFERENT bytes'
+        bad += a != o
+        if a != o:
+            print(f'{state:20s} {name}')
+    print(f'{len(inside)} bundled vs {len(other)} in {label}: ' + ('OK' if not bad else f'{bad} difference(s)'))
+    return bad
+
+
+bad = 0 if inside else 1
 if not inside:
     print(f'{setup.name} bundles no update ZIPs')
-    bad += 1
-print(f'{len(inside)} bundled, {len(outside)} in {folder}: ' + ('OK' if not bad else f'{bad} difference(s)'))
+bad += compare('BASELINE.txt', baseline)
+if folder is not None:
+    bad += compare(str(folder), {p.name: sha(p.read_bytes()) for p in folder.glob('*.zip')})
+if extract is not None and not bad:
+    extract.mkdir(parents=True, exist_ok=True)
+    for name, d in data.items():
+        (extract / name).write_bytes(d)
+    print(f'extracted {len(data)} ZIPs to {extract}')
 sys.exit(1 if bad else 0)
