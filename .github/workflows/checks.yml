@@ -23,7 +23,7 @@ env:
   ASSETS_RELEASE: assets-2026-11-23
   # Release that holds the setup EXE named in BASELINE.txt (only downloaded when the cache misses).
   # From 1.0 the update ZIPs are inside the setup; the checks take them from there.
-  SETUP_RELEASE: build-2026-12-04
+  SETUP_RELEASE: build-2026-12-05
 
 jobs:
   build:
@@ -75,7 +75,8 @@ jobs:
           echo "${{ steps.setup.outputs.sha }}  setup-cache/setup.exe" | sha256sum -c -
           python -I tools/setup_files.py setup-cache/setup.exe
       - name: The setup carries exactly the update ZIPs in BASELINE.txt (extracted for the build comparison)
-        run: python -I tools/check_bundled.py setup-cache/setup.exe --extract update
+        # --assets: binary pieces newer than the assets bundle (e.g. the 1.0.1 DLLs) come from the setup's ZIPs
+        run: python -I tools/check_bundled.py setup-cache/setup.exe --extract update --assets assets
 
       - name: Lua tests
         run: python -I tools/run_lua_tests.py

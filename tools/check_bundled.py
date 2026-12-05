@@ -1,12 +1,15 @@
 """Check the update ZIPs a setup carries against BASELINE.txt, byte for byte.
 
-    python -I tools/check_bundled.py <setup EXE> [<update folder>] [--extract <folder>]
+    python -I tools/check_bundled.py <setup EXE> [<update folder>] [--extract <folder>] [--assets <folder>]
 
 From 1.0 the setup bundles every update pack (payload entries updates/*.zip) and the release ships the
 setup alone, so the ZIPs that BASELINE.txt lists under update/ must be exactly the ones inside it.
 - With an update folder, its ZIPs must match too (local staging).
 - With --extract, the bundled ZIPs are written to that folder, e.g. for build_packs.py --baseline in the
   checks, which compares the built mods with the released ZIPs.
+- With --assets, every blob inside the bundled ZIPs that the folder lacks is added to it under its
+  SHA-256 name. The packs refer to binary pieces as asset:<SHA-256> (pack.json is in git), so the
+  checks can take new DLLs from the setup instead of a new assets bundle on GitHub.
 Exits 1 on any difference.
 """
 import hashlib
@@ -19,10 +22,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sha = lambda b: hashlib.sha256(b).hexdigest()
 args = sys.argv[1:]
-extract = None
+extract = assets = None
 if '--extract' in args:
     i = args.index('--extract')
     extract = Path(args[i + 1])
+    del args[i:i + 2]
+if '--assets' in args:
+    i = args.index('--assets')
+    assets = Path(args[i + 1])
     del args[i:i + 2]
 setup = Path(args[0])
 folder = Path(args[1]) if len(args) > 1 else None
@@ -64,4 +71,18 @@ if extract is not None and not bad:
     for name, d in data.items():
         (extract / name).write_bytes(d)
     print(f'extracted {len(data)} ZIPs to {extract}')
+if assets is not None and not bad:
+    assets.mkdir(parents=True, exist_ok=True)
+    added = 0
+    for d in data.values():
+        pack = zipfile.ZipFile(io.BytesIO(d))
+        for n in pack.namelist():
+            h = n[len('blobs/'):]
+            if n.startswith('blobs/') and not (assets / h).is_file():
+                blob = pack.read(n)
+                if sha(blob) != h:
+                    sys.exit(f'{n}: content does not match its name')
+                (assets / h).write_bytes(blob)
+                added += 1
+    print(f'added {added} blobs from the bundled ZIPs to {assets}')
 sys.exit(1 if bad else 0)

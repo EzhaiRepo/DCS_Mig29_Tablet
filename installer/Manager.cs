@@ -12,9 +12,9 @@ using System.Drawing;
 using System.Diagnostics;
 [assembly: System.Reflection.AssemblyTitle("MiGTablet Installer")]
 [assembly: System.Reflection.AssemblyProduct("MiGTablet")]
-[assembly: System.Reflection.AssemblyVersion("1.0.0.0")]
-[assembly: System.Reflection.AssemblyFileVersion("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersion("1.0.0-beta")]
+[assembly: System.Reflection.AssemblyVersion("1.0.1.0")]
+[assembly: System.Reflection.AssemblyFileVersion("1.0.1.0")]
+[assembly: System.Reflection.AssemblyInformationalVersion("1.0.1-beta")]
 
 class Manager {
 
@@ -88,7 +88,7 @@ class Manager {
     string id=S(m,"id");if(!System.Text.RegularExpressions.Regex.IsMatch(id,@"^[a-z0-9-]{1,64}$"))throw new Exception("Invalid update ID");
     Version ver,min,baseMin,baseMax;
     if(!Version.TryParse(S(m,"version"),out ver)||!Version.TryParse(S(m,"minInstaller"),out min)||!Version.TryParse(S(m,"baseMin"),out baseMin)||!Version.TryParse(S(m,"baseMax"),out baseMax))throw new Exception("Invalid update version");
-    var installed=new Version("1.0.0");var baseline=new Version(S(M,"version"));
+    var installed=new Version("1.0.1");var baseline=new Version(S(M,"version"));
     bool compatible=S(m,"dcsVersion")==S(M,"dcsVersion");
     if(!compatible&&M.ContainsKey("compatibleUpdateHashes"))compatible=Arr(M["compatibleUpdateHashes"]).Contains(u.SourceHash());
     if(min>installed||baseline<baseMin||baseline>baseMax||!compatible)throw new Exception("Incompatible update: "+id);
@@ -276,7 +276,7 @@ class Manager {
  sealed class Window:Form{
   TextBox dcs=new TextBox(),sg=new TextBox(),status=new TextBox();CheckedListBox list=new CheckedListBox();Button apply=new Button(),remove=new Button();string pack;Dictionary<string,object>[] comps;Dictionary<string,object>[] catalogComponents;Dictionary<string,object>[] catalogFiles;Action refresh;
   readonly string settings=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"MiGTablet","installer-paths-v22.json");
-  public Window(string p){pack=p;Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);Text="MiGTablet | Version 1.0 Beta";ClientSize=new Size(860,700);MinimumSize=Size;BackColor=Color.FromArgb(237,242,248);Font=new Font("Segoe UI",10);
+  public Window(string p){pack=p;Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);Text="MiGTablet | Version 1.0.1 Beta";ClientSize=new Size(860,700);MinimumSize=Size;BackColor=Color.FromArgb(237,242,248);Font=new Font("Segoe UI",10);
    var title=new Label{Text="MiGTablet",Font=new Font("Segoe UI",28,FontStyle.Bold),ForeColor=Color.White,BackColor=Color.FromArgb(23,42,63),Bounds=new Rectangle(0,0,860,90),Padding=new Padding(25,15,0,0)};Controls.Add(title);
    FolderRow("DCS World",dcs,110);FolderRow("Saved Games / DCS",sg,155);
    if(File.Exists(settings)){var paths=Read(settings);dcs.Text=S(paths,"dcs");sg.Text=S(paths,"sg");}
