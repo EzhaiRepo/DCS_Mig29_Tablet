@@ -3,6 +3,39 @@
 Newest first. Pack versions are per pack family (see `owners.md`). Entries before the
 repository existed are reconstructed from release notes and may be incomplete.
 
+## Release v1.0.1-beta (2026-12-05)
+
+For **DCS 2.9.32.30490**. One file: `MiGTablet-1.0.1-beta-Setup.exe`, with every pack inside.
+Fixes weapon select, XFER and the native RWR reader on DCS 2.9.32: the five native DLLs
+pinned the DCS build they were made for (2.9.31.29434) and switched themselves off on 2.9.32.
+
+| Pack | Version |
+|---|---|
+| Core UI | **0.6.37.3** |
+| HUD FPV | 0.3.9.1 |
+| Night Vision | 0.2.3 |
+| Experimental FBW | 0.2.5 |
+| RWR duct tape | 0.6.22 |
+| Weapon Pack 1 | **0.6.20.2** |
+| Browser | 1.5.1 |
+| Music | 1.5.2 |
+
+### Native DLLs retargeted to DCS 2.9.32.30490, claude
+- Core UI 0.6.37.3 carries `MiGTabletNative.dll` and `MiGTabletLink16Owned-v12.dll`, which
+  replace the setup's 2.9.31 copies. Its Lua is unchanged.
+- Weapon Pack 1 0.6.20.2 carries the new `MiGTabletIAM.dll`, `MiGTabletHARM.dll` and
+  `MiGTabletCruise.dll`. Its ZIP name now has the version, like the other packs.
+- The DLLs were patched, not rebuilt (the Native source is not available). Only the stored DCS
+  build values changed: module hashes, PE timestamps and sizes, export addresses, and the first
+  bytes of each DCS function they bind. A function was only accepted when its 2.9.31 and 2.9.32
+  code decode to the same instructions, differing only in relative addresses.
+- Flown by the maintainer on 2.9.32.30490: weapon select, XFER, the SPO-15 reader, JDAM and HARM.
+  SLAM and Link16 receive are not flown yet.
+- The packs are byte for byte the DLLs that were flown. The other six packs are those of 1.0.
+- Installer 1.0.1 beta: only the version changed.
+- The checks take binary pieces that are not in the assets bundle from the setup's ZIPs
+  (`check_bundled.py --assets`).
+
 ## Release v1.0.0-beta (2026-12-04)
 
 For **DCS 2.9.32.30490**. One file: `MiGTablet-1.0.0-beta-Setup.exe`, with every pack inside.

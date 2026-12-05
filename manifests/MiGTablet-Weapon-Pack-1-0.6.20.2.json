@@ -20,29 +20,31 @@
    ]
   }
  ],
- "dcsVersion": "2.9.31.29434",
+ "dcsVersion": "2.9.32.30490",
  "files": [
   {
-   "blob": "blobs/4d88b33da46c321f2a4e4dee6d3ee2d636ca07cc922a13dc97f23dca1b7e146d",
+   "blob": "blobs/053e73632339ef46b10a56e5e50c9d2a78340845a3ae478d1a45b74b359cde10",
    "components": [
     "weapons"
    ],
-   "hash": "4d88b33da46c321f2a4e4dee6d3ee2d636ca07cc922a13dc97f23dca1b7e146d",
+   "hash": "053e73632339ef46b10a56e5e50c9d2a78340845a3ae478d1a45b74b359cde10",
    "kind": "file",
    "legacyHashes": [
+    "053e73632339ef46b10a56e5e50c9d2a78340845a3ae478d1a45b74b359cde10",
     "4d88b33da46c321f2a4e4dee6d3ee2d636ca07cc922a13dc97f23dca1b7e146d"
    ],
    "path": "Scripts/MiGTablet/MiGTabletIAM.dll",
    "root": "sg"
   },
   {
-   "blob": "blobs/e5811950053daae1da912071bc13c3af40dc39ad42eba7e87259b85f8e1f0410",
+   "blob": "blobs/aad54b3e4cd976abe8c68f9cfab79d70ee6dfa1c480bbb7d2ba2ee871c4205fe",
    "components": [
     "weapons"
    ],
-   "hash": "e5811950053daae1da912071bc13c3af40dc39ad42eba7e87259b85f8e1f0410",
+   "hash": "aad54b3e4cd976abe8c68f9cfab79d70ee6dfa1c480bbb7d2ba2ee871c4205fe",
    "kind": "file",
    "legacyHashes": [
+    "aad54b3e4cd976abe8c68f9cfab79d70ee6dfa1c480bbb7d2ba2ee871c4205fe",
     "e5811950053daae1da912071bc13c3af40dc39ad42eba7e87259b85f8e1f0410"
    ],
    "path": "Scripts/MiGTablet/MiGTabletHARM.dll",
@@ -88,13 +90,14 @@
    "root": "dcs"
   },
   {
-   "blob": "blobs/b7b4eb10931e6d51544495a42a8ebdce13d20ca4e1e26a3c524f5c88244f3343",
+   "blob": "blobs/1f46183a88d08f6277b8a561c92cf99782ed2fda524c22c6ad23a807314481fb",
    "components": [
     "weapons"
    ],
-   "hash": "b7b4eb10931e6d51544495a42a8ebdce13d20ca4e1e26a3c524f5c88244f3343",
+   "hash": "1f46183a88d08f6277b8a561c92cf99782ed2fda524c22c6ad23a807314481fb",
    "kind": "file",
    "legacyHashes": [
+    "1f46183a88d08f6277b8a561c92cf99782ed2fda524c22c6ad23a807314481fb",
     "b7b4eb10931e6d51544495a42a8ebdce13d20ca4e1e26a3c524f5c88244f3343"
    ],
    "path": "Scripts/MiGTablet/MiGTabletCruise.dll",
@@ -660,5 +663,5 @@
  "packSet": "migtablet-0.6.19",
  "schema": 1,
  "updateSchema": 1,
- "version": "0.6.20.1"
+ "version": "0.6.20.2"
 }

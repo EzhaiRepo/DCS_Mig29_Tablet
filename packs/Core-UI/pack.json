@@ -1,5 +1,5 @@
 {
- "dcsVersion": "2.9.31.29434",
+ "dcsVersion": "2.9.32.30490",
  "packSet": "migtablet-0.6.19",
  "schema": 1,
  "updateSchema": 1,
@@ -7,7 +7,7 @@
  "baseMin": "0.6.19",
  "baseMax": "0.6.19",
  "id": "pack-core-ui",
- "version": "0.6.37.2",
+ "version": "0.6.37.3",
  "components": [
   {
    "id": "core",
@@ -226,6 +226,34 @@
    "kind": "file",
    "components": ["core"],
    "blob": "src/dcs/Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/StationDisplay.lua"
+  },
+  {
+   "root": "sg",
+   "path": "Scripts/MiGTablet/MiGTabletNative.dll",
+   "components": [
+    "core"
+   ],
+   "kind": "file",
+   "hash": "56a2818ddf5f23ee23a66316e0243fd4a13e58c4a5ce1322df8258f0ef5bcc96",
+   "legacyHashes": [
+    "56a2818ddf5f23ee23a66316e0243fd4a13e58c4a5ce1322df8258f0ef5bcc96",
+    "69f7106b18a1b6d64a8a588f859c32b2053142b342b5aabc903bba9e6dfe941a"
+   ],
+   "blob": "asset:56a2818ddf5f23ee23a66316e0243fd4a13e58c4a5ce1322df8258f0ef5bcc96"
+  },
+  {
+   "root": "sg",
+   "path": "Scripts/MiGTablet/MiGTabletLink16Owned-v12.dll",
+   "components": [
+    "core"
+   ],
+   "kind": "file",
+   "hash": "d1658d205887a99fef62daec6f4d6e99d0427800d9becd4ec74d31b7397530e9",
+   "legacyHashes": [
+    "86693cabdf0dcaf30bacebdd71658986ce99cdf351a8812d25b9cdeab9dfbee8",
+    "d1658d205887a99fef62daec6f4d6e99d0427800d9becd4ec74d31b7397530e9"
+   ],
+   "blob": "asset:d1658d205887a99fef62daec6f4d6e99d0427800d9becd4ec74d31b7397530e9"
   }
  ]
 }

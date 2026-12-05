@@ -1,2 +1,2 @@
-MiGTablet 1.0 Beta for DCS 2.9.32.30490
+MiGTablet 1.0.1 Beta for DCS 2.9.32.30490
 One setup file with every pack inside. Close DCS, run the setup, choose DCS World and Saved Games/DCS, tick the packs you want and click Apply selection. Run it again to add or remove packs, or use Uninstall all / restore to put the original files back. The stock MiG-29 cockpit must match the supported DCS version; the setup builds the tablet cockpit from it. Newer update ZIPs can go in an update folder beside the setup.

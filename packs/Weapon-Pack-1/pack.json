@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "version": "0.6.20.1",
- "dcsVersion": "2.9.31.29434",
+ "version": "0.6.20.2",
+ "dcsVersion": "2.9.32.30490",
  "packSet": "migtablet-0.6.19",
  "updateSchema": 1,
  "id": "pack-weapons",
@@ -35,11 +35,12 @@
     "weapons"
    ],
    "kind": "file",
-   "hash": "4d88b33da46c321f2a4e4dee6d3ee2d636ca07cc922a13dc97f23dca1b7e146d",
+   "hash": "053e73632339ef46b10a56e5e50c9d2a78340845a3ae478d1a45b74b359cde10",
    "legacyHashes": [
+    "053e73632339ef46b10a56e5e50c9d2a78340845a3ae478d1a45b74b359cde10",
     "4d88b33da46c321f2a4e4dee6d3ee2d636ca07cc922a13dc97f23dca1b7e146d"
    ],
-   "blob": "asset:4d88b33da46c321f2a4e4dee6d3ee2d636ca07cc922a13dc97f23dca1b7e146d"
+   "blob": "asset:053e73632339ef46b10a56e5e50c9d2a78340845a3ae478d1a45b74b359cde10"
   },
   {
    "root": "sg",
@@ -48,11 +49,12 @@
     "weapons"
    ],
    "kind": "file",
-   "hash": "e5811950053daae1da912071bc13c3af40dc39ad42eba7e87259b85f8e1f0410",
+   "hash": "aad54b3e4cd976abe8c68f9cfab79d70ee6dfa1c480bbb7d2ba2ee871c4205fe",
    "legacyHashes": [
+    "aad54b3e4cd976abe8c68f9cfab79d70ee6dfa1c480bbb7d2ba2ee871c4205fe",
     "e5811950053daae1da912071bc13c3af40dc39ad42eba7e87259b85f8e1f0410"
    ],
-   "blob": "asset:e5811950053daae1da912071bc13c3af40dc39ad42eba7e87259b85f8e1f0410"
+   "blob": "asset:aad54b3e4cd976abe8c68f9cfab79d70ee6dfa1c480bbb7d2ba2ee871c4205fe"
   },
   {
    "root": "sg",
@@ -100,11 +102,12 @@
    "components": [
     "weapons"
    ],
-   "hash": "b7b4eb10931e6d51544495a42a8ebdce13d20ca4e1e26a3c524f5c88244f3343",
+   "hash": "1f46183a88d08f6277b8a561c92cf99782ed2fda524c22c6ad23a807314481fb",
    "legacyHashes": [
+    "1f46183a88d08f6277b8a561c92cf99782ed2fda524c22c6ad23a807314481fb",
     "b7b4eb10931e6d51544495a42a8ebdce13d20ca4e1e26a3c524f5c88244f3343"
    ],
-   "blob": "asset:b7b4eb10931e6d51544495a42a8ebdce13d20ca4e1e26a3c524f5c88244f3343"
+   "blob": "asset:1f46183a88d08f6277b8a561c92cf99782ed2fda524c22c6ad23a807314481fb"
   },
   {
    "root": "dcs",

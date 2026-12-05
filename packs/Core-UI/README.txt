@@ -1,3 +1,11 @@
+MiGTablet Core UI 0.6.37.3 (MiGTablet 1.0.1 beta, DCS 2.9.32.30490)
+
+Same Lua as 0.6.37.2. This pack now also carries the two Tablet Core DLLs, retargeted to DCS 2.9.32.30490:
+MiGTabletNative.dll and MiGTabletLink16Owned-v12.dll. They replace the 2.9.31 copies from the setup, which
+switched themselves off on 2.9.32 (weapon select, XFER and the native SPO-15 reader did nothing).
+Only the stored DCS build values changed (module timestamps, sizes and hashes); no code changed.
+Flown on 2.9.32.30490: weapon select, XFER and the SPO-15 reader work. Link16 receive not flown yet.
+
 MiGTablet Core UI 0.6.37.2 (issue 28 test)
 
 Codex's 0.6.37.1 plus Claude's trigger fix. R-73 / R-60 / R-60M and the gun get the trigger

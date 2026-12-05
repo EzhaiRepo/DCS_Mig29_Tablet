@@ -1,13 +1,10 @@
 {
- "zipName": "MiGTablet-Weapon-Pack-1.zip",
+ "zipName": "MiGTablet-Weapon-Pack-1-{version}.zip",
  "order": [
   "manifest.json",
-  "blobs/4d88b33da46c321f2a4e4dee6d3ee2d636ca07cc922a13dc97f23dca1b7e146d",
   "blobs/9b3698b075145a305ffaf58033c75c2955a5b6d850fda77e4570bd522583af23",
   "blobs/9b7b16dbe9b76bf72fd5253f71ef38784f843540218bb56eb5547e3bcae5eef9",
   "blobs/b1cb265c10b2cc39b4d24e35047e48ac0480f8153beb8874962ccd7a25d00bac",
-  "blobs/b7b4eb10931e6d51544495a42a8ebdce13d20ca4e1e26a3c524f5c88244f3343",
-  "blobs/e5811950053daae1da912071bc13c3af40dc39ad42eba7e87259b85f8e1f0410",
   "README.txt",
   "blobs/45edfaa9759f0d91a902a999119b562de4a92f9646cbc35933e252eeae866677",
   "blobs/69776a5faf8b81ab30f06aacdc45a437ca9f1a6cd8a134809248d97f49f32771",
@@ -29,240 +26,243 @@
   "blobs/35e4203649e94e01accdb25cfab2680964256df05d37bca43cf3138262e7d2c9",
   "blobs/fb339c8d30e89ba4b87929b42207294f005d2192b40600c5df4c6af71d159f32",
   "blobs/a8a0889a37985c77859244a41f720126266e4b6c4bf345485cfb8d38fa8123ff",
-  "blobs/fd459ff0965642b098f7d82d4417dc1ba4b8768e893d03fe24b655f1baca0a5b"
+  "blobs/fd459ff0965642b098f7d82d4417dc1ba4b8768e893d03fe24b655f1baca0a5b",
+  "blobs/053e73632339ef46b10a56e5e50c9d2a78340845a3ae478d1a45b74b359cde10",
+  "blobs/1f46183a88d08f6277b8a561c92cf99782ed2fda524c22c6ad23a807314481fb",
+  "blobs/aad54b3e4cd976abe8c68f9cfab79d70ee6dfa1c480bbb7d2ba2ee871c4205fe"
  ],
  "dateTime": {
   "manifest.json": [
    2026,
-   11,
-   19,
-   18,
-   26,
-   56
-  ],
-  "blobs/4d88b33da46c321f2a4e4dee6d3ee2d636ca07cc922a13dc97f23dca1b7e146d": [
-   2026,
-   11,
-   19,
-   18,
-   26,
-   56
+   12,
+   4,
+   23,
+   40,
+   6
   ],
   "blobs/9b3698b075145a305ffaf58033c75c2955a5b6d850fda77e4570bd522583af23": [
    2026,
-   11,
-   19,
-   18,
-   26,
-   56
+   12,
+   4,
+   23,
+   40,
+   6
   ],
   "blobs/9b7b16dbe9b76bf72fd5253f71ef38784f843540218bb56eb5547e3bcae5eef9": [
    2026,
-   11,
-   19,
-   18,
-   26,
-   56
+   12,
+   4,
+   23,
+   40,
+   6
   ],
   "blobs/b1cb265c10b2cc39b4d24e35047e48ac0480f8153beb8874962ccd7a25d00bac": [
    2026,
-   11,
-   19,
-   18,
-   26,
-   56
-  ],
-  "blobs/b7b4eb10931e6d51544495a42a8ebdce13d20ca4e1e26a3c524f5c88244f3343": [
-   2026,
-   11,
-   19,
-   18,
-   26,
-   56
-  ],
-  "blobs/e5811950053daae1da912071bc13c3af40dc39ad42eba7e87259b85f8e1f0410": [
-   2026,
-   11,
-   19,
-   18,
-   26,
-   56
+   12,
+   4,
+   23,
+   40,
+   6
   ],
   "README.txt": [
    2026,
-   11,
-   19,
-   18,
-   26,
-   56
+   12,
+   4,
+   23,
+   40,
+   6
   ],
   "blobs/45edfaa9759f0d91a902a999119b562de4a92f9646cbc35933e252eeae866677": [
    2026,
-   11,
-   19,
-   18,
-   26,
-   56
+   12,
+   4,
+   23,
+   40,
+   6
   ],
   "blobs/69776a5faf8b81ab30f06aacdc45a437ca9f1a6cd8a134809248d97f49f32771": [
    2026,
-   11,
-   19,
-   18,
-   26,
-   56
+   12,
+   4,
+   23,
+   40,
+   6
   ],
   "blobs/bfe7e4bb38d6062bafa616787d651417cd701b920f173c5c9550852bc3ea7e6a": [
    2026,
-   11,
-   19,
-   18,
-   26,
-   56
+   12,
+   4,
+   23,
+   40,
+   6
   ],
   "blobs/c39bc963e3b1d5278aae6c8975125ae1a1ece2cf8e54cbfdde3940de2bf2c97f": [
    2026,
-   11,
-   19,
-   18,
-   26,
-   56
+   12,
+   4,
+   23,
+   40,
+   6
   ],
   "blobs/2244ec2f6fe74855785c0fc8a6a79934dd63c542eb088673bc8c5bed8117bb46": [
    2026,
-   11,
-   19,
-   18,
-   26,
-   56
+   12,
+   4,
+   23,
+   40,
+   6
   ],
   "blobs/c8dc0d151da4b8d77bdb4e61b21364a7d876b99e023569826150e071a4361491": [
    2026,
-   11,
-   19,
-   18,
-   26,
-   56
+   12,
+   4,
+   23,
+   40,
+   6
   ],
   "blobs/e5c34c02275147796c0fcefb690c84a69d652a587a062c90f7ac1691ef0769f4": [
    2026,
-   11,
-   19,
-   18,
-   26,
-   56
+   12,
+   4,
+   23,
+   40,
+   6
   ],
   "blobs/19e8c0f910638b6ce4a9d0b90176708511aabc350149cfd3ec4652288e78cf0d": [
    2026,
-   11,
-   19,
-   18,
-   26,
-   56
+   12,
+   4,
+   23,
+   40,
+   6
   ],
   "blobs/0c09d041732fb54ccd670730deebe21566fb0f4ce243b06c04a7948e3187a841": [
    2026,
-   11,
-   19,
-   18,
-   26,
-   56
+   12,
+   4,
+   23,
+   40,
+   6
   ],
   "blobs/8099417ccbe441fa580183834ae20dd804cbe6f7316a37e5b938835eef884bbc": [
    2026,
-   11,
-   19,
-   18,
-   26,
-   56
+   12,
+   4,
+   23,
+   40,
+   6
   ],
   "blobs/a837b7e1a121f4af95b8d653f7a72aeb2fc086b8c646f71f9c09e2db6c537a55": [
    2026,
-   11,
-   19,
-   18,
-   26,
-   56
+   12,
+   4,
+   23,
+   40,
+   6
   ],
   "blobs/c6061cb51a94b4416afd8fd57a1c14a42318346e84ea7c75ddebc68636fb8004": [
    2026,
-   11,
-   19,
-   18,
-   26,
-   56
+   12,
+   4,
+   23,
+   40,
+   6
   ],
   "blobs/25454ec45f71fd22be917d576afdaeb0cd03590228b22d496f9b1bca66a2fbb7": [
    2026,
-   11,
-   19,
-   18,
-   26,
-   56
+   12,
+   4,
+   23,
+   40,
+   6
   ],
   "blobs/ec76f8167e484391cef539291046650f5656d940c9f020e38b6436b560bc43b1": [
    2026,
-   11,
-   19,
-   18,
-   26,
-   56
+   12,
+   4,
+   23,
+   40,
+   6
   ],
   "blobs/416ab06678690283739aa7d2190db145f2ca1488c1805f83d4f01622766ef198": [
    2026,
-   11,
-   19,
-   18,
-   26,
-   56
+   12,
+   4,
+   23,
+   40,
+   6
   ],
   "blobs/03dc90ea46cc941cef4981eefa36cb969fb8964dfd734c077f8118148cf7fc0b": [
    2026,
-   11,
-   19,
-   18,
-   26,
-   56
+   12,
+   4,
+   23,
+   40,
+   6
   ],
   "blobs/67ff74df4e36c4141643cb45a91fb3e0ebac4f5a62c40dbde42d754470e0a1fa": [
    2026,
-   11,
-   19,
-   18,
-   26,
-   56
+   12,
+   4,
+   23,
+   40,
+   6
   ],
   "blobs/35e4203649e94e01accdb25cfab2680964256df05d37bca43cf3138262e7d2c9": [
    2026,
-   11,
-   19,
-   18,
-   26,
-   56
+   12,
+   4,
+   23,
+   40,
+   6
   ],
   "blobs/fb339c8d30e89ba4b87929b42207294f005d2192b40600c5df4c6af71d159f32": [
    2026,
-   11,
-   19,
-   18,
-   26,
-   56
+   12,
+   4,
+   23,
+   40,
+   6
   ],
   "blobs/a8a0889a37985c77859244a41f720126266e4b6c4bf345485cfb8d38fa8123ff": [
    2026,
-   11,
-   19,
-   18,
-   26,
-   56
+   12,
+   4,
+   23,
+   40,
+   6
   ],
   "blobs/fd459ff0965642b098f7d82d4417dc1ba4b8768e893d03fe24b655f1baca0a5b": [
    2026,
-   11,
-   19,
-   18,
-   26,
-   56
+   12,
+   4,
+   23,
+   40,
+   6
+  ],
+  "blobs/053e73632339ef46b10a56e5e50c9d2a78340845a3ae478d1a45b74b359cde10": [
+   2026,
+   12,
+   4,
+   23,
+   40,
+   6
+  ],
+  "blobs/1f46183a88d08f6277b8a561c92cf99782ed2fda524c22c6ad23a807314481fb": [
+   2026,
+   12,
+   4,
+   23,
+   40,
+   6
+  ],
+  "blobs/aad54b3e4cd976abe8c68f9cfab79d70ee6dfa1c480bbb7d2ba2ee871c4205fe": [
+   2026,
+   12,
+   4,
+   23,
+   40,
+   6
   ]
  },
  "manifestJson": {
@@ -274,8 +274,8 @@
  "compressLevel": 6,
  "unreferencedBlobs": [],
  "lock": {
-  "README.txt": "cebe998ba7b655f5781d88b23566314a31961ba2929b9e3f7b416931d04df3aa",
-  "pack.json": "d7c42e20afe9a308a034005cc6336a4b89974f28ba9516a6e811a0568870cbc2",
+  "README.txt": "99a0e573d441a1aee1fe2bde0231d7f20bd537432bbc1502f385f2ae2ca354df",
+  "pack.json": "227f2ff7404448ab07b5d77923abbcf80639b5dbc563be8bf6f12d1fef0cb26d",
   "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op1.txt": "35e4203649e94e01accdb25cfab2680964256df05d37bca43cf3138262e7d2c9",
   "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op1@weapons+jdam-er+scalp+slam.txt": "69776a5faf8b81ab30f06aacdc45a437ca9f1a6cd8a134809248d97f49f32771",
   "patches/dcs/CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua.op1@weapons+jdam-er+scalp+umbk.txt": "c8dc0d151da4b8d77bdb4e61b21364a7d876b99e023569826150e071a4361491",
