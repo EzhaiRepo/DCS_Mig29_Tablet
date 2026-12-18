@@ -11,7 +11,7 @@
    ]
   }
  ],
- "dcsVersion": "2.9.31.29434",
+ "dcsVersion": "2.9.34.31370",
  "files": [
   {
    "baseHash": "6d71b917535aec23ba638938516e469fe942029774d15d1147cb63be0b347468",
@@ -42,7 +42,7 @@
       "rwr",
       "experimental-fbw"
      ],
-     "hash": "4a87403effd8e069b4656eb46b9140c384ef105ccaf4603168ddb1cd46d33270",
+     "hash": "0f3594f5b4e3885fac57a679519fbe20197ddd36985ef01c87d9213bdc008877",
      "ops": [
       {
        "blob": "blobs/469c6b1e151153c98025751ff2de6500eb13dce5531b4fd336c6d47d62dfc4e2"
@@ -51,7 +51,7 @@
        "blob": "blobs/26ff698d19bbcf6b6bb348e908138c005bb864732174d3f07972fda552327986"
       },
       {
-       "blob": "blobs/377eefaf62cd1ae20aa3c783237bd29ba8b4ddc43eb5674f50eb67a789f3e5e8"
+       "blob": "blobs/b371a1c53886a3d39bd94b763f82cac0a13fcf69e3ac47833a053704964b30c9"
       }
      ]
     },
@@ -60,7 +60,7 @@
       "core",
       "experimental-fbw"
      ],
-     "hash": "262392ce6330cc617137f305b28edf3951114c583f23b67f2cea10ac5b01ed2f",
+     "hash": "1477ffd60c62530b258a511c1d7e09629b2afa4e6700ee7a9e28394a83515412",
      "ops": [
       {
        "blob": "blobs/4d1382bab8b77baea0c413bb246232512e467e071fdb2d71050b54552f5e55ea"
@@ -69,7 +69,7 @@
        "blob": "blobs/26ff698d19bbcf6b6bb348e908138c005bb864732174d3f07972fda552327986"
       },
       {
-       "blob": "blobs/377eefaf62cd1ae20aa3c783237bd29ba8b4ddc43eb5674f50eb67a789f3e5e8"
+       "blob": "blobs/b371a1c53886a3d39bd94b763f82cac0a13fcf69e3ac47833a053704964b30c9"
       }
      ]
     },
@@ -298,12 +298,15 @@
    ]
   },
   {
-   "blob": "blobs/af998c7761e10140dae56e00938db2dfe16b8f8e6a8cf708fa2673d88609235b",
+   "blob": "blobs/e3f4ded016a85a4f039d1e4d4b589e27a2f9da16f0331f5083ae328f2c2003b6",
    "components": [
     "experimental-fbw"
    ],
-   "hash": "af998c7761e10140dae56e00938db2dfe16b8f8e6a8cf708fa2673d88609235b",
+   "hash": "e3f4ded016a85a4f039d1e4d4b589e27a2f9da16f0331f5083ae328f2c2003b6",
    "kind": "file",
+   "legacyHashes": [
+    "af998c7761e10140dae56e00938db2dfe16b8f8e6a8cf708fa2673d88609235b"
+   ],
    "path": "Mods/aircraft/MiG-29-Fulcrum/Cockpit/Scripts/MiGTablet/FlightAssist.lua",
    "root": "dcs"
   },
@@ -353,5 +356,5 @@
  "packSet": "migtablet-0.6.19",
  "schema": 1,
  "updateSchema": 1,
- "version": "0.2.5"
+ "version": "0.3.0"
 }

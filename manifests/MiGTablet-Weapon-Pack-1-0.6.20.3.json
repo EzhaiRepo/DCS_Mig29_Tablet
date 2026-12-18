@@ -20,30 +20,32 @@
    ]
   }
  ],
- "dcsVersion": "2.9.32.30490",
+ "dcsVersion": "2.9.34.31370",
  "files": [
   {
-   "blob": "blobs/053e73632339ef46b10a56e5e50c9d2a78340845a3ae478d1a45b74b359cde10",
+   "blob": "blobs/596cd8c7427121b416bc9214d3dfc911c961cf124ec866f050fdc107191de2cd",
    "components": [
     "weapons"
    ],
-   "hash": "053e73632339ef46b10a56e5e50c9d2a78340845a3ae478d1a45b74b359cde10",
+   "hash": "596cd8c7427121b416bc9214d3dfc911c961cf124ec866f050fdc107191de2cd",
    "kind": "file",
    "legacyHashes": [
     "053e73632339ef46b10a56e5e50c9d2a78340845a3ae478d1a45b74b359cde10",
-    "4d88b33da46c321f2a4e4dee6d3ee2d636ca07cc922a13dc97f23dca1b7e146d"
+    "4d88b33da46c321f2a4e4dee6d3ee2d636ca07cc922a13dc97f23dca1b7e146d",
+    "596cd8c7427121b416bc9214d3dfc911c961cf124ec866f050fdc107191de2cd"
    ],
    "path": "Scripts/MiGTablet/MiGTabletIAM.dll",
    "root": "sg"
   },
   {
-   "blob": "blobs/aad54b3e4cd976abe8c68f9cfab79d70ee6dfa1c480bbb7d2ba2ee871c4205fe",
+   "blob": "blobs/7cae48ac2f9e7bdb39210e7ac55e420975bdc8d7fdadc05ce91d3f43f8d26036",
    "components": [
     "weapons"
    ],
-   "hash": "aad54b3e4cd976abe8c68f9cfab79d70ee6dfa1c480bbb7d2ba2ee871c4205fe",
+   "hash": "7cae48ac2f9e7bdb39210e7ac55e420975bdc8d7fdadc05ce91d3f43f8d26036",
    "kind": "file",
    "legacyHashes": [
+    "7cae48ac2f9e7bdb39210e7ac55e420975bdc8d7fdadc05ce91d3f43f8d26036",
     "aad54b3e4cd976abe8c68f9cfab79d70ee6dfa1c480bbb7d2ba2ee871c4205fe",
     "e5811950053daae1da912071bc13c3af40dc39ad42eba7e87259b85f8e1f0410"
    ],
@@ -90,28 +92,29 @@
    "root": "dcs"
   },
   {
-   "blob": "blobs/1f46183a88d08f6277b8a561c92cf99782ed2fda524c22c6ad23a807314481fb",
+   "blob": "blobs/e26244531873a33acf972fc8fed3e5ef9991e2aac5393c65773aece52e531aed",
    "components": [
     "weapons"
    ],
-   "hash": "1f46183a88d08f6277b8a561c92cf99782ed2fda524c22c6ad23a807314481fb",
+   "hash": "e26244531873a33acf972fc8fed3e5ef9991e2aac5393c65773aece52e531aed",
    "kind": "file",
    "legacyHashes": [
     "1f46183a88d08f6277b8a561c92cf99782ed2fda524c22c6ad23a807314481fb",
-    "b7b4eb10931e6d51544495a42a8ebdce13d20ca4e1e26a3c524f5c88244f3343"
+    "b7b4eb10931e6d51544495a42a8ebdce13d20ca4e1e26a3c524f5c88244f3343",
+    "e26244531873a33acf972fc8fed3e5ef9991e2aac5393c65773aece52e531aed"
    ],
    "path": "Scripts/MiGTablet/MiGTabletCruise.dll",
    "root": "sg"
   },
   {
-   "baseHash": "8f0af7e2ba4ac94c6fefa6ae1806016100cb8cfef709042b797e1a982668e2d0",
+   "baseHash": "90e6dd5ea6f7375c52d830a062aa76eb4a0fb3dbb78a69e4d5c0c971a536b8da",
    "components": [
     "weapons"
    ],
-   "hash": "20ae42e3eef158fe065aefbfdff54524e974e5c707fb99f1a8ae804e3600e989",
+   "hash": "7c31af102bf46e5da29c04668d7c570c4abb33951dcae2579440ccc9e9279d20",
    "kind": "patch",
    "legacyHashes": [
-    "20ae42e3eef158fe065aefbfdff54524e974e5c707fb99f1a8ae804e3600e989"
+    "7c31af102bf46e5da29c04668d7c570c4abb33951dcae2579440ccc9e9279d20"
    ],
    "legacyReverse": [
     {
@@ -126,7 +129,7 @@
      "blob": "blobs/03dc90ea46cc941cef4981eefa36cb969fb8964dfd734c077f8118148cf7fc0b"
     },
     {
-     "length": 49676,
+     "length": 49729,
      "offset": 19380
     },
     {
@@ -149,7 +152,7 @@
      "blob": "blobs/fb339c8d30e89ba4b87929b42207294f005d2192b40600c5df4c6af71d159f32"
     },
     {
-     "length": 49676,
+     "length": 49729,
      "offset": 17520
     },
     {
@@ -167,7 +170,7 @@
       "slam",
       "umbk"
      ],
-     "hash": "20ae42e3eef158fe065aefbfdff54524e974e5c707fb99f1a8ae804e3600e989",
+     "hash": "7c31af102bf46e5da29c04668d7c570c4abb33951dcae2579440ccc9e9279d20",
      "ops": [
       {
        "length": 17154,
@@ -184,7 +187,7 @@
        "blob": "blobs/fb339c8d30e89ba4b87929b42207294f005d2192b40600c5df4c6af71d159f32"
       },
       {
-       "length": 49676,
+       "length": 49729,
        "offset": 17520
       },
       {
@@ -199,7 +202,7 @@
       "scalp",
       "slam"
      ],
-     "hash": "b68640d8130151a36701958d80996a7da5dc7b056cbf0db5a38b2eb515b7d654",
+     "hash": "f43967d8877133fc01a9b655b19b7ee2a88d0958f8abecd2534a14a19a1ef500",
      "ops": [
       {
        "length": 17154,
@@ -216,7 +219,7 @@
        "blob": "blobs/fb339c8d30e89ba4b87929b42207294f005d2192b40600c5df4c6af71d159f32"
       },
       {
-       "length": 49676,
+       "length": 49729,
        "offset": 17520
       },
       {
@@ -231,7 +234,7 @@
       "scalp",
       "umbk"
      ],
-     "hash": "c21991b56e577f3923fd71ac2b750fc592254cac8ad685c1a973aa622398f061",
+     "hash": "5583c5aa2b14f199542350f9abec524d0969caf5d091b5cc3e743a9cda452552",
      "ops": [
       {
        "length": 17154,
@@ -248,7 +251,7 @@
        "blob": "blobs/fb339c8d30e89ba4b87929b42207294f005d2192b40600c5df4c6af71d159f32"
       },
       {
-       "length": 49676,
+       "length": 49729,
        "offset": 17520
       },
       {
@@ -263,7 +266,7 @@
       "slam",
       "umbk"
      ],
-     "hash": "2c2eb25f1cf6253f52237a4cee504777ee1f73c469fd74a5768bd7429e6808f7",
+     "hash": "9eec9919699cb06ebd3779b7a8420e80b0278caabefe98ff0a22ae72043dd8eb",
      "ops": [
       {
        "length": 17154,
@@ -280,7 +283,7 @@
        "blob": "blobs/fb339c8d30e89ba4b87929b42207294f005d2192b40600c5df4c6af71d159f32"
       },
       {
-       "length": 49676,
+       "length": 49729,
        "offset": 17520
       },
       {
@@ -295,7 +298,7 @@
       "slam",
       "umbk"
      ],
-     "hash": "b8ce7d757700a050381c17f187f60a54bf1a59641647e33ee7445db09a81ddb4",
+     "hash": "9f4587b1e7b8c37e73c63cebc2191832b4b366e0b43481799deccbc96e265e91",
      "ops": [
       {
        "length": 17154,
@@ -312,7 +315,7 @@
        "blob": "blobs/fb339c8d30e89ba4b87929b42207294f005d2192b40600c5df4c6af71d159f32"
       },
       {
-       "length": 49676,
+       "length": 49729,
        "offset": 17520
       },
       {
@@ -326,7 +329,7 @@
       "jdam-er",
       "scalp"
      ],
-     "hash": "66b16db89665c22f8fd57f7cdcb2e845ecc80279033bd4c6837c72ac2ef8a893",
+     "hash": "fd776e788b9d4e191382876ca19f0bb4a51508deeef55916b5ee84ce1decaf62",
      "ops": [
       {
        "length": 17154,
@@ -343,7 +346,7 @@
        "blob": "blobs/fb339c8d30e89ba4b87929b42207294f005d2192b40600c5df4c6af71d159f32"
       },
       {
-       "length": 49676,
+       "length": 49729,
        "offset": 17520
       },
       {
@@ -357,7 +360,7 @@
       "jdam-er",
       "slam"
      ],
-     "hash": "8a310c06f0cb25b128bbc5fbd208abc7f3d3a165194cf112bca3b1556db0f026",
+     "hash": "cffbd16c74d8022cf96b194f95b6bd2839653a5b7e3d0b802c583bdbdd8a9c0d",
      "ops": [
       {
        "length": 17154,
@@ -374,7 +377,7 @@
        "blob": "blobs/fb339c8d30e89ba4b87929b42207294f005d2192b40600c5df4c6af71d159f32"
       },
       {
-       "length": 49676,
+       "length": 49729,
        "offset": 17520
       },
       {
@@ -388,7 +391,7 @@
       "scalp",
       "slam"
      ],
-     "hash": "f2b5fe458ea4083dad16ea8670032557d692e8cb1a8abff2a3c3e84c3b8988a8",
+     "hash": "4ecdbab81a1cc13187a88d1e3ade0c1c0328966fb24d515e37654c095d8823be",
      "ops": [
       {
        "length": 17154,
@@ -405,7 +408,7 @@
        "blob": "blobs/fb339c8d30e89ba4b87929b42207294f005d2192b40600c5df4c6af71d159f32"
       },
       {
-       "length": 49676,
+       "length": 49729,
        "offset": 17520
       },
       {
@@ -419,7 +422,7 @@
       "jdam-er",
       "umbk"
      ],
-     "hash": "dfe148abb7a298ff3e6b94f9cff9d9f0e0ed7a0e14b650b0fc8e86a6001ae7c7",
+     "hash": "21a745b1e63939c3c0dc1c943cbbdfc8f531f4889b2dce13ff0b616868bf11db",
      "ops": [
       {
        "length": 17154,
@@ -436,7 +439,7 @@
        "blob": "blobs/fb339c8d30e89ba4b87929b42207294f005d2192b40600c5df4c6af71d159f32"
       },
       {
-       "length": 49676,
+       "length": 49729,
        "offset": 17520
       },
       {
@@ -450,7 +453,7 @@
       "scalp",
       "umbk"
      ],
-     "hash": "eac4c5fa171286d6b625f11ba4e422c1976b91fb521580a5e8f6040bda79cbf6",
+     "hash": "2ae426bc12da0ae2b6b56c7e7f04ebbcea9dc2c622da112b6c825a9785f2ec6b",
      "ops": [
       {
        "length": 17154,
@@ -467,7 +470,7 @@
        "blob": "blobs/fb339c8d30e89ba4b87929b42207294f005d2192b40600c5df4c6af71d159f32"
       },
       {
-       "length": 49676,
+       "length": 49729,
        "offset": 17520
       },
       {
@@ -481,7 +484,7 @@
       "slam",
       "umbk"
      ],
-     "hash": "9e639c235218735b1c9fe71f48ffe378ebe6cd5d930f52f4eb57759d303e057f",
+     "hash": "f8b87b694cce0635450a0182e685e10db3cd526933e7de5b6282dc5c22ec04d2",
      "ops": [
       {
        "length": 17154,
@@ -498,7 +501,7 @@
        "blob": "blobs/fb339c8d30e89ba4b87929b42207294f005d2192b40600c5df4c6af71d159f32"
       },
       {
-       "length": 49676,
+       "length": 49729,
        "offset": 17520
       },
       {
@@ -511,7 +514,7 @@
       "weapons",
       "jdam-er"
      ],
-     "hash": "c2dcbe127c3731136eed5a2ad7ff475d09507e352ebbbd39da4327ce0a8e3f59",
+     "hash": "e4c673288f06730c084efe1836a6face214f51e18fbcd896f86799b94dd8300a",
      "ops": [
       {
        "length": 17154,
@@ -528,7 +531,7 @@
        "blob": "blobs/fb339c8d30e89ba4b87929b42207294f005d2192b40600c5df4c6af71d159f32"
       },
       {
-       "length": 49676,
+       "length": 49729,
        "offset": 17520
       },
       {
@@ -541,7 +544,7 @@
       "weapons",
       "scalp"
      ],
-     "hash": "ffe6b83d982cc1a0010bb89ba875ea1d5b8caf167472c093fd5a29379a9bccc5",
+     "hash": "9018e8b0542d7b0cbf325cf6385e8a316004720d7a91acefb55d855e6a87ae6d",
      "ops": [
       {
        "length": 17154,
@@ -558,7 +561,7 @@
        "blob": "blobs/fb339c8d30e89ba4b87929b42207294f005d2192b40600c5df4c6af71d159f32"
       },
       {
-       "length": 49676,
+       "length": 49729,
        "offset": 17520
       },
       {
@@ -571,7 +574,7 @@
       "weapons",
       "slam"
      ],
-     "hash": "7c58f1bacd26205970e64b853eab9e3c464bc37accb4fa0ea7e9e2d4ea94f7c9",
+     "hash": "72412b08f25d4a28d1ebbfeafa8dafd7d89bb37a4cb69d3456e641e0c29d9f56",
      "ops": [
       {
        "length": 17154,
@@ -588,7 +591,7 @@
        "blob": "blobs/fb339c8d30e89ba4b87929b42207294f005d2192b40600c5df4c6af71d159f32"
       },
       {
-       "length": 49676,
+       "length": 49729,
        "offset": 17520
       },
       {
@@ -601,7 +604,7 @@
       "weapons",
       "umbk"
      ],
-     "hash": "83e6cebf50df14b0436eb9513a8d95cbbed6854bc86009cd97ba12c175c822c8",
+     "hash": "5b9e69ac7c03e001daece9ead21bece66621b7c4173f90252afe5637f1cb2e0e",
      "ops": [
       {
        "length": 17154,
@@ -618,7 +621,7 @@
        "blob": "blobs/fb339c8d30e89ba4b87929b42207294f005d2192b40600c5df4c6af71d159f32"
       },
       {
-       "length": 49676,
+       "length": 49729,
        "offset": 17520
       },
       {
@@ -630,7 +633,7 @@
      "components": [
       "weapons"
      ],
-     "hash": "80ec1efcc36407e4ac66789e9e8b788ce4e7eb702fa3e2fc38be50b404662ece",
+     "hash": "7054e6ad385556037305849a93e44ea78827f8ee745baa953093b3f70a8c6a66",
      "ops": [
       {
        "length": 17154,
@@ -647,7 +650,7 @@
        "blob": "blobs/fb339c8d30e89ba4b87929b42207294f005d2192b40600c5df4c6af71d159f32"
       },
       {
-       "length": 49676,
+       "length": 49729,
        "offset": 17520
       },
       {
@@ -663,5 +666,5 @@
  "packSet": "migtablet-0.6.19",
  "schema": 1,
  "updateSchema": 1,
- "version": "0.6.20.2"
+ "version": "0.6.20.3"
 }

@@ -23,7 +23,7 @@ env:
   ASSETS_RELEASE: assets-2026-11-23
   # Release that holds the setup EXE named in BASELINE.txt (only downloaded when the cache misses).
   # From 1.0 the update ZIPs are inside the setup; the checks take them from there.
-  SETUP_RELEASE: build-2026-12-05
+  SETUP_RELEASE: build-2026-12-18
 
 jobs:
   build:

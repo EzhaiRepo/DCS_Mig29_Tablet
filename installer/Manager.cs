@@ -12,9 +12,9 @@ using System.Drawing;
 using System.Diagnostics;
 [assembly: System.Reflection.AssemblyTitle("MiGTablet Installer")]
 [assembly: System.Reflection.AssemblyProduct("MiGTablet")]
-[assembly: System.Reflection.AssemblyVersion("1.0.1.0")]
-[assembly: System.Reflection.AssemblyFileVersion("1.0.1.0")]
-[assembly: System.Reflection.AssemblyInformationalVersion("1.0.1-beta")]
+[assembly: System.Reflection.AssemblyVersion("1.0.2.0")]
+[assembly: System.Reflection.AssemblyFileVersion("1.0.2.0")]
+[assembly: System.Reflection.AssemblyInformationalVersion("1.0.2-beta")]
 
 class Manager {
 
@@ -88,7 +88,7 @@ class Manager {
     string id=S(m,"id");if(!System.Text.RegularExpressions.Regex.IsMatch(id,@"^[a-z0-9-]{1,64}$"))throw new Exception("Invalid update ID");
     Version ver,min,baseMin,baseMax;
     if(!Version.TryParse(S(m,"version"),out ver)||!Version.TryParse(S(m,"minInstaller"),out min)||!Version.TryParse(S(m,"baseMin"),out baseMin)||!Version.TryParse(S(m,"baseMax"),out baseMax))throw new Exception("Invalid update version");
-    var installed=new Version("1.0.1");var baseline=new Version(S(M,"version"));
+    var installed=new Version("1.0.2");var baseline=new Version(S(M,"version"));
     bool compatible=S(m,"dcsVersion")==S(M,"dcsVersion");
     if(!compatible&&M.ContainsKey("compatibleUpdateHashes"))compatible=Arr(M["compatibleUpdateHashes"]).Contains(u.SourceHash());
     if(min>installed||baseline<baseMin||baseline>baseMax||!compatible)throw new Exception("Incompatible update: "+id);
@@ -142,6 +142,7 @@ class Manager {
   public void Dispose(){foreach(var u in overlays)u.Dispose();Zip.Dispose();}
  }
  static string Strip(string t,Dictionary<string,object> f){string a=S(f,"start"),b=S(f,"end");int i=t.IndexOf(a,StringComparison.Ordinal);if(i<0)return t;int j=t.IndexOf(b,i,StringComparison.Ordinal);if(j<0)throw new Exception("Incomplete MiGTablet hook: "+S(f,"path"));j+=b.Length;if(j<t.Length&&t[j]=='\r')j++;if(j<t.Length&&t[j]=='\n')j++;return t.Remove(i,j-i);}
+ static bool Ships(Dictionary<string,object> f,string h){if(S(f,"kind")!="file"||h.Length==0)return false;if(S(f,"hash")==h)return true;if(f.ContainsKey("variants"))foreach(var v in Arr(f["variants"]).Select(Obj))if(v.ContainsKey("hash")&&S(v,"hash")==h)return true;return false;}
  static bool Any(Dictionary<string,object>f,HashSet<string> sel){return Arr(f["components"]).Any(x=>sel.Contains(Convert.ToString(x)));}
  enum SelectionMode { Replace, Install, Uninstall }
  static HashSet<string> InstalledComponents(Dictionary<string,object> state, Dictionary<string,object>[] comps, Dictionary<string,object>[] files){
@@ -205,7 +206,16 @@ class Manager {
       string kind=S(f,"kind");
       bool stock=root=="dcs"&&current!=null&&Convert.ToBoolean(rec["originalExists"])&&(kind=="hook"||kind=="patch"&&hash==S(f,"baseHash"));
       string backup=S(rec,"backup"),managed=Safe(home,"backups/"+Path.GetFileName(backup));
-      if(!(stock&&string.Equals(managed,backup,StringComparison.OrdinalIgnoreCase)&&!(hash!=FH(managed))))throw new Exception("File changed outside installer; no files modified: "+target);
+      if(stock&&string.Equals(managed,backup,StringComparison.OrdinalIgnoreCase)&&!(hash!=FH(managed))){}
+      // 1.0.2: a DCS update replaced a patched file with ED's new stock file (the one this setup's patch is built on),
+      // or another tool rewrote a file this setup hooks: the current file (without the MiGTablet block) is the new original.
+      else if(kind=="patch"&&stock||kind=="hook"){
+       byte[] original=current==null?null:kind=="hook"?Encoding.UTF8.GetBytes(Strip(Encoding.UTF8.GetString(current),f)):current;
+       string kept=Path.Combine(home,"backups",Guid.NewGuid().ToString("N"));if(original!=null)Write(kept,original);
+       rec=new Dictionary<string,object>{{"target",target},{"backup",kept},{"originalExists",original!=null},{"lastHash",hash}};
+      }
+      // 1.0.2: the file already holds bytes this setup installs (for example a fix applied by hand before this release).
+      else if(!Ships(f,hash))throw new Exception("File changed outside installer; no files modified: "+target);
      }}
      else{
       byte[] original=current;
@@ -276,7 +286,7 @@ class Manager {
  sealed class Window:Form{
   TextBox dcs=new TextBox(),sg=new TextBox(),status=new TextBox();CheckedListBox list=new CheckedListBox();Button apply=new Button(),remove=new Button();string pack;Dictionary<string,object>[] comps;Dictionary<string,object>[] catalogComponents;Dictionary<string,object>[] catalogFiles;Action refresh;
   readonly string settings=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"MiGTablet","installer-paths-v22.json");
-  public Window(string p){pack=p;Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);Text="MiGTablet | Version 1.0.1 Beta";ClientSize=new Size(860,700);MinimumSize=Size;BackColor=Color.FromArgb(237,242,248);Font=new Font("Segoe UI",10);
+  public Window(string p){pack=p;Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);Text="MiGTablet | Version 1.0.2 Beta";ClientSize=new Size(860,700);MinimumSize=Size;BackColor=Color.FromArgb(237,242,248);Font=new Font("Segoe UI",10);
    var title=new Label{Text="MiGTablet",Font=new Font("Segoe UI",28,FontStyle.Bold),ForeColor=Color.White,BackColor=Color.FromArgb(23,42,63),Bounds=new Rectangle(0,0,860,90),Padding=new Padding(25,15,0,0)};Controls.Add(title);
    FolderRow("DCS World",dcs,110);FolderRow("Saved Games / DCS",sg,155);
    if(File.Exists(settings)){var paths=Read(settings);dcs.Text=S(paths,"dcs");sg.Text=S(paths,"sg");}

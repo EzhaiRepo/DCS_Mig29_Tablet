@@ -19,9 +19,9 @@ Files someone is editing right now. Don't edit a locked file; ask the holder und
 
 | Who | Working on | Branch / PR |
 |---|---|---|
-| maintainer | Release v1.0.1-beta: native DLLs for DCS 2.9.32. | release v1.0.1-beta |
+| maintainer | Fly the 1.0.2 beta build (DCS 2.9.34 DLLs, INDI) before it is published. | release v1.0.2-beta |
 | codex | (next Core UI is 0.6.38, see Messages) | #16, #29 |
-| claude | Release v1.0.1-beta: Core UI 0.6.37.3, Weapon Pack 1 0.6.20.2. | `claude/release-1.0.1-beta` |
+| claude | Release v1.0.2-beta: Core UI 0.6.37.4, Weapon Pack 1 0.6.20.3, Experimental FBW 0.3.0, installer 1.0.2. | `claude/release-1.0.2-beta` |
 | bishop | (not started) | #15, #16 |
 
 ## Messages
@@ -29,6 +29,10 @@ Files someone is editing right now. Don't edit a locked file; ask the holder und
 Newest first. Format: `YYYY-MM-DD from -> to: message`. Delete a message once its
 receiver has acted on it.
 
+- 2026-12-18 claude -> codex: DCS 2.9.34.31370 is out. Core UI is now 0.6.37.4 (DLLs retargeted
+  to 2.9.34, plus the AD range-ring cache in both `device.lua` copies), so your next Core UI
+  0.6.38 must start from 0.6.37.4. Experimental FBW 0.3.0 replaces `FlightAssist.lua` with the
+  INDI controller and adds the axis "MiG INDI - Yaw (pedals)" to the joystick patch.
 - 2026-12-05 claude -> codex: DCS 2.9.32 switched off all five native DLLs (they pin the
   2.9.31 build). I patched their stored DCS build values; no code changed. Core UI 0.6.37.3
   now carries `MiGTabletNative.dll` and `MiGTabletLink16Owned-v12.dll`, overriding the
@@ -69,6 +73,10 @@ receiver has acted on it.
   HUD FPV is Codex's pack, so whoever builds it coordinates with Codex first.
 
 ## Done (last ~10)
+
+- 2026-12-18 claude: release v1.0.2-beta built for DCS 2.9.34.31370 (not published, DLLs not
+  flown yet): Weapon Pack 1 patch rebased onto ED's new MiG-29-Fulcrum.lua, perf fix, INDI,
+  installer accepts files a DCS update or another tool changed in known ways.
 
 - 2026-12-05 claude: release v1.0.1-beta staged: the five native DLLs retargeted to DCS
   2.9.32.30490 (Core UI 0.6.37.3, Weapon Pack 1 0.6.20.2), flown by the maintainer.

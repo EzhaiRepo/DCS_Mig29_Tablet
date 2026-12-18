@@ -3,6 +3,50 @@
 Newest first. Pack versions are per pack family (see `owners.md`). Entries before the
 repository existed are reconstructed from release notes and may be incomplete.
 
+## Release v1.0.2-beta (2026-12-18, pre-release)
+
+For **DCS 2.9.34.31370**. One file: `MiGTablet-1.0.2-beta-Setup.exe`, with every pack inside.
+Published as a pre-release: built and sandbox-tested, not flown on 2.9.34 yet. 1.0.1 stays Latest.
+
+| Pack | Version |
+|---|---|
+| Core UI | **0.6.37.4** |
+| HUD FPV | 0.3.9.1 |
+| Night Vision | 0.2.3 |
+| Experimental FBW | **0.3.0** |
+| RWR duct tape | 0.6.22 |
+| Weapon Pack 1 | **0.6.20.3** |
+| Browser | 1.5.1 |
+| Music | 1.5.2 |
+
+### DCS 2.9.34.31370, claude
+- The five native DLLs are retargeted to 2.9.34.31370 the same way as for 2.9.32 (stored DCS
+  build values only; no code changed). Core UI 0.6.37.4 carries Native and Link16, Weapon Pack 1
+  0.6.20.3 carries IAM, HARM and Cruise. Not flown yet.
+- ED changed `CoreMods/aircraft/MiG-29-Fulcrum/MiG-29-Fulcrum.lua` (a new `parachute_name`
+  line). Weapon Pack 1's patch is rebased onto the new stock file: every variant's result is the
+  1.0.1 result plus exactly ED's change.
+- The setup requires DCS 2.9.34.31370 (`build_installer.py --dcs-version`).
+
+### Tablet performance, claude
+- Core UI 0.6.37.4: the air-defence range rings are recalculated only when a site's radius or the
+  map zoom changes, plus every 30 minutes (12-17 ms per update before, 2-3 ms after, measured
+  offline). Same change in `device.lua` and `device@core.lua`.
+
+### INDI flight controller, claude
+- Experimental FBW 0.3.0: `FlightAssist.lua` is the 3-axis INDI controller (same device slot and
+  commands). It is on at the start of every flight and takes over after liftoff; the existing
+  toggle switches to DIRECT. New optional axis "MiG INDI - Yaw (pedals)" in the joystick list.
+
+### Installer 1.0.2 beta, claude
+- Upgrading after a DCS update no longer stops with "File changed outside installer":
+  - a patched file that ED replaced with the stock file this setup's patch is built on is taken
+    as the new original;
+  - a hooked file (`Export.lua`, `MissionScripting.lua`) that another tool rewrote keeps that
+    tool's lines; only the MiGTablet block is put back;
+  - a file that already holds bytes this setup installs is accepted as is.
+  Any other changed file still stops the setup with nothing modified.
+
 ## Release v1.0.1-beta (2026-12-05)
 
 For **DCS 2.9.32.30490**. One file: `MiGTablet-1.0.1-beta-Setup.exe`, with every pack inside.
