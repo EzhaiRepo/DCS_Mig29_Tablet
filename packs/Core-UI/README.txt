@@ -1,3 +1,10 @@
+MiGTablet Core UI 0.6.37.4 (MiGTablet 1.0.2 beta, DCS 2.9.34.31370)
+
+MiGTabletNative.dll and MiGTabletLink16Owned-v12.dll retargeted to DCS 2.9.34.31370 (stored DCS build values only;
+no code changed). Faster tablet updates: the air-defence range rings are recalculated only when a site's radius or
+the map zoom changes, plus every 30 minutes (offline: 12-17 ms per update before, 2-3 ms after). Site positions,
+labels and inside/outside colours stay live.
+
 MiGTablet Core UI 0.6.37.3 (MiGTablet 1.0.1 beta, DCS 2.9.32.30490)
 
 Same Lua as 0.6.37.2. This pack now also carries the two Tablet Core DLLs, retargeted to DCS 2.9.32.30490:

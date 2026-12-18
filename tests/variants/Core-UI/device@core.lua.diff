@@ -122,7 +122,7 @@
 +    MiGTabletShellCall('update',visible,power,type(get_absolute_model_time)=='function' and get_absolute_model_time() or get_model_time(),get_model_time(),{overlay=ui.homeCamera,keypad=not ui.homeCamera and (modal~=nil or threatUI.open or ui.keyClosing~=nil)})
      if adTarget.displayShell and adTarget.displayShell.mode=='black'then
          if not adTarget.suspended then adTarget.suspend();adTarget.suspended=true end
-@@ -1022,4 +1086,6 @@
+@@ -1032,4 +1096,6 @@
      put('CLOCK',ftime(type(get_absolute_model_time)=='function' and get_absolute_model_time() or now))
      if not (settings and visible and power) then ui.mirrorOpen=false end
 +    if not visible or not power or not adTarget.displayShell or adTarget.displayShell.mode~='app' then ui.homeCamera=false end

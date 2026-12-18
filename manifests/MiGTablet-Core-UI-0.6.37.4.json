@@ -9,22 +9,24 @@
    "requires": []
   }
  ],
- "dcsVersion": "2.9.32.30490",
+ "dcsVersion": "2.9.34.31370",
  "files": [
   {
-   "blob": "blobs/71dce113acef886b3d165bda17cdbb385ace564a9a28079be85e9589af71177f",
+   "blob": "blobs/ca386c80133a60ca7b51af45f8d502ef377080d525422cd8bb398bd1097351e0",
    "components": [
     "core"
    ],
-   "hash": "71dce113acef886b3d165bda17cdbb385ace564a9a28079be85e9589af71177f",
+   "hash": "ca386c80133a60ca7b51af45f8d502ef377080d525422cd8bb398bd1097351e0",
    "kind": "file",
    "legacyHashes": [
+    "09927fba3c58ba90a85fe88ad2f02aeeac6be8b305acfc7f2019920643fb48f2",
     "17836b7ee641f8cdc05a3625e8687268756685884a42519b2dc6a309f1ba4f13",
     "1ec1a051334d57ff6d9913ba25eb0f1f42ff6081050c7f513148dcd090b438af",
     "24be4e9f85c2350606495f5ee9d98c2c415721e6a0e14b60048fa4f9bb911d87",
     "347d838f17d724367ebe0d96b28e70890897c573464812146451911c4c5aa3f5",
     "356dcdf2e1d65acbc06cb10b7c5a30c23fc7a131bfe4b6ae0a1aac38a51c2e7c",
     "612c2b619753bc6996517e0adc97caac73c4c84bc448e141c4324b9f6e0ae189",
+    "71dce113acef886b3d165bda17cdbb385ace564a9a28079be85e9589af71177f",
     "8895ba4514db406feaf783677c874214e540f676d376fce0c38a3375e3276232",
     "cc37d402db384d6d2ea1504539660116d3649671b520571a5a57c1fc070ef35a",
     "f8c669d1d22d6952630a805feebd849634b90f442bdb9f498aa91dea8f305421"
@@ -33,11 +35,11 @@
    "root": "dcs",
    "variants": [
     {
-     "blob": "blobs/09927fba3c58ba90a85fe88ad2f02aeeac6be8b305acfc7f2019920643fb48f2",
+     "blob": "blobs/2285273a5b2e26b62d3b5375b92448e2779e757e296a546056f0b39214f7063b",
      "components": [
       "core"
      ],
-     "hash": "09927fba3c58ba90a85fe88ad2f02aeeac6be8b305acfc7f2019920643fb48f2"
+     "hash": "2285273a5b2e26b62d3b5375b92448e2779e757e296a546056f0b39214f7063b"
     }
    ]
   },
@@ -232,27 +234,29 @@
    "root": "dcs"
   },
   {
-   "blob": "blobs/56a2818ddf5f23ee23a66316e0243fd4a13e58c4a5ce1322df8258f0ef5bcc96",
+   "blob": "blobs/9b4f2f0711a4962cec9d3a396b82d62821f43333c7eb0373742e64617d8e8370",
    "components": [
     "core"
    ],
-   "hash": "56a2818ddf5f23ee23a66316e0243fd4a13e58c4a5ce1322df8258f0ef5bcc96",
+   "hash": "9b4f2f0711a4962cec9d3a396b82d62821f43333c7eb0373742e64617d8e8370",
    "kind": "file",
    "legacyHashes": [
     "56a2818ddf5f23ee23a66316e0243fd4a13e58c4a5ce1322df8258f0ef5bcc96",
-    "69f7106b18a1b6d64a8a588f859c32b2053142b342b5aabc903bba9e6dfe941a"
+    "69f7106b18a1b6d64a8a588f859c32b2053142b342b5aabc903bba9e6dfe941a",
+    "9b4f2f0711a4962cec9d3a396b82d62821f43333c7eb0373742e64617d8e8370"
    ],
    "path": "Scripts/MiGTablet/MiGTabletNative.dll",
    "root": "sg"
   },
   {
-   "blob": "blobs/d1658d205887a99fef62daec6f4d6e99d0427800d9becd4ec74d31b7397530e9",
+   "blob": "blobs/64c275f7f21e28f487e506a596b0a6cb90b46a4f7f67d1cb367b8a3c35429f56",
    "components": [
     "core"
    ],
-   "hash": "d1658d205887a99fef62daec6f4d6e99d0427800d9becd4ec74d31b7397530e9",
+   "hash": "64c275f7f21e28f487e506a596b0a6cb90b46a4f7f67d1cb367b8a3c35429f56",
    "kind": "file",
    "legacyHashes": [
+    "64c275f7f21e28f487e506a596b0a6cb90b46a4f7f67d1cb367b8a3c35429f56",
     "86693cabdf0dcaf30bacebdd71658986ce99cdf351a8812d25b9cdeab9dfbee8",
     "d1658d205887a99fef62daec6f4d6e99d0427800d9becd4ec74d31b7397530e9"
    ],
@@ -265,5 +269,5 @@
  "packSet": "migtablet-0.6.19",
  "schema": 1,
  "updateSchema": 1,
- "version": "0.6.37.3"
+ "version": "0.6.37.4"
 }

@@ -1,12 +1,14 @@
 r"""Build the single-file setup: compiled installer + payload with every update pack bundled.
 
-    python -I tools/build_installer.py <base setup EXE> <folder of update ZIPs> <output EXE>
+    python -I tools/build_installer.py <base setup EXE> <folder of update ZIPs> <output EXE> [--dcs-version X]
 
 - compiles installer/Manager.cs (with installer/MiGTablet.ico) using the .NET Framework 4 csc that
   ships with Windows, in a short temporary folder (csc cannot write its icon resource on long paths)
 - takes the base payload (manifest.json + blobs) from the base setup EXE
 - adds every ZIP of the folder as updates/<name>.zip, unchanged, and puts its SHA-256 on the
   manifest's compatibleUpdateHashes allow-list
+- --dcs-version sets the DCS build the setup requires (manifest dcsVersion, checked against
+  autoupdate.cfg); without it the base setup's value is kept
 - writes <program><payload.zip><payload offset, 8 bytes><"MIGTAB01">
 
 The setup then offers every bundled pack as a selectable feature (see installer/README.md).
@@ -53,9 +55,17 @@ def compile_installer():
 
 
 def main():
-    base_exe, updates, out = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
+    args = sys.argv[1:]
+    dcs_version = None
+    if '--dcs-version' in args:
+        i = args.index('--dcs-version')
+        dcs_version = args[i + 1]
+        del args[i:i + 2]
+    base_exe, updates, out = Path(args[0]), Path(args[1]), Path(args[2])
     base = payload(base_exe)
     manifest = json.loads(base.read('manifest.json'))
+    if dcs_version:
+        manifest['dcsVersion'] = dcs_version
     zips = sorted(updates.glob('*.zip'), key=lambda p: p.name.lower())
     if not zips:
         sys.exit(f'no update ZIPs in {updates}')
@@ -93,7 +103,8 @@ def main():
     assert check.testzip() is None
     assert all(check.read('updates/' + n) == d for n, d, _ in bundled)
     print(f'{out.name}: {out.stat().st_size:,} bytes, SHA-256 {sha(out.read_bytes())}')
-    print(f'  program {len(program):,} bytes; base payload from {base_exe.name} ({len(base.namelist())} entries)')
+    print(f'  program {len(program):,} bytes; base payload from {base_exe.name} ({len(base.namelist())} entries); '
+          f'requires DCS {manifest["dcsVersion"]}')
     for name, data, m in bundled:
         comps = ', '.join(c['id'] for c in m['components'])
         print(f'  bundled {name:42s} {m["id"]} {m["version"]:9s} [{comps}]  {sha(data)[:12]}')

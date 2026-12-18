@@ -4,12 +4,12 @@ Binaries are not stored in git. Get them from the GitHub Release with the same t
 then check them against these SHA-256 hashes.
 
 Files (SHA-256  path  size  pack):
-  b1c2ac42e97ace3f5932fa716a021285c0514abafe8a95a56413af1ede1d1f14  MiGTablet-1.0.1-beta-Setup.exe                       408,087,887 B  [setup payload 0.6.19]
+  18ede69444cee3c550312ab0a297c4bccc785f921a55b6fbb0984621115b120e  MiGTablet-1.0.2-beta-Setup.exe                       408,099,417 B  [setup payload 0.6.19]
   1285aedf8df80bc4867b2c4caeeb4da53cd78045f0010552b57bb90e2f908577  update/MiGTablet-Browser-1.5.1.zip                       421,740 B  [pack-browser-probe 1.5.1, in setup]
-  d3961c59cd0c2d11aa939c89deaecb6235688232d6e077d42c94cbe72c1916c1  update/MiGTablet-Core-UI-0.6.37.3.zip                    204,985 B  [pack-core-ui 0.6.37.3, in setup]
-  1a4b7d742cfb72d663adfd17100917dd3620816bd752e8ecab77dd4d49b2b583  update/MiGTablet-Experimental-FBW-0.2.5.zip               95,073 B  [pack-experimental-fbw 0.2.5, in setup]
+  3697b0d2a40a2df377eaa3e8d00e689d8bbbd0c38b769d8c63efa9fb01d65aa2  update/MiGTablet-Core-UI-0.6.37.4.zip                    205,736 B  [pack-core-ui 0.6.37.4, in setup]
+  9faa8c0edf320d64185a2c92506d873db8cc867ed363df0ac52e7a3b08e2c66a  update/MiGTablet-Experimental-FBW-0.3.0.zip              105,069 B  [pack-experimental-fbw 0.3.0, in setup]
   3a47080c86f890ebca848d4f7a467b0a66d38b8b0be320d1ad01fc06dfc5940f  update/MiGTablet-HUD-FPV-0.3.9.1.zip                      13,368 B  [pack-hud-fpv 0.3.9.1, in setup]
   d72cb62e1225c66b7bbf07084ee6bb68fac70a852e82b470ebad794a7e585892  update/MiGTablet-Music-1.5.2.zip                          59,842 B  [pack-browser-probe 1.5.2, in setup]
   6352ab32c560c5e2ae060000224bbfc4949c1a4750868f7ce7cc3c94a2cf7c71  update/MiGTablet-Night-Vision-0.2.3.zip                    5,516 B  [pack-night-vision 0.2.3, in setup]
   2e1ecca6f987962f3223d758d113df695ed0e4ebc67efbd709137a925d0ae63e  update/MiGTablet-RWR-Duct-Tape-0.6.22.zip              2,868,046 B  [pack-rwr 0.6.22, in setup]
-  7e70bca3ede45b4c98000a37481b28841db427b200d6901935d6c73b6b17f32a  update/MiGTablet-Weapon-Pack-1-0.6.20.2.zip               32,115 B  [pack-weapons 0.6.20.2, in setup]
+  65bca176b950e7384765915ab54102d50221b0f8fdf7ca479bc48c900eef3dfd  update/MiGTablet-Weapon-Pack-1-0.6.20.3.zip               32,349 B  [pack-weapons 0.6.20.3, in setup]

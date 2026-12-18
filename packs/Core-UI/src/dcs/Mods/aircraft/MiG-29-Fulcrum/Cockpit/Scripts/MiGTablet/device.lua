@@ -1010,10 +1010,20 @@ function update()
         put('AD_RING'..i,t and t.radius and 1 or 0)
         put('AD_LABEL'..i,t and (t.symbol or 'U') or ' ')
         -- Project each perimeter point through the same transform as the site.
-        for point=0,64 do
-            local a=point*2*math.pi/64
-            local rx,ry=mapDelta(math.cos(a)*(t and t.radius or 0),math.sin(a)*(t and t.radius or 0))
-            put('AD_RX'..i..'_'..point,rx);put('AD_RY'..i..'_'..point,ry)
+        -- Performance: a ring is a circle, so it only changes with radius and zoom. Recalculate it then,
+        -- and every 30 minutes. (A custom map projection would turn it into a heading-dependent ellipse.)
+        if t and t.radius then
+            local rings=adTarget.ringCache or {};adTarget.ringCache=rings
+            local c=rings[i]
+            if not c or c.radius~=t.radius or c.scale~=scale or now<c.time or now-c.time>=1800
+                or MapProjection.valid(snapshot.mapProjection) then
+                rings[i]={radius=t.radius,scale=scale,time=now}
+                for point=0,64 do
+                    local a=point*2*math.pi/64
+                    local rx,ry=mapDelta(math.cos(a)*t.radius,math.sin(a)*t.radius)
+                    put('AD_RX'..i..'_'..point,rx);put('AD_RY'..i..'_'..point,ry)
+                end
+            end
         end
     end
     local bearing=wp and math.atan2(wp.z-z,wp.x-x)%(2*math.pi) or 0

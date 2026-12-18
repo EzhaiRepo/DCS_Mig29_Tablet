@@ -1,3 +1,7 @@
+MiGTablet Experimental FBW 0.3.0 - INDI (MiGTablet 1.0.2 beta, DCS 2.9.34.31370)
+The FBW device is now a 3-axis INDI controller. It is ON at the start of every flight: on the wheels the stick passes straight through and INDI takes over after liftoff. The existing toggle ("MiG Tablet FBW - Toggle Assist", Left arrow) switches to DIRECT, the stock jet, and back. Stick = rate command; hands off holds bank and flight path. Limits 9 g, -3 g, 22 deg AoA. Optional: bind your pedals to the new axis "MiG INDI - Yaw (pedals)" and clear the stock Rudder axis; without it INDI flies pitch and roll and the rudder stays yours. First flight only: roll left and right a little after takeoff. Log lines are tagged MIG29_INDI in dcs.log.
+----- 0.2.5 -----
+
 MiGTablet Experimental FBW 0.2.5 - DCS-only experimental assist
 Replace the previous FBW ZIP in the installer's update folder with this file. With DCS closed, refresh updates and apply your current selections. Existing bindings carry over.
 Each cockpit starts in Direct. Press the existing toggle to select Assist at any airspeed or G, including on the ground. It stays selected until you switch it off. The spoken on/off cues confirm your toggle. While weight is on either main wheel, or correction feedback is unavailable, the pilot axes pass through and trim pulses pause. Corrections resume automatically when both wheels are clear, both assigned axes have reported input, and the correction sensors are valid.
